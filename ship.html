@@ -128,6 +128,17 @@
             return shipSlugs[imo] ? `ships/${shipSlugs[imo]}.html` : `ship.html?id=${encodeId(imo)}`;
         }
 
+        let companySlugs = {};
+        fetch('json/company_slugs.json')
+            .then(r => r.json())
+            .then(data => { companySlugs = data; })
+            .catch(() => {});
+
+        function companyUrl(name) {
+            const slug = companySlugs[name];
+            return slug ? `companies/${slug}.html` : `company.html?name=${encodeURIComponent(name)}`;
+        }
+
         // Decode unpadded Base64
         function decodeId(encoded) {
             // Add padding back if needed
@@ -636,7 +647,7 @@
                                 })() : ''}
                                 ${ship.company ? `
                                 <div class="quick-stat quick-stat-wide">
-                                    <div class="quick-stat-value quick-stat-company">${escapeHtml(ship.company)}</div>
+                                    <div class="quick-stat-value quick-stat-company"><a href="${companyUrl(ship.company)}" style="color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor;">${escapeHtml(ship.company)}</a></div>
                                     <div class="quick-stat-label">Company</div>
                                 </div>
                                 ` : ''}
