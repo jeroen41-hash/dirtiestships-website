@@ -1409,11 +1409,11 @@ tr.emission-minimal {
 }
 
 /* CII Rating Colors */
-.cii-rating-a { color: #22c55e; }
-.cii-rating-b { color: #84cc16; }
-.cii-rating-c { color: #eab308; }
-.cii-rating-d { color: #f97316; }
-.cii-rating-e { color: #ef4444; }
+.cii-rating-a { color: var(--sev-a); font-weight: bold; }
+.cii-rating-b { color: var(--sev-b); font-weight: bold; }
+.cii-rating-c { color: var(--sev-c); font-weight: bold; }
+.cii-rating-d { color: var(--sev-d); font-weight: bold; }
+.cii-rating-e { color: var(--sev-e); font-weight: bold; }
 
 /* ============================================
    CHARTS
@@ -2094,11 +2094,6 @@ footer a:hover {
 /* ============================================
    CII RATING STYLES
    ============================================ */
-.cii-rating-a { color: #32CD32; font-weight: bold; }
-.cii-rating-b { color: #9ACD32; font-weight: bold; }
-.cii-rating-c { color: #FFA500; font-weight: bold; }
-.cii-rating-d { color: #E65100; font-weight: bold; }
-.cii-rating-e { color: #C62828; font-weight: bold; }
 
 .cii-over { color: #e74c3c; }
 .cii-under { color: #2ecc71; }
