@@ -61,9 +61,9 @@
             color: #fff;
         }
         .chart-tab.active {
-            background: #4ecdc4;
-            color: #1a1a2e;
-            border-color: #4ecdc4;
+            background: var(--accent);
+            color: var(--bg);
+            border-color: var(--accent);
             font-weight: bold;
         }
         .chart-note {
@@ -75,7 +75,7 @@
             color: #888;
         }
         .company-link {
-            color: #4ecdc4;
+            color: var(--accent);
             cursor: pointer;
             text-decoration: none;
         }
@@ -128,7 +128,7 @@
         </div>
 
         <div class="chart-container" id="company-list-container" style="display: none;">
-            <h3 style="color: #4ecdc4; margin-bottom: 20px;">All Companies by CO2-eq Emissions</h3>
+            <h3 style="color: var(--accent); margin-bottom: 20px;">All Companies by CO2-eq Emissions</h3>
             <div class="controls">
                 <div class="search-box">
                     <input type="text" id="company-search" placeholder="Search companies...">
@@ -153,7 +153,7 @@
         </div>
 
         <div class="chart-container" id="country-list-container" style="display: none;">
-            <h3 style="color: #4ecdc4; margin-bottom: 20px;" id="country-list-title">Top 20 Countries by CO2-eq Emissions</h3>
+            <h3 style="color: var(--accent); margin-bottom: 20px;" id="country-list-title">Top 20 Countries by CO2-eq Emissions</h3>
             <div class="table-container">
                 <table id="country-table">
                     <thead>
@@ -221,8 +221,12 @@
             }
         };
 
+        const tokenStyle = getComputedStyle(document.documentElement);
+        const accentColor = tokenStyle.getPropertyValue('--accent').trim();
+        const sevEColor = tokenStyle.getPropertyValue('--sev-e').trim();
+
         const colors = [
-            '#ff6b6b', '#4ecdc4', '#ffe66d', '#95e1d3', '#f38181',
+            sevEColor, accentColor, '#ffe66d', '#95e1d3', '#f38181',
             '#aa96da', '#fcbad3', '#a8d8ea', '#ff9a3c', '#1fab89',
             '#62d2a2', '#9df3c4', '#d7fbe8', '#f9ed69', '#f08a5d',
             '#b83b5e', '#6a2c70', '#c9b1ff', '#5c969e', '#ffc75f'
