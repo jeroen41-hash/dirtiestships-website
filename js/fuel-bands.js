@@ -5,7 +5,7 @@
 const CFACTOR_FUEL_BANDS = [
     { max: 1.5,  fuel: 'Methanol',                   color: '#2ecc71' },
     { max: 2.2,  fuel: 'Ethanol / low-carbon blend',  color: '#27ae60' },
-    { max: 2.9,  fuel: 'LNG',                         color: '#3498db' },
+    { max: 2.9,  fuel: 'LNG',                         color: '#7B93D1' },
     { max: 3.05, fuel: 'LPG / LNG mix',               color: '#9b59b6' },
     { max: 3.15, fuel: 'HFO',                         color: '#e67e22' },
     { max: 3.25, fuel: 'MDO / MGO',                   color: '#e74c3c' },
