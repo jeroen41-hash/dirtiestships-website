@@ -1,5 +1,6 @@
 data/
 venv/
+.superpowers/
 launch instructins/
 .env
 imo_list.txt
