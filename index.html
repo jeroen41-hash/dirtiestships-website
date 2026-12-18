@@ -41,6 +41,20 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="js/fuel-bands.js"></script>
     <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .hero-sparkline {
+            display: block;
+            width: 100%;
+            height: 24px;
+            margin-top: 8px;
+        }
+        .hero-sparkline polyline {
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 2;
+            vector-effect: non-scaling-stroke;
+        }
+    </style>
 </head>
 <body>
     <div class="container">
@@ -74,10 +88,12 @@
                 <div class="stat-box stat-box-link" id="ships-stat-box" title="View ships tracked trend">
                     <div class="stat-value" id="total-ships">-</div>
                     <div class="stat-label">Ships Tracked</div>
+                    <svg class="hero-sparkline" id="ships-hero-sparkline" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points=""></polyline></svg>
                 </div>
                 <div class="stat-box stat-box-link" id="co2-stat-box" title="View emissions trend">
                     <div class="stat-value" id="total-co2">-</div>
                     <div class="stat-label" id="co2-label">Total CO2 (million tonnes)</div>
+                    <svg class="hero-sparkline" id="co2-hero-sparkline" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points=""></polyline></svg>
                 </div>
                 <div class="stat-box">
                     <div class="stat-value" id="total-ets">-</div>
@@ -674,6 +690,27 @@
         const yearlyTotals = {};
 
         // Pre-load totals from all years for the trend chart
+        function renderHeroSparkline(svgId, values) {
+            const points = values.map((v, i) => ({ i, v })).filter(p => p.v !== null && p.v !== undefined);
+            if (points.length < 2) return;
+            const min = Math.min(...points.map(p => p.v));
+            const max = Math.max(...points.map(p => p.v));
+            const range = max - min || 1;
+            const coords = points.map(p => {
+                const x = (p.i / (values.length - 1)) * 100;
+                const y = 28 - ((p.v - min) / range) * 26;
+                return `${x.toFixed(1)},${y.toFixed(1)}`;
+            }).join(' ');
+            const svg = document.getElementById(svgId);
+            if (svg) svg.querySelector('polyline').setAttribute('points', coords);
+        }
+
+        function renderHeroSparklines() {
+            const years = ['2020', '2021', '2022', '2023', '2024', '2025'];
+            renderHeroSparkline('co2-hero-sparkline', years.map(y => yearlyTotals[y] ? yearlyTotals[y].emissions / 1000000 : null));
+            renderHeroSparkline('ships-hero-sparkline', years.map(y => yearlyTotals[y] ? yearlyTotals[y].ships : null));
+        }
+
         ['2020', '2021', '2022', '2023', '2024', '2025'].forEach(year => {
             fetch(`json/${year}_ships_data.json?v=2`)
                 .then(r => r.json())
@@ -683,6 +720,7 @@
                         ships: data.total_ships,
                         label: year >= '2024' ? 'CO2-eq' : 'CO2'
                     };
+                    renderHeroSparklines();
                 })
                 .catch(() => {});
         });
