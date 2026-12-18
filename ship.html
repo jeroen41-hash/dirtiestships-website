@@ -32,6 +32,7 @@
     <title>Ship Details - Dirtiest Ships</title>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dirtiestships.com/"},{"@type":"ListItem","position":2,"name":"Ships","item":"https://dirtiestships.com/"},{"@type":"ListItem","position":3,"name":"Ship Details"}]}</script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/fuel-bands.js"></script>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -286,15 +287,7 @@
             `;
         }
 
-        function getCFactorFuel(cf) {
-            if (cf < 1.5) return { fuel: 'Methanol', color: '#2ecc71' };
-            if (cf < 2.2) return { fuel: 'Ethanol / low-carbon blend', color: '#27ae60' };
-            if (cf < 2.9) return { fuel: 'LNG', color: '#3498db' };
-            if (cf < 3.05) return { fuel: 'LPG / LNG mix', color: '#9b59b6' };
-            if (cf < 3.15) return { fuel: 'HFO', color: '#e67e22' };
-            if (cf < 3.25) return { fuel: 'MDO / MGO', color: '#e74c3c' };
-            return { fuel: 'Unknown mix', color: '#e74c3c' };
-        }
+        // getCFactorFuel() is defined in js/fuel-bands.js, shared with index.html's LNG filter.
 
         function buildCFactorSection() {
             // Collect C-Factor data across all years

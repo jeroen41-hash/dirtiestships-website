@@ -39,6 +39,7 @@
      crossorigin="anonymous"></script>
     <title>Dirtiest Ships in Europe – CO₂ Emissions Ranking | DirtiestShips.com</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/fuel-bands.js"></script>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -379,7 +380,7 @@
                     ship.imo.includes(searchTerm);
                 const matchesType = !typeFilter || ship.type === typeFilter;
                 const matchesGreenTech = !greenTech ||
-                    (greenTech === 'lng'  && ship.c_factor >= 2.5 && ship.c_factor < 3.0) ||
+                    (greenTech === 'lng'  && isLngFuelled(ship.c_factor)) ||
                     (greenTech === 'meoh' && meohVessels.has(ship.imo)) ||
                     (greenTech === 'ccs'  && ccsVessels.has(ship.imo)) ||
                     (greenTech === 'wind' && windVessels.has(ship.imo));
