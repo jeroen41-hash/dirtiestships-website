@@ -736,11 +736,15 @@
             const emissions = years.map(y => yearlyTotals[y] ? yearlyTotals[y].emissions / 1000000 : null);
             const labels = years.map(y => yearlyTotals[y] ? `${y}${y >= '2024' ? ' (CO2-eq)' : ''}` : y);
 
+            const tokenStyle = getComputedStyle(document.documentElement);
+            const accentColor = tokenStyle.getPropertyValue('--accent').trim();
+            const sevEColor = tokenStyle.getPropertyValue('--sev-e').trim();
+
             const barColors = emissions.map((val, i) => {
-                if (i === 0 || val === null) return '#4ecdc4';
+                if (i === 0 || val === null) return accentColor;
                 const prev = emissions[i - 1];
-                if (prev === null) return '#4ecdc4';
-                return val > prev ? '#ff6b6b' : '#4ecdc4';
+                if (prev === null) return accentColor;
+                return val > prev ? sevEColor : accentColor;
             });
 
             if (trendChart) trendChart.destroy();
@@ -818,11 +822,15 @@
             const years = ['2020', '2021', '2022', '2023', '2024', '2025'];
             const ships = years.map(y => yearlyTotals[y] ? yearlyTotals[y].ships : null);
 
+            const tokenStyle = getComputedStyle(document.documentElement);
+            const accentColor = tokenStyle.getPropertyValue('--accent').trim();
+            const sevEColor = tokenStyle.getPropertyValue('--sev-e').trim();
+
             const barColors = ships.map((val, i) => {
-                if (i === 0 || val === null) return '#4ecdc4';
+                if (i === 0 || val === null) return accentColor;
                 const prev = ships[i - 1];
-                if (prev === null) return '#4ecdc4';
-                return val > prev ? '#4ecdc4' : '#ff6b6b';
+                if (prev === null) return accentColor;
+                return val > prev ? accentColor : sevEColor;
             });
 
             if (shipsTrendChart) shipsTrendChart.destroy();
