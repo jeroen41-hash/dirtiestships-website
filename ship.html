@@ -220,7 +220,7 @@
                 <div class="not-found">
                     <h2>Ship Not Found</h2>
                     <p>${message}</p>
-                    <p style="margin-top: 20px;"><a href="index.html" style="color: #4ecdc4;">Back to Ship Rankings</a></p>
+                    <p style="margin-top: 20px;"><a href="index.html" style="color: var(--accent);">Back to Ship Rankings</a></p>
                 </div>
             `;
         }
@@ -972,10 +972,16 @@
                     <div class="comparison-note">
                         <strong>Note:</strong> Ships are ranked by actual efficiency (CO₂ per transport work) - lower values indicate better fuel efficiency.
                         Only ships with reported transport work data are shown.
-                        <a href="compare.html?id=${encodeId(ship.imo)}" style="color: #4ecdc4;">View full peer comparison →</a>
+                        <a href="compare.html?id=${encodeId(ship.imo)}" style="color: var(--accent);">View full peer comparison →</a>
                     </div>
                 </div>
             `;
+        }
+
+        // Converts a 6-digit hex token value (e.g. --sev-e) to rgba() with the given alpha.
+        function withAlpha(hex, alpha) {
+            const n = parseInt(hex.replace('#', ''), 16);
+            return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
         }
 
         function renderPeerComparisonChart() {
@@ -991,8 +997,12 @@
             const labels = ships.map(s => s.name.length > 20 ? s.name.substring(0, 20) + '...' : s.name);
             // Use actual efficiency only
             const data = ships.map(s => s.actualEfficiency);
-            const colors = ships.map(s => s.imo === selectedImo ? '#4ecdc4' : 'rgba(255, 107, 107, 0.7)');
-            const borderColors = ships.map(s => s.imo === selectedImo ? '#4ecdc4' : '#ff6b6b');
+            const tokenStyle = getComputedStyle(document.documentElement);
+            const accentColor = tokenStyle.getPropertyValue('--accent').trim();
+            const sevEColor = tokenStyle.getPropertyValue('--sev-e').trim();
+            const peerColor = withAlpha(sevEColor, 0.7);
+            const colors = ships.map(s => s.imo === selectedImo ? accentColor : peerColor);
+            const borderColors = ships.map(s => s.imo === selectedImo ? accentColor : sevEColor);
 
             const axisLabel = `${metric.label} - Lower is Better`;
 
@@ -1104,10 +1114,13 @@
                 tableBody.innerHTML = tableHtml;
             }
 
-            // Color bars based on trend (improvement = green, worsening = red)
+            // Color bars based on trend (improvement = accent, worsening = --sev-e)
+            const tokenStyle = getComputedStyle(document.documentElement);
+            const accentColor = tokenStyle.getPropertyValue('--accent').trim();
+            const sevEColor = tokenStyle.getPropertyValue('--sev-e').trim();
             const colors = data.map((d, i) => {
-                if (i === 0) return '#4ecdc4';
-                return d.value < data[i-1].value ? '#4ecdc4' : '#ff6b6b';
+                if (i === 0) return accentColor;
+                return d.value < data[i-1].value ? accentColor : sevEColor;
             });
 
             new Chart(ctx.getContext('2d'), {
@@ -1159,6 +1172,9 @@
 
         function renderChart(data) {
             const ctx = document.getElementById('emissionsChart').getContext('2d');
+            const tokenStyle = getComputedStyle(document.documentElement);
+            const accentColor = tokenStyle.getPropertyValue('--accent').trim();
+            const sevEColor = tokenStyle.getPropertyValue('--sev-e').trim();
 
             new Chart(ctx, {
                 type: 'bar',
@@ -1168,14 +1184,14 @@
                         label: 'Emissions (tonnes)',
                         data: data.map(d => d.co2),
                         backgroundColor: data.map((d, i) => {
-                            if (i === 0) return '#4ecdc4';
+                            if (i === 0) return accentColor;
                             const prev = data[i-1].co2;
-                            return d.co2 > prev ? '#ff6b6b' : '#4ecdc4';
+                            return d.co2 > prev ? sevEColor : accentColor;
                         }),
                         borderColor: data.map((d, i) => {
-                            if (i === 0) return '#4ecdc4';
+                            if (i === 0) return accentColor;
                             const prev = data[i-1].co2;
-                            return d.co2 > prev ? '#ff6b6b' : '#4ecdc4';
+                            return d.co2 > prev ? sevEColor : accentColor;
                         }),
                         borderWidth: 1
                     }]
