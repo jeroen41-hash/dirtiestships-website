@@ -350,6 +350,79 @@
         loadTypeComparison().then(merged => {
             renderFleetCompositionChart(merged);
         });
+
+        function loadCountryShares(totals) {
+            return Promise.all(TRENDS_YEARS.map(year =>
+                fetch(`json/${year}_countries_top20.json?v=2`).then(r => r.json())
+            )).then(rowsPerYear => {
+                const field = year => year >= '2024' ? 'co2eq' : 'co2';
+                const byYear = {};
+                TRENDS_YEARS.forEach((year, i) => { byYear[year] = rowsPerYear[i]; });
+
+                const top5 = byYear['2025'].slice(0, 5).map(r => r.country);
+
+                const series = top5.map(country => ({
+                    country,
+                    // null for a year where this state isn't in that year's top 20 —
+                    // Chart.js renders a null point as a gap, never a zero.
+                    shares: TRENDS_YEARS.map(year => {
+                        const rows = byYear[year];
+                        const idx = rows.findIndex(r => r.country === country);
+                        if (idx === -1) return null;
+                        return rows[idx][field(year)] / totals[year].emissions * 100;
+                    })
+                }));
+
+                return series;
+            });
+        }
+
+        function renderFlagStateShiftsChart(series) {
+            const palette = ['--accent', '--sev-a', '--sev-b', '--sev-c', '--sev-d'];
+
+            const ctx = document.getElementById('flag-state-shifts-chart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: TRENDS_YEARS.map(y => y >= '2024' ? `${y} (CO2-eq)` : y),
+                    datasets: series.map((s, i) => {
+                        const color = tokenColor(palette[i % palette.length]);
+                        return {
+                            label: s.country,
+                            data: s.shares,
+                            borderColor: color,
+                            backgroundColor: color,
+                            pointBackgroundColor: color,
+                            spanGaps: false,
+                            tension: 0.2
+                        };
+                    })
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: true },
+                        tooltip: {
+                            callbacks: {
+                                label: context => context.parsed.y === null
+                                    ? `${context.dataset.label}: outside top 20`
+                                    : `${context.dataset.label}: ${context.parsed.y.toFixed(1)}% of total`
+                            }
+                        }
+                    },
+                    scales: {
+                        y: { title: { display: true, text: '% of total emissions' } }
+                    }
+                }
+            });
+        }
+
+        loadYearlyTotals().then(totals => {
+            loadCountryShares(totals).then(series => {
+                renderFlagStateShiftsChart(series);
+            });
+        });
     </script>
 </body>
 </html>
