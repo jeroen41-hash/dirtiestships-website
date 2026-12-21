@@ -286,7 +286,7 @@
             // Update UI labels
             document.getElementById('subtitle').textContent = `EU MRV Annual ${co2Label} Emissions Ranking ${year}`;
             document.getElementById('co2-label').textContent = `Total ${co2Label} (million tonnes)`;
-            document.getElementById('co2-header').textContent = `${co2Label} (m tonnes)`;
+            document.getElementById('co2-header').firstChild.nodeValue = `${co2Label} (m tonnes)`;
             document.getElementById('co2-header').dataset.sort = co2Field;
             // C-Factor column always visible
 

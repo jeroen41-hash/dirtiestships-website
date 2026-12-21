@@ -53,13 +53,13 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: rgba(78, 205, 196, 0.3);
+    background: color-mix(in srgb, var(--accent) 30%, transparent);
     border-radius: 4px;
     transition: background 0.2s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: rgba(78, 205, 196, 0.5);
+    background: color-mix(in srgb, var(--accent) 50%, transparent);
 }
 
 ::-webkit-scrollbar-corner {
@@ -69,7 +69,7 @@ body {
 /* Firefox */
 * {
     scrollbar-width: thin;
-    scrollbar-color: rgba(78, 205, 196, 0.3) rgba(0, 0, 0, 0.2);
+    scrollbar-color: color-mix(in srgb, var(--accent) 30%, transparent) rgba(0, 0, 0, 0.2);
 }
 
 /* ============================================
@@ -228,7 +228,7 @@ nav a.nav-sister:hover {
 }
 
 .stat-box-link:hover {
-    background: rgba(78, 205, 196, 0.2);
+    background: color-mix(in srgb, var(--accent) 20%, transparent);
     border-color: var(--accent);
     transform: translateY(-2px);
 }
@@ -257,7 +257,7 @@ nav a.nav-sister:hover {
 
 .trend-popup {
     background: var(--panel);
-    border: 1px solid rgba(78, 205, 196, 0.3);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
     border-radius: 12px;
     padding: 30px;
     max-width: 600px;
@@ -335,7 +335,7 @@ nav a.nav-sister:hover {
 
 .search-box input:focus {
     background: rgba(255,255,255,0.15);
-    box-shadow: 0 0 0 2px rgba(78, 205, 196, 0.3);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 /* ============================================
@@ -354,7 +354,7 @@ nav a.nav-sister:hover {
     border-radius: 12px;
     margin-top: 8px;
     box-shadow: 0 8px 32px rgba(0,0,0,0.4);
-    border: 1px solid rgba(78, 205, 196, 0.2);
+    border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
     max-height: 400px;
     overflow-y: auto;
     z-index: 100;
@@ -395,13 +395,13 @@ nav a.nav-sister:hover {
 
 .autocomplete-item:hover,
 .autocomplete-item.selected {
-    background: rgba(78, 205, 196, 0.15);
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
 }
 
 .autocomplete-item-icon {
     width: 32px;
     height: 32px;
-    background: rgba(78, 205, 196, 0.1);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
     border-radius: 8px;
     display: flex;
     align-items: center;
@@ -433,7 +433,7 @@ nav a.nav-sister:hover {
 }
 
 .autocomplete-item-name mark {
-    background: rgba(78, 205, 196, 0.3);
+    background: color-mix(in srgb, var(--accent) 30%, transparent);
     color: var(--accent);
     border-radius: 2px;
     padding: 0 2px;
@@ -534,11 +534,11 @@ th {
     user-select: none;
     white-space: nowrap;
     backdrop-filter: blur(10px);
-    border-bottom: 2px solid rgba(78, 205, 196, 0.3);
+    border-bottom: 2px solid color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 th:hover {
-    background: rgba(78, 205, 196, 0.2);
+    background: color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 th.sorted-asc::after {
@@ -549,12 +549,15 @@ th.sorted-desc::after {
     content: ' ▼';
 }
 
+th .sortcue { margin-left: 6px; opacity: 0.5; font-size: 0.85em; }
+th.sorted-asc .sortcue, th.sorted-desc .sortcue { display: none; }
+
 tr:nth-child(even) {
     background: rgba(255,255,255,0.03);
 }
 
 tr:hover {
-    background: rgba(78, 205, 196, 0.1);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
 /* ============================================
@@ -832,7 +835,7 @@ tr.emission-minimal {
     border-radius: 16px;
     overflow: hidden;
     margin-bottom: 30px;
-    border: 1px solid rgba(78, 205, 196, 0.2);
+    border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 .ship-hero-bg {
@@ -860,12 +863,12 @@ tr.emission-minimal {
 .ship-type-icon {
     width: 120px;
     height: 120px;
-    background: linear-gradient(135deg, rgba(78, 205, 196, 0.2), rgba(78, 205, 196, 0.05));
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 20%, transparent), color-mix(in srgb, var(--accent) 5%, transparent));
     border-radius: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgba(78, 205, 196, 0.3);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .ship-type-icon svg {
@@ -1174,12 +1177,12 @@ tr.emission-minimal {
 }
 
 .trend-indicator.up {
-    background: rgba(255, 107, 107, 0.15);
+    background: color-mix(in srgb, var(--sev-e) 15%, transparent);
     color: var(--sev-e);
 }
 
 .trend-indicator.down {
-    background: rgba(78, 205, 196, 0.15);
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
     color: var(--accent);
 }
 
@@ -1256,7 +1259,7 @@ tr.emission-minimal {
    CII IMPROVEMENT SECTION
    ============================================ */
 .cii-improvement-section {
-    border: 1px solid rgba(255, 107, 107, 0.3);
+    border: 1px solid color-mix(in srgb, var(--sev-e) 30%, transparent);
     background: rgba(20, 10, 15, 0.6);
 }
 
@@ -1284,8 +1287,8 @@ tr.emission-minimal {
 }
 
 .improvement-target.target-compliance {
-    border-color: rgba(78, 205, 196, 0.4);
-    background: rgba(78, 205, 196, 0.05);
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    background: color-mix(in srgb, var(--accent) 5%, transparent);
 }
 
 .target-header {
@@ -1496,7 +1499,7 @@ tr.emission-minimal {
 .comparison-note {
     margin-top: 20px;
     padding: 15px;
-    background: rgba(78, 205, 196, 0.1);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
     border-left: 3px solid var(--accent);
     border-radius: 5px;
     font-size: 0.9rem;
@@ -1504,7 +1507,7 @@ tr.emission-minimal {
 }
 
 .note {
-    background: rgba(78, 205, 196, 0.1);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
     padding: 20px;
     border-left: 4px solid var(--accent);
     margin-top: 30px;
@@ -1520,12 +1523,12 @@ tr.emission-minimal {
    ============================================ */
 /* Country rows in company table */
 tr.country-row {
-    background: linear-gradient(90deg, rgba(78, 205, 196, 0.1), transparent);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent);
     border-left: 3px solid var(--accent);
 }
 
 tr.country-row:hover {
-    background: linear-gradient(90deg, rgba(78, 205, 196, 0.2), rgba(78, 205, 196, 0.05));
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 20%, transparent), color-mix(in srgb, var(--accent) 5%, transparent));
 }
 
 tr.country-row td {
@@ -1539,7 +1542,7 @@ tr.country-row .co2-value {
 
 .country-label {
     font-size: 0.7rem;
-    background: rgba(78, 205, 196, 0.2);
+    background: color-mix(in srgb, var(--accent) 20%, transparent);
     padding: 2px 6px;
     border-radius: 4px;
     margin-left: 8px;
@@ -1658,7 +1661,7 @@ tr.country-row .co2-value {
     width: 100%;
     padding: 15px 20px;
     font-size: 1.1rem;
-    border: 2px solid rgba(78, 205, 196, 0.3);
+    border: 2px solid color-mix(in srgb, var(--accent) 30%, transparent);
     border-radius: 10px;
     background: rgba(255,255,255,0.05);
     color: #fff;
@@ -1680,7 +1683,7 @@ tr.country-row .co2-value {
     left: 0;
     right: 0;
     background: var(--panel);
-    border: 1px solid rgba(78, 205, 196, 0.3);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
     border-radius: 10px;
     margin-top: 5px;
     max-height: 300px;
@@ -1701,7 +1704,7 @@ tr.country-row .co2-value {
 }
 
 .search-result-item:hover {
-    background: rgba(78, 205, 196, 0.1);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
 .search-result-item:last-child {
@@ -1794,11 +1797,11 @@ tr.country-row .co2-value {
 }
 
 .ranking-table tr:hover {
-    background: rgba(78, 205, 196, 0.1);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
 .ranking-table tr.selected-row {
-    background: rgba(78, 205, 196, 0.2);
+    background: color-mix(in srgb, var(--accent) 20%, transparent);
     border-left: 3px solid var(--accent);
 }
 
@@ -1851,14 +1854,14 @@ tr.country-row .co2-value {
     padding: 10px 20px;
     border: none;
     border-radius: 5px;
-    background: rgba(78, 205, 196, 0.3);
+    background: color-mix(in srgb, var(--accent) 30%, transparent);
     color: #fff;
     cursor: pointer;
     font-size: 1rem;
 }
 
 .pagination button:hover:not(:disabled) {
-    background: rgba(78, 205, 196, 0.5);
+    background: color-mix(in srgb, var(--accent) 50%, transparent);
 }
 
 .pagination button:disabled {
@@ -2090,6 +2093,6 @@ footer a:hover {
    CII RATING STYLES
    ============================================ */
 
-.cii-over { color: #e74c3c; }
-.cii-under { color: #2ecc71; }
+.cii-over { color: var(--sev-e); }
+.cii-under { color: var(--sev-a); }
 

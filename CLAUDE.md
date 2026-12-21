@@ -66,8 +66,8 @@ To process new Excel files into JSON:
 - GitHub Pages hosting
 
 ## Design
-- Dark theme background: `#1a1a2e` to `#16213e` gradient
-- Accent colors: teal `#4ecdc4`, coral `#ff6b6b`
+- Colors come from design tokens defined in `css/styles.css`'s `:root`: `--bg`, `--panel`, `--border`, `--text`, `--text-muted`, `--accent` (teal, `#35D6C6`), `--sev-a` through `--sev-e` (a severity ramp from best/green to worst/red), and `--fuel` (a separate blue, `#7B93D1`, used for fuel-type styling).
+- New code should never hardcode a color literal (hex or rgba). In CSS, use `var(--token)`; for an alpha tint, use `color-mix(in srgb, var(--token) N%, transparent)` instead of a decimal `rgba(...)`. In JS (e.g. for Chart.js canvas rendering, which can't resolve `var()` directly), read a token's value with `getComputedStyle(document.documentElement).getPropertyValue('--token').trim()`.
 - Header images: grayscale ship smoke photos with gradient masks
 - Responsive design with mobile breakpoints
 
