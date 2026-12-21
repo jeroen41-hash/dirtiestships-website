@@ -98,7 +98,7 @@
         }
 
         .cii-filters select {
-            background: #1a1a2e;
+            background: var(--panel);
             border: 1px solid rgba(255,255,255,0.2);
             color: #fff;
             padding: 8px 12px;
@@ -107,7 +107,7 @@
         }
 
         .cii-filters select option {
-            background: #1a1a2e;
+            background: var(--panel);
             color: #fff;
         }
 
@@ -164,17 +164,17 @@
             letter-spacing: 0.5px;
         }
 
-        .rating-A { color: #22c55e; }
-        .rating-B { color: #84cc16; }
-        .rating-C { color: #eab308; }
-        .rating-D { color: #f97316; }
-        .rating-E { color: #ef4444; }
+        .rating-A { color: var(--sev-a); }
+        .rating-B { color: var(--sev-b); }
+        .rating-C { color: var(--sev-c); }
+        .rating-D { color: var(--sev-d); }
+        .rating-E { color: var(--sev-e); }
 
-        .bg-A { background-color: #22c55e; }
-        .bg-B { background-color: #84cc16; }
-        .bg-C { background-color: #eab308; }
-        .bg-D { background-color: #f97316; }
-        .bg-E { background-color: #ef4444; }
+        .bg-A { background-color: var(--sev-a); }
+        .bg-B { background-color: var(--sev-b); }
+        .bg-C { background-color: var(--sev-c); }
+        .bg-D { background-color: var(--sev-d); }
+        .bg-E { background-color: var(--sev-e); }
 
         .threshold-line {
             position: absolute;
@@ -199,8 +199,8 @@
         .loading-spinner {
             width: 50px;
             height: 50px;
-            border: 4px solid rgba(78, 205, 196, 0.2);
-            border-top-color: #4ecdc4;
+            border: 4px solid color-mix(in srgb, var(--accent) 20%, transparent);
+            border-top-color: var(--accent);
             border-radius: 50%;
             animation: spin 1s linear infinite;
         }
@@ -236,11 +236,11 @@
         </header>
 
         <div class="chart-container">
-            <h3 style="color: #4ecdc4; margin-bottom: 10px;">Carbon Intensity Indicator (CII) Distribution</h3>
+            <h3 style="color: var(--accent); margin-bottom: 10px;">Carbon Intensity Indicator (CII) Distribution</h3>
             <p style="color: #888; font-size: 0.9rem; margin-bottom: 20px;">
                 Each dot represents a ship. Lower CII values indicate better carbon efficiency.
                 Ships above the reference line (CII ratio > 1) exceed their required emissions intensity.
-                <span id="outlier-note" style="color: #f97316;"></span>
+                <span id="outlier-note" style="color: var(--sev-d);"></span>
             </p>
 
             <div class="cii-stats" id="cii-stats">
@@ -292,7 +292,7 @@
             <div class="note">
                 <strong>About CII:</strong> The Carbon Intensity Indicator measures grams of CO₂ emitted per cargo-carrying capacity and nautical mile traveled.
                 IMO requires ships rated D for 3 consecutive years or E for 1 year to submit a corrective action plan.
-                Ratings are calculated using the <a href="https://www.imo.org/en/MediaCentre/HotTopics/Pages/EEXI-CII-FAQ.aspx" target="_blank" style="color: #4ecdc4;">IMO CII framework</a>.
+                Ratings are calculated using the <a href="https://www.imo.org/en/MediaCentre/HotTopics/Pages/EEXI-CII-FAQ.aspx" target="_blank" style="color: var(--accent);">IMO CII framework</a>.
             </div>
         </div>
 
@@ -364,7 +364,7 @@
                 <h3 class="question">Is Annual Efficiency Ratio (AER) the same as CII?</h3>
                 <p>
                     <strong>AER (Annual Efficiency Ratio)</strong> is the carbon-intensity metric used by the
-                    <a href="https://www.poseidonprinciples.org/" target="_blank" style="color: #4ecdc4;">Poseidon Principles</a>
+                    <a href="https://www.poseidonprinciples.org/" target="_blank" style="color: var(--accent);">Poseidon Principles</a>
                     for ship-finance climate alignment, measured in grams of CO₂ per deadweight-tonne-mile — the
                     same units and, for most ship types, the same formula as IMO's attained CII. IMO's CII
                     framework took that existing AER calculation and added the A-E letter-grade bands and the
@@ -402,12 +402,13 @@
             return `ship.html?id=${btoa(imo).replace(/=/g, '')}`;
         }
 
+        const _rootStyle = getComputedStyle(document.documentElement);
         const RATING_COLORS = {
-            'A': '#22c55e',
-            'B': '#84cc16',
-            'C': '#eab308',
-            'D': '#f97316',
-            'E': '#ef4444'
+            'A': _rootStyle.getPropertyValue('--sev-a').trim(),
+            'B': _rootStyle.getPropertyValue('--sev-b').trim(),
+            'C': _rootStyle.getPropertyValue('--sev-c').trim(),
+            'D': _rootStyle.getPropertyValue('--sev-d').trim(),
+            'E': _rootStyle.getPropertyValue('--sev-e').trim()
         };
 
         async function loadData() {
