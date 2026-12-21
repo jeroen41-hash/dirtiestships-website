@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VWX5EMQSLM"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-VWX5EMQSLM');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shipping's reported CO2 emissions, 2020-2025: how much they've grown, whether a bigger fleet or dirtier ships is driving it, which vessel types lead, and which flag states' share is shifting - from six years of EU MRV data.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://dirtiestships.com/trends.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dirtiestships.com/trends.html">
+    <meta property="og:title" content="Shipping Emissions: The 2020-2025 Trend | DirtiestShips">
+    <meta property="og:description" content="How much shipping's reported CO2 has grown since 2020, what's driving it, and which flag states' share is shifting - from six years of EU MRV data.">
+    <meta property="og:site_name" content="Dirtiest Ships">
+    <meta property="og:image" content="https://dirtiestships.com/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://dirtiestships.com/trends.html">
+    <meta name="twitter:title" content="Shipping Emissions: The 2020-2025 Trend | DirtiestShips">
+    <meta name="twitter:description" content="How much shipping's reported CO2 has grown since 2020, what's driving it, and which flag states' share is shifting - from six years of EU MRV data.">
+    <meta name="twitter:image" content="https://dirtiestships.com/images/og-image.png">
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9641573711172527"
+     crossorigin="anonymous"></script>
+    <title>Shipping Emissions: The 2020-2025 Trend | DirtiestShips</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .trends-lead {
+            font-size: 1.15rem;
+            max-width: 72ch;
+            line-height: 1.6;
+            color: var(--text);
+        }
+
+        .trends-section {
+            margin-bottom: 40px;
+            scroll-margin-top: 20px;
+        }
+
+        .trends-section h2 {
+            color: var(--accent);
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .trends-section p {
+            max-width: 72ch;
+            line-height: 1.6;
+            color: var(--text);
+            margin-top: 16px;
+        }
+
+        .trends-closing {
+            border-top: 1px solid var(--border);
+            padding-top: 30px;
+        }
+
+        .trends-closing p {
+            max-width: 72ch;
+            line-height: 1.6;
+            color: var(--text-muted);
+        }
+
+        .trends-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            margin-top: 16px;
+        }
+
+        .trends-links a {
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="images/ship-smoke-left.jpg" alt="" class="header-img header-img-left">
+            <img src="images/ship-smoke-right.jpg" alt="" class="header-img header-img-right">
+            <h1>Shipping Emissions: The 2020-2025 Trend</h1>
+            <p class="subtitle">Six years of EU MRV data, in one story</p>
+            <nav>
+                <a href="index.html">Rankings</a>
+                <a href="charts.html">Charts</a>
+                <a href="compare.html">Compare</a>
+                <a href="cii.html">CII Ratings</a>
+                <a href="trends.html" class="active">Trends</a>
+                <a href="news.html">News</a>
+                <a href="blog.html">Blog</a>
+                <a href="FAQ.html">Why?</a>
+                <a href="https://cleanestships.com" target="_blank" rel="noopener" class="nav-sister">↗ CleanestShips</a>
+                <a href="https://voyagedistance.com" target="_blank" rel="noopener" class="nav-sister">↗ VoyageDistance</a>
+            </nav>
+        </header>
+
+        <div class="content">
+            <p class="trends-lead" id="trends-lead"></p>
+        </div>
+
+        <section class="trends-section chart-container" id="emissions-growth">
+            <h2>Total emissions, 2020-2025</h2>
+            <div class="chart-wrapper">
+                <canvas id="emissions-growth-chart"></canvas>
+            </div>
+            <p id="emissions-growth-text"></p>
+        </section>
+
+        <section class="trends-section chart-container" id="fleet-growth">
+            <h2>Fleet size, 2020-2025</h2>
+            <div class="chart-wrapper">
+                <canvas id="fleet-growth-chart"></canvas>
+            </div>
+            <p id="fleet-growth-text"></p>
+        </section>
+
+        <section class="trends-section chart-container" id="fleet-composition">
+            <h2>What's driving it: emissions by ship type</h2>
+            <div class="chart-wrapper">
+                <canvas id="fleet-composition-chart"></canvas>
+            </div>
+            <p id="fleet-composition-text"></p>
+        </section>
+
+        <section class="trends-section chart-container" id="flag-state-shifts">
+            <h2>Flag states: who's gaining share</h2>
+            <div class="chart-wrapper">
+                <canvas id="flag-state-shifts-chart"></canvas>
+            </div>
+            <p id="flag-state-shifts-text"></p>
+        </section>
+
+        <section class="trends-section trends-closing content" id="methodology">
+            <h2>Methodology &amp; further reading</h2>
+            <p id="methodology-text"></p>
+            <div class="trends-links">
+                <a href="index.html">Full ship rankings &rarr;</a>
+                <a href="countries.html">All flag states, by year &rarr;</a>
+                <a href="companies.html">By company &rarr;</a>
+                <a href="cii.html">CII ratings explained &rarr;</a>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-links">
+                <a href="FAQ.html">FAQ</a>
+                <a href="rules.html">Regulations</a>
+                <a href="disclaimer.html">Disclaimer</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="mailto:hello@dirtiestships.com">hello@dirtiestships.com</a>
+            </div>
+            <p>Data source: <a href="https://mrv.emsa.europa.eu/" target="_blank">EU MRV Regulation</a></p>
+            <p>This data shows annual CO2 emissions from ships calling at EU/EEA ports.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Chart implementations added in later tasks.
+    </script>
+</body>
+</html>
