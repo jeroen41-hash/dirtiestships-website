@@ -119,8 +119,11 @@
                         chart.destroy();
                     }
 
+                    const rootStyle = getComputedStyle(document.documentElement);
+                    const accentColor = rootStyle.getPropertyValue('--accent').trim();
+                    const sevEColor = rootStyle.getPropertyValue('--sev-e').trim();
                     const colors = [
-                        '#ff6b6b', '#4ecdc4', '#ffe66d', '#95e1d3', '#f38181',
+                        sevEColor, accentColor, '#ffe66d', '#95e1d3', '#f38181',
                         '#aa96da', '#fcbad3', '#a8d8ea', '#ff9a3c', '#1fab89',
                         '#62d2a2', '#9df3c4', '#d7fbe8', '#f9ed69', '#f08a5d',
                         '#b83b5e', '#6a2c70', '#c9b1ff', '#5c969e', '#ffc75f'
