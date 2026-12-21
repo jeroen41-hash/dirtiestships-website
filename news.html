@@ -47,7 +47,7 @@
             border-radius: 8px;
             padding: 25px;
             margin-bottom: 20px;
-            border-left: 4px solid #4ecdc4;
+            border-left: 4px solid var(--accent);
         }
 
         .news-item:hover {
@@ -74,7 +74,7 @@
         }
 
         .news-title a:hover {
-            color: #4ecdc4;
+            color: var(--accent);
         }
 
         .news-summary {
@@ -109,7 +109,7 @@
         }
 
         .news-source a {
-            color: #4ecdc4;
+            color: var(--accent);
             text-decoration: none;
         }
 
@@ -124,8 +124,8 @@
         }
 
         .news-tag {
-            background: rgba(78, 205, 196, 0.2);
-            color: #4ecdc4;
+            background: color-mix(in srgb, var(--accent) 20%, transparent);
+            color: var(--accent);
             padding: 3px 10px;
             border-radius: 12px;
             font-size: 0.8em;
@@ -142,7 +142,7 @@
         }
 
         .news-ship-link {
-            color: #4ecdc4;
+            color: var(--accent);
             text-decoration: none;
             margin-right: 10px;
             font-size: 0.9em;
@@ -154,8 +154,8 @@
 
         .read-more-btn {
             background: none;
-            border: 1px solid #4ecdc4;
-            color: #4ecdc4;
+            border: 1px solid var(--accent);
+            color: var(--accent);
             padding: 5px 15px;
             border-radius: 4px;
             cursor: pointer;
@@ -164,8 +164,8 @@
         }
 
         .read-more-btn:hover {
-            background: #4ecdc4;
-            color: #1a1a2e;
+            background: var(--accent);
+            color: var(--bg);
         }
 
         .no-news {
@@ -180,9 +180,9 @@
         }
 
         .load-more-btn {
-            background: rgba(78, 205, 196, 0.2);
-            border: 1px solid #4ecdc4;
-            color: #4ecdc4;
+            background: color-mix(in srgb, var(--accent) 20%, transparent);
+            border: 1px solid var(--accent);
+            color: var(--accent);
             padding: 12px 30px;
             border-radius: 6px;
             cursor: pointer;
@@ -191,8 +191,8 @@
         }
 
         .load-more-btn:hover {
-            background: #4ecdc4;
-            color: #1a1a2e;
+            background: var(--accent);
+            color: var(--bg);
         }
 
         .load-more-btn:disabled {
