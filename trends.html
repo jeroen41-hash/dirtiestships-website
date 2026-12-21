@@ -273,9 +273,82 @@
             });
         }
 
+        function mergeTypeSubcategories(rows, field) {
+            const PARENT_OF = {
+                'Passenger ship (Cruise Passenger ship)': 'Passenger ship',
+                'Other ship types (Offshore)': 'Other ship types'
+            };
+            const merged = new Map();
+            rows.forEach(row => {
+                const parent = PARENT_OF[row.type] || row.type;
+                const existing = merged.get(parent) || { value: 0, count: 0 };
+                existing.value += row[field];
+                existing.count += row.count;
+                merged.set(parent, existing);
+            });
+            return merged;
+        }
+
+        function loadTypeComparison() {
+            return Promise.all([
+                fetch('json/2020_ships_by_type.json?v=2').then(r => r.json()),
+                fetch('json/2025_ships_by_type.json?v=2').then(r => r.json())
+            ]).then(([rows2020, rows2025]) => ({
+                2020: mergeTypeSubcategories(rows2020, 'co2'),
+                2025: mergeTypeSubcategories(rows2025, 'co2eq')
+            }));
+        }
+
+        function renderFleetCompositionChart(merged) {
+            const accent = tokenColor('--accent');
+            const fuel = tokenColor('--fuel');
+
+            const total2020 = Array.from(merged[2020].values()).reduce((s, v) => s + v.value, 0);
+            const total2025 = Array.from(merged[2025].values()).reduce((s, v) => s + v.value, 0);
+
+            // Order categories by their 2025 share, descending.
+            const categories = Array.from(merged[2025].keys())
+                .sort((a, b) => merged[2025].get(b).value - merged[2025].get(a).value);
+
+            const share2020 = categories.map(c => (merged[2020].get(c)?.value || 0) / total2020 * 100);
+            const share2025 = categories.map(c => (merged[2025].get(c)?.value || 0) / total2025 * 100);
+
+            const ctx = document.getElementById('fleet-composition-chart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: categories,
+                    datasets: [
+                        { label: '2020 share of emissions', data: share2020, backgroundColor: fuel },
+                        { label: '2025 share of emissions', data: share2025, backgroundColor: accent }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    plugins: {
+                        legend: { display: true },
+                        tooltip: {
+                            callbacks: {
+                                label: context => `${context.dataset.label}: ${context.parsed.x.toFixed(1)}%`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { title: { display: true, text: '% of total emissions' } }
+                    }
+                }
+            });
+        }
+
         loadYearlyTotals().then(totals => {
             renderEmissionsGrowthChart(totals);
             renderFleetGrowthChart(totals);
+        });
+
+        loadTypeComparison().then(merged => {
+            renderFleetCompositionChart(merged);
         });
     </script>
 </body>
