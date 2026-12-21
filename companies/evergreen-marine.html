@@ -108,7 +108,7 @@
                 <div class="not-found">
                     <h2>Company Not Found</h2>
                     <p>${escapeHtml(message)}</p>
-                    <p style="margin-top: 20px;"><a href="charts.html" style="color: #4ecdc4;">Back to Charts</a></p>
+                    <p style="margin-top: 20px;"><a href="charts.html" style="color: var(--accent);">Back to Charts</a></p>
                 </div>
             `;
         }
@@ -156,7 +156,7 @@
                         const windTag = _wi ? ` <span class="wind-tag" title="${_wi.count}\u00d7 ${_wi.type} \u2013 ${_wi.make}">Wind</span>` : '';
                         return `<tr style="animation-delay: ${i * 0.02}s">
                             <td class="rank">${i + 1}</td>
-                            <td><a href="${shipUrl(s.imo)}" style="color: #4ecdc4; text-decoration: none;">${escapeHtml(s.name)}</a>${windTag}</td>
+                            <td><a href="${shipUrl(s.imo)}" style="color: var(--accent); text-decoration: none;">${escapeHtml(s.name)}</a>${windTag}</td>
                             <td>${escapeHtml(s.type || '')}</td>
                             <td class="co2-value">${co2}</td>
                             <td class="co2-value">${s.c_factor ? s.c_factor.toFixed(4) : '-'}</td>
