@@ -36,6 +36,7 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9641573711172527"
      crossorigin="anonymous"></script>
     <title>Shipping Emissions: The 2020-2025 Trend | DirtiestShips</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="css/styles.css">
     <style>
         .trends-lead {
@@ -168,7 +169,77 @@
     </div>
 
     <script>
-        // Chart implementations added in later tasks.
+        const TRENDS_YEARS = ['2020', '2021', '2022', '2023', '2024', '2025'];
+
+        function tokenColor(name) {
+            return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        }
+
+        function loadYearlyTotals() {
+            return Promise.all(TRENDS_YEARS.map(year =>
+                fetch(`json/${year}_ships_data.json?v=2`)
+                    .then(r => r.json())
+                    .then(data => ({
+                        year,
+                        emissions: year >= '2024' ? data.total_co2eq : data.total_co2,
+                        ships: data.total_ships,
+                        field: year >= '2024' ? 'co2eq' : 'co2'
+                    }))
+            )).then(rows => {
+                const totals = {};
+                rows.forEach(row => { totals[row.year] = row; });
+                return totals;
+            });
+        }
+
+        function renderEmissionsGrowthChart(totals) {
+            const accent = tokenColor('--accent');
+            const breakColor = tokenColor('--sev-e');
+            const emissions = TRENDS_YEARS.map(y => totals[y].emissions / 1000000);
+
+            const ctx = document.getElementById('emissions-growth-chart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: TRENDS_YEARS.map(y => y >= '2024' ? `${y} (CO2-eq)` : y),
+                    datasets: [{
+                        label: 'Total emissions (million tonnes)',
+                        data: emissions,
+                        borderColor: accent,
+                        backgroundColor: accent,
+                        pointBackgroundColor: accent,
+                        tension: 0.2,
+                        segment: {
+                            borderColor: segCtx => TRENDS_YEARS[segCtx.p0DataIndex] === '2023' ? breakColor : accent,
+                            borderDash: segCtx => TRENDS_YEARS[segCtx.p0DataIndex] === '2023' ? [6, 4] : undefined
+                        }
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: context => {
+                                    const y = TRENDS_YEARS[context.dataIndex];
+                                    const t = totals[y];
+                                    return `${t.field === 'co2eq' ? 'CO2-eq' : 'CO2'}: ${(t.emissions / 1000000).toFixed(1)} million tonnes`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: { title: { display: true, text: 'Million tonnes' } }
+                    }
+                }
+            });
+        }
+
+        loadYearlyTotals().then(totals => {
+            renderEmissionsGrowthChart(totals);
+        });
     </script>
 </body>
 </html>
