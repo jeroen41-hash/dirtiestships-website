@@ -237,8 +237,45 @@
             });
         }
 
+        function renderFleetGrowthChart(totals) {
+            const accent = tokenColor('--accent');
+            const ships = TRENDS_YEARS.map(y => totals[y].ships);
+
+            const ctx = document.getElementById('fleet-growth-chart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: TRENDS_YEARS,
+                    datasets: [{
+                        label: 'Ships reporting under EU MRV',
+                        data: ships,
+                        borderColor: accent,
+                        backgroundColor: accent,
+                        pointBackgroundColor: accent,
+                        tension: 0.2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: context => `${context.parsed.y.toLocaleString()} ships`
+                            }
+                        }
+                    },
+                    scales: {
+                        y: { title: { display: true, text: 'Ships' } }
+                    }
+                }
+            });
+        }
+
         loadYearlyTotals().then(totals => {
             renderEmissionsGrowthChart(totals);
+            renderFleetGrowthChart(totals);
         });
     </script>
 </body>
