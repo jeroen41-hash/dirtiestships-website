@@ -85,13 +85,13 @@
         </div>
 
         <div class="chart-container" id="company-list-container" style="display: none;">
-            <h3 style="color: #4ecdc4; margin-bottom: 20px;">All Companies by CO2-eq Emissions</h3>
+            <h3 style="color: var(--accent); margin-bottom: 20px;">All Companies by CO2-eq Emissions</h3>
             <div class="controls">
                 <div class="search-box">
                     <input type="text" id="company-search" placeholder="Search companies...">
                 </div>
                 <div class="search-box">
-                    <select id="wind-filter" style="background:#1a1a2e;color:#ccc;border:1px solid #333;padding:8px 12px;border-radius:4px;font-size:0.9rem;">
+                    <select id="wind-filter" style="background:var(--panel);color:#ccc;border:1px solid #333;padding:8px 12px;border-radius:4px;font-size:0.9rem;">
                         <option value="">All technologies</option>
                         <option value="wind">Wind-Assisted (WAPS) only</option>
                     </select>
@@ -175,8 +175,11 @@
                         chart.destroy();
                     }
 
+                    const tokenStyle = getComputedStyle(document.documentElement);
+                    const accentColor = tokenStyle.getPropertyValue('--accent').trim();
+                    const sevEColor = tokenStyle.getPropertyValue('--sev-e').trim();
                     const colors = [
-                        '#ff6b6b', '#4ecdc4', '#ffe66d', '#95e1d3', '#f38181',
+                        sevEColor, accentColor, '#ffe66d', '#95e1d3', '#f38181',
                         '#aa96da', '#fcbad3', '#a8d8ea', '#ff9a3c', '#1fab89',
                         '#62d2a2', '#9df3c4', '#d7fbe8', '#f9ed69', '#f08a5d'
                     ];
@@ -360,7 +363,7 @@
                     return `
                         <tr class="${severityClass}" ${animDelay}>
                             <td class="rank">${item.rank}</td>
-                            <td><a href="${companyUrl(item.company)}" style="color:#4ecdc4;text-decoration:none;">${escapeHtml(item.company)}</a>${windTag}</td>
+                            <td><a href="${companyUrl(item.company)}" style="color:var(--accent);text-decoration:none;">${escapeHtml(item.company)}</a>${windTag}</td>
                             <td class="co2-value">${item.co2.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
                             <td>${item.count}</td>
                             <td class="co2-value">${etsCost}</td>
