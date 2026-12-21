@@ -124,7 +124,7 @@
         <div class="no-data-message" id="noDataMessage" style="display: none;">
             <h3>No Efficiency Data Available</h3>
             <p>This ship does not have efficiency rating data, or there are not enough peers of the same type with efficiency data for comparison.</p>
-            <p style="margin-top: 15px;"><a href="index.html" style="color: #4ecdc4;">Back to Ship Rankings</a></p>
+            <p style="margin-top: 15px;"><a href="index.html" style="color: var(--accent);">Back to Ship Rankings</a></p>
         </div>
 
         <footer>
@@ -434,6 +434,12 @@
             applyDeadweightFilter();
         }
 
+        // Converts a 6-digit hex token value (e.g. --accent) to rgba() with the given alpha.
+        function withAlpha(hex, alpha) {
+            const n = parseInt(hex.replace('#', ''), 16);
+            return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+        }
+
         function renderComparisonChart(ships, selectedImo) {
             const ctx = document.getElementById('comparisonChart').getContext('2d');
 
@@ -441,10 +447,14 @@
                 comparisonChart.destroy();
             }
 
+            const tokenStyle = getComputedStyle(document.documentElement);
+            const accentColor = tokenStyle.getPropertyValue('--accent').trim();
+            const sevEColor = tokenStyle.getPropertyValue('--sev-e').trim();
+            const peerColor = withAlpha(sevEColor, 0.7);
             const labels = ships.map(s => s.name.length > 20 ? s.name.substring(0, 20) + '...' : s.name);
             const data = ships.map(s => s.efficiencyValue);
-            const colors = ships.map(s => s.imo === selectedImo ? '#4ecdc4' : 'rgba(255, 107, 107, 0.7)');
-            const borderColors = ships.map(s => s.imo === selectedImo ? '#4ecdc4' : '#ff6b6b');
+            const colors = ships.map(s => s.imo === selectedImo ? accentColor : peerColor);
+            const borderColors = ships.map(s => s.imo === selectedImo ? accentColor : sevEColor);
 
             comparisonChart = new Chart(ctx, {
                 type: 'bar',
@@ -520,8 +530,12 @@
 
             const labels = shipsWithData.map(s => s.name.length > 20 ? s.name.substring(0, 20) + '...' : s.name);
             const data = shipsWithData.map(s => getTransportWork(s, metric));
-            const colors = shipsWithData.map(s => s.imo === selectedImo ? '#4ecdc4' : 'rgba(255, 107, 107, 0.7)');
-            const borderColors = shipsWithData.map(s => s.imo === selectedImo ? '#4ecdc4' : '#ff6b6b');
+            const tokenStyle = getComputedStyle(document.documentElement);
+            const accentColor = tokenStyle.getPropertyValue('--accent').trim();
+            const sevEColor = tokenStyle.getPropertyValue('--sev-e').trim();
+            const peerColor = withAlpha(sevEColor, 0.7);
+            const colors = shipsWithData.map(s => s.imo === selectedImo ? accentColor : peerColor);
+            const borderColors = shipsWithData.map(s => s.imo === selectedImo ? accentColor : sevEColor);
 
             transportWorkChart = new Chart(ctx, {
                 type: 'bar',
