@@ -201,6 +201,12 @@
     </div>
 
     <script>
+        function tokenColor(name) {
+            return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        }
+        Chart.defaults.color = tokenColor('--text-muted');
+        Chart.defaults.borderColor = tokenColor('--border');
+
         let allShips = [];
         let filteredShips = [];
         let currentPage = 1;
@@ -783,18 +789,12 @@
                         }
                     },
                     scales: {
-                        x: {
-                            ticks: { color: '#888' },
-                            grid: { color: 'rgba(255,255,255,0.1)' }
-                        },
                         y: {
                             beginAtZero: false,
                             ticks: {
-                                color: '#888',
                                 callback: function(value) { return value.toFixed(0) + ' M'; }
                             },
-                            grid: { color: 'rgba(255,255,255,0.1)' },
-                            title: { display: true, text: 'Million tonnes', color: '#888' }
+                            title: { display: true, text: 'Million tonnes' }
                         }
                     }
                 }
@@ -866,18 +866,12 @@
                         }
                     },
                     scales: {
-                        x: {
-                            ticks: { color: '#888' },
-                            grid: { color: 'rgba(255,255,255,0.1)' }
-                        },
                         y: {
                             beginAtZero: false,
                             ticks: {
-                                color: '#888',
                                 callback: function(value) { return value.toLocaleString(); }
                             },
-                            grid: { color: 'rgba(255,255,255,0.1)' },
-                            title: { display: true, text: 'Number of ships', color: '#888' }
+                            title: { display: true, text: 'Number of ships' }
                         }
                     }
                 }

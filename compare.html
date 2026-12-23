@@ -142,6 +142,12 @@
     </div>
 
     <script>
+        function tokenColor(name) {
+            return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        }
+        Chart.defaults.color = tokenColor('--text-muted');
+        Chart.defaults.borderColor = tokenColor('--border');
+
         let allShips = [];
         let selectedShip = null;
         let comparisonChart = null;
@@ -489,20 +495,15 @@
                     scales: {
                         x: {
                             beginAtZero: true,
-                            ticks: { color: '#888' },
-                            grid: { color: 'rgba(255,255,255,0.1)' },
                             title: {
                                 display: true,
-                                text: 'Energy Efficiency (gCO2/t-nm) - Lower is Better',
-                                color: '#888'
+                                text: 'Energy Efficiency (gCO2/t-nm) - Lower is Better'
                             }
                         },
                         y: {
                             ticks: {
-                                color: '#888',
                                 font: { size: 11 }
-                            },
-                            grid: { color: 'rgba(255,255,255,0.05)' }
+                            }
                         }
                     }
                 }
@@ -570,20 +571,15 @@
                     scales: {
                         x: {
                             beginAtZero: true,
-                            ticks: { color: '#888' },
-                            grid: { color: 'rgba(255,255,255,0.1)' },
                             title: {
                                 display: true,
-                                text: metric.label + ' - Lower is Better',
-                                color: '#888'
+                                text: metric.label + ' - Lower is Better'
                             }
                         },
                         y: {
                             ticks: {
-                                color: '#888',
                                 font: { size: 11 }
-                            },
-                            grid: { color: 'rgba(255,255,255,0.05)' }
+                            }
                         }
                     }
                 }

@@ -185,6 +185,12 @@
     </div>
 
     <script>
+        function tokenColor(name) {
+            return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        }
+        Chart.defaults.color = tokenColor('--text-muted');
+        Chart.defaults.borderColor = tokenColor('--border');
+
         let chart = null;
         let currentView = 'type';
         let currentYear = '2025';
@@ -336,17 +342,14 @@
                             },
                             scales: {
                                 x: {
-                                    ticks: { color: '#888', maxRotation: 45, minRotation: 45 },
-                                    grid: { color: 'rgba(255,255,255,0.1)' }
+                                    ticks: { maxRotation: 45, minRotation: 45 }
                                 },
                                 y: {
                                     beginAtZero: true,
                                     ticks: {
-                                        color: '#888',
                                         callback: function(value) { return value + ' M'; }
                                     },
-                                    grid: { color: 'rgba(255,255,255,0.1)' },
-                                    title: { display: true, text: `${co2Label} (million tonnes)`, color: '#888' }
+                                    title: { display: true, text: `${co2Label} (million tonnes)` }
                                 }
                             }
                         }

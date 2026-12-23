@@ -389,6 +389,12 @@
     </div>
 
     <script>
+        function tokenColor(name) {
+            return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        }
+        Chart.defaults.color = tokenColor('--text-muted');
+        Chart.defaults.borderColor = tokenColor('--border');
+
         let chart = null;
         let allShips = [];
 
@@ -540,32 +546,20 @@
                             type: 'logarithmic',
                             title: {
                                 display: true,
-                                text: 'Deadweight (tonnes)',
-                                color: '#888'
+                                text: 'Deadweight (tonnes)'
                             },
                             ticks: {
-                                color: '#888',
                                 callback: function(value) {
                                     if (value >= 1000000) return (value/1000000) + 'M';
                                     if (value >= 1000) return (value/1000) + 'K';
                                     return value;
                                 }
-                            },
-                            grid: {
-                                color: 'rgba(255,255,255,0.1)'
                             }
                         },
                         y: {
                             title: {
                                 display: true,
-                                text: yAxisMode === 'ratio' ? 'CII Ratio (Attained / Required)' : 'CII Attained (gCO₂/t·nm)',
-                                color: '#888'
-                            },
-                            ticks: {
-                                color: '#888'
-                            },
-                            grid: {
-                                color: 'rgba(255,255,255,0.1)'
+                                text: yAxisMode === 'ratio' ? 'CII Ratio (Attained / Required)' : 'CII Attained (gCO₂/t·nm)'
                             }
                         }
                     },
