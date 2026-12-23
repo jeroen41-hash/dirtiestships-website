@@ -1,6 +1,13 @@
 {
   "posts": [
     {
+      "slug": "lng-fuel-2025-mrv-adoption-check",
+      "title": "LNG at Sea: The Boring Ships Are Flat, the Interesting Ones Are Taking Off",
+      "date": "2026-12-23",
+      "excerpt": "\"Ships burning LNG\" more than doubled since 2020 in the MRV data \u2014 but most of that is LNG carriers burning their own cargo, which they've always done. Strip those out, and a quieter, more interesting adoption story shows up in container ships and car carriers instead.",
+      "author": "DirtiestShips"
+    },
+    {
       "slug": "methanol-fuel-2025-mrv-reality-check",
       "title": "How Much of the Fleet Actually Runs on Methanol? The 2025 MRV Data Has an Answer",
       "date": "2026-12-23",
