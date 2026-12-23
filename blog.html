@@ -538,8 +538,8 @@
         <header>
             <img src="images/ship-smoke-left.jpg" alt="" class="header-img header-img-left">
             <img src="images/ship-smoke-right.jpg" alt="" class="header-img header-img-right">
-            <h1>Dirtiest Ships <span style="font-size: 0.5em; font-weight: normal;">(in Europe)</span></h1>
-            <p class="subtitle">Analysis &amp; Insights</p>
+            <p class="brand-title">Dirtiest Ships <span style="font-size: 0.5em; font-weight: normal;">(in Europe)</span></p>
+            <h1 class="subtitle" id="subtitle">Analysis &amp; Insights</h1>
             <nav>
                 <a href="index.html">Rankings</a>
                 <a href="charts.html">Charts</a>
@@ -666,6 +666,7 @@
         /* ── Post view ────────────────────────────── */
         function renderPost(post, markdown) {
             document.title = post.title + ' - Dirtiest Ships';
+            document.getElementById('subtitle').style.display = 'none';
 
             const rt = readingTime(markdown);
 

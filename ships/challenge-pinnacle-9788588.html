@@ -47,7 +47,7 @@
         <header>
             <img src="images/ship-smoke-left.jpg" alt="" class="header-img header-img-left">
             <img src="images/ship-smoke-right.jpg" alt="" class="header-img header-img-right">
-            <h1>Dirtiest Ships <span style="font-size: 0.5em; font-weight: normal;">(in Europe)</span></h1>
+            <p class="brand-title">Dirtiest Ships <span style="font-size: 0.5em; font-weight: normal;">(in Europe)</span></p>
             <p class="subtitle">Ship Emissions Profile</p>
             <nav>
                 <a href="index.html">Rankings</a>
@@ -80,6 +80,12 @@
     </div>
 
     <script>
+        function tokenColor(name) {
+            return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        }
+        Chart.defaults.color = tokenColor('--text-muted');
+        Chart.defaults.borderColor = tokenColor('--border');
+
         const shipData = {};
         let loadedYears = 0;
         const years = ['2020', '2021', '2022', '2023', '2024', '2025'];
@@ -1045,20 +1051,15 @@
                     scales: {
                         x: {
                             beginAtZero: true,
-                            ticks: { color: '#888' },
-                            grid: { color: 'rgba(255,255,255,0.1)' },
                             title: {
                                 display: true,
-                                text: axisLabel,
-                                color: '#888'
+                                text: axisLabel
                             }
                         },
                         y: {
                             ticks: {
-                                color: '#888',
                                 font: { size: 11 }
-                            },
-                            grid: { color: 'rgba(255,255,255,0.05)' }
+                            }
                         }
                     }
                 }
@@ -1158,18 +1159,11 @@
                         }
                     },
                     scales: {
-                        x: {
-                            ticks: { color: '#888' },
-                            grid: { color: 'rgba(255,255,255,0.1)' }
-                        },
                         y: {
                             beginAtZero: true,
-                            ticks: { color: '#888' },
-                            grid: { color: 'rgba(255,255,255,0.1)' },
                             title: {
                                 display: true,
-                                text: getMetricLabel(metric) + ' (lower is better)',
-                                color: '#888'
+                                text: getMetricLabel(metric) + ' (lower is better)'
                             }
                         }
                     }
@@ -1220,23 +1214,16 @@
                         }
                     },
                     scales: {
-                        x: {
-                            ticks: { color: '#888' },
-                            grid: { color: 'rgba(255,255,255,0.1)' }
-                        },
                         y: {
                             beginAtZero: false,
                             ticks: {
-                                color: '#888',
                                 callback: function(value) {
                                     return (value / 1000).toFixed(0) + 'k';
                                 }
                             },
-                            grid: { color: 'rgba(255,255,255,0.1)' },
                             title: {
                                 display: true,
-                                text: 'Tonnes CO2/CO2-eq',
-                                color: '#888'
+                                text: 'Tonnes CO2/CO2-eq'
                             }
                         }
                     }
