@@ -1,6 +1,13 @@
 {
   "posts": [
     {
+      "slug": "2025-mrv-scope-extension-explained",
+      "title": "Why 5,415 Ships Showed Up in the 2025 MRV Data (And Why It's Not Dirtier Ships)",
+      "date": "2026-12-24",
+      "excerpt": "The EU MRV reporting fleet jumped 34% from 2020 to 2025 \u2014 but most of that is a January 2025 rule change that brought smaller general cargo ships and, for the first time, offshore vessels into scope. Comparing only ships that reported in both 2024 and 2025, emissions actually fell.",
+      "author": "DirtiestShips"
+    },
+    {
       "slug": "lng-fuel-2025-mrv-adoption-check",
       "title": "LNG at Sea: The Boring Ships Are Flat, the Interesting Ones Are Taking Off",
       "date": "2026-12-23",
