@@ -45,6 +45,78 @@
     <changefreq>monthly</changefreq>
   </url>
 
+  <!-- Ship-type pages -->
+  <url>
+    <loc>https://dirtiestships.com/types/container-ship.html</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://dirtiestships.com/types/bulk-carrier.html</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://dirtiestships.com/types/general-cargo-ship.html</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://dirtiestships.com/types/oil-tanker.html</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://dirtiestships.com/types/chemical-tanker.html</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://dirtiestships.com/types/vehicle-carrier.html</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://dirtiestships.com/types/ro-pax-ship.html</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://dirtiestships.com/types/lng-carrier.html</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://dirtiestships.com/types/gas-carrier.html</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://dirtiestships.com/types/ro-ro-ship.html</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://dirtiestships.com/types/passenger-ship.html</loc>
+    <priority>0.6</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://dirtiestships.com/types/refrigerated-cargo-carrier.html</loc>
+    <priority>0.5</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://dirtiestships.com/types/container-ro-ro-cargo-ship.html</loc>
+    <priority>0.5</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://dirtiestships.com/types/combination-carrier.html</loc>
+    <priority>0.4</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+
   <!-- Supporting pages -->
   <url>
     <loc>https://dirtiestships.com/countries.html</loc>

@@ -21,7 +21,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dirtiestships.com/types/container-ship.html">
     <meta property="og:title" content="Container Ship CO2 Emissions, 2020-2025 | DirtiestShips">
-    <meta property="og:description" content="Container ships reported 52.8 million tonnes of CO2-equivalent emissions in 2025, the largest share of any vessel type under EU MRV. See the full 2020-2025 trend and the ten highest-emitting ships.">
+    <meta property="og:description" content="Container ships reported 52.8 million tonnes of CO2-equivalent emissions in 2025, the largest share of any vessel type under EU MRV. See the full 2020-2025 trend, same-ship comparisons, and the ten highest-emitting container ships.">
     <meta property="og:site_name" content="Dirtiest Ships">
     <meta property="og:image" content="https://dirtiestships.com/images/og-image.png">
     <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://dirtiestships.com/types/container-ship.html">
     <meta name="twitter:title" content="Container Ship CO2 Emissions, 2020-2025 | DirtiestShips">
-    <meta name="twitter:description" content="Container ships reported 52.8 million tonnes of CO2-equivalent emissions in 2025, the largest share of any vessel type under EU MRV. See the full 2020-2025 trend and the ten highest-emitting ships.">
+    <meta name="twitter:description" content="Container ships reported 52.8 million tonnes of CO2-equivalent emissions in 2025, the largest share of any vessel type under EU MRV. See the full 2020-2025 trend, same-ship comparisons, and the ten highest-emitting container ships.">
     <meta name="twitter:image" content="https://dirtiestships.com/images/og-image.png">
 
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9641573711172527"
@@ -138,8 +138,8 @@
                 <a href="news.html">News</a>
                 <a href="blog.html">Blog</a>
                 <a href="FAQ.html">Why?</a>
-                <a href="https://cleanestships.com" target="_blank" rel="noopener" class="nav-sister">↗ CleanestShips</a>
-                <a href="https://voyagedistance.com" target="_blank" rel="noopener" class="nav-sister">↗ VoyageDistance</a>
+                <a href="https://cleanestships.com" target="_blank" rel="noopener" class="nav-sister">&#8599; CleanestShips</a>
+                <a href="https://voyagedistance.com" target="_blank" rel="noopener" class="nav-sister">&#8599; VoyageDistance</a>
             </nav>
         </header>
 
@@ -152,7 +152,7 @@
             <div class="chart-wrapper">
                 <canvas id="type-emissions-chart"></canvas>
             </div>
-            <p>Reported CO2 fell every year from 41.8 million tonnes in 2020 to 36.3 million in 2023 &mdash; container ships got measurably cleaner on paper through the CO2-only years. Then came the jump: 2024's 54.5 million tonnes reflects both EU MRV's switch to CO2-equivalent reporting and a real increase in fuel burned. Isolating just the 1,661 container ships that reported in both 2023 and 2024, emissions rose 42% &mdash; this one vessel type drove most of the fleet-wide 2023-2024 increase described on our <a href="trends.html">trends page</a>. The move into 2025 tells the opposite story: of the 1,789 container ships that reported in both 2024 and 2025, emissions actually <em>fell</em> 6.8%. The 2025 total still rose overall, but only because 467 container ships reported for the first time that year &mdash; not because the already-tracked fleet burned more fuel.</p>
+            <p>Reported CO2 fell every year from 41.8 million tonnes in 2020 to 36.3 million in 2023 &mdash; container ships got measurably cleaner on paper through the CO2-only years. Then came the jump: 2024's 54.5 million tonnes reflects both EU MRV's switch to CO2-equivalent reporting and a real increase in fuel burned. Isolating just the 1,661 container ships that reported in both 2023 and 2024, emissions rose 42% &mdash; this one vessel type drove most of the fleet-wide 2023-2024 increase described on our <a href="trends.html">trends page</a>. The move into 2025 tells the opposite story: of the 1,789 container ships that reported in both 2024 and 2025, emissions actually <em>fell</em> 6.8%. The 2025 total still rose overall, but only because 464 container ships reported for the first time that year &mdash; not because the already-tracked fleet burned more fuel.</p>
         </section>
 
         <section class="type-section chart-container" id="fleet-trend">
@@ -222,7 +222,7 @@
 
         <section class="type-section type-closing content" id="methodology">
             <h2>Methodology &amp; further reading</h2>
-            <p>All figures come from the EU's MRV (Monitoring, Reporting and Verification) regulation, which covers large ships calling at EU/EEA ports &mdash; not shipping worldwide. From 2020 through 2023, the published figure is CO2 only; from 2024 onward, EU MRV switched to CO2-equivalent, which also counts methane and nitrous oxide. Same-ship comparisons above (2023-2024, 2024-2025) hold the reporting population fixed to separate real changes from reporting artefacts. See our <a href="trends.html">full multi-year trends page</a> for how container ships fit into the fleet-wide picture, or browse <a href="index.html">the complete ship rankings</a>.</p>
+            <p>All figures come from the EU's MRV (Monitoring, Reporting and Verification) regulation, which covers large ships calling at EU/EEA ports &mdash; not shipping worldwide. From 2020 through 2023, the published figure is CO2 only; from 2024 onward, EU MRV switched to CO2-equivalent, which also counts methane and nitrous oxide. Same-ship comparisons above (2023-2024, 2024-2025) hold the reporting population fixed to separate real changes from reporting artefacts. See our <a href="trends.html">full multi-year trends page</a> for how this type fits into the fleet-wide picture, or browse <a href="index.html">the complete ship rankings</a>.</p>
             <div class="type-links">
                 <a href="charts.html">All ship types, by year &rarr;</a>
                 <a href="index.html">Full ship rankings &rarr;</a>
@@ -243,128 +243,9 @@
         </footer>
     </div>
 
+    <script src="js/type-charts.js"></script>
     <script>
-        const TYPE_YEARS = ['2020', '2021', '2022', '2023', '2024', '2025'];
-        const PAGE_TYPE = 'Container ship';
-
-        function tokenColor(name) {
-            return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-        }
-
-        Chart.defaults.color = tokenColor('--text-muted');
-        Chart.defaults.borderColor = tokenColor('--border');
-
-        function mergeTypeSubcategories(rows, field) {
-            const PARENT_OF = {
-                'Passenger ship (Cruise Passenger ship)': 'Passenger ship',
-                'Other ship types (Offshore)': 'Other ship types'
-            };
-            const merged = new Map();
-            rows.forEach(row => {
-                const parent = PARENT_OF[row.type] || row.type;
-                const existing = merged.get(parent) || { value: 0, count: 0 };
-                existing.value += row[field];
-                existing.count += row.count;
-                merged.set(parent, existing);
-            });
-            return merged;
-        }
-
-        function loadTypeSeries() {
-            return Promise.all(TYPE_YEARS.map(year =>
-                fetch(`json/${year}_ships_by_type.json?v=2`)
-                    .then(r => r.json())
-                    .then(rows => {
-                        const field = year >= '2024' ? 'co2eq' : 'co2';
-                        const merged = mergeTypeSubcategories(rows, field);
-                        const row = merged.get(PAGE_TYPE) || { value: 0, count: 0 };
-                        return { year, field, emissions: row.value, ships: row.count };
-                    })
-            ));
-        }
-
-        function renderEmissionsChart(series) {
-            const accent = tokenColor('--accent');
-            const breakColor = tokenColor('--sev-e');
-
-            const ctx = document.getElementById('type-emissions-chart').getContext('2d');
-            new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: series.map(s => s.field === 'co2eq' ? `${s.year} (CO2-eq)` : s.year),
-                    datasets: [{
-                        label: 'Total emissions (million tonnes)',
-                        data: series.map(s => s.emissions / 1000000),
-                        borderColor: accent,
-                        backgroundColor: accent,
-                        pointBackgroundColor: accent,
-                        tension: 0.2,
-                        segment: {
-                            borderColor: segCtx => series[segCtx.p0DataIndex].year === '2023' ? breakColor : accent,
-                            borderDash: segCtx => series[segCtx.p0DataIndex].year === '2023' ? [6, 4] : undefined
-                        }
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            callbacks: {
-                                label: context => {
-                                    const s = series[context.dataIndex];
-                                    return `${s.field === 'co2eq' ? 'CO2-eq' : 'CO2'}: ${(s.emissions / 1000000).toFixed(1)} million tonnes`;
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        y: { title: { display: true, text: 'Million tonnes' } }
-                    }
-                }
-            });
-        }
-
-        function renderFleetChart(series) {
-            const accent = tokenColor('--accent');
-
-            const ctx = document.getElementById('type-fleet-chart').getContext('2d');
-            new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: series.map(s => s.year),
-                    datasets: [{
-                        label: 'Ships reporting under EU MRV',
-                        data: series.map(s => s.ships),
-                        borderColor: accent,
-                        backgroundColor: accent,
-                        pointBackgroundColor: accent,
-                        tension: 0.2
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            callbacks: {
-                                label: context => `${context.parsed.y.toLocaleString()} ships`
-                            }
-                        }
-                    },
-                    scales: {
-                        y: { title: { display: true, text: 'Ships' } }
-                    }
-                }
-            });
-        }
-
-        loadTypeSeries().then(series => {
-            renderEmissionsChart(series);
-            renderFleetChart(series);
-        });
+        initTypePage("Container ship", 'type-emissions-chart', 'type-fleet-chart');
     </script>
 </body>
 </html>
