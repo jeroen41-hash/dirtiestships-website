@@ -5,3 +5,4 @@ launch instructins/
 .env
 imo_list.txt
 scraper.log
+__pycache__/
