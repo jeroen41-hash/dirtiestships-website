@@ -97,6 +97,7 @@
         let meohVessels = new Set();
         let ccsVessels = new Map();
         let windVessels = new Map();
+        let lngVessels = new Map();
         const EUA_AVG_2024 = 65.89; // 2024 average EUA price in EUR
         const ETS_SCOPE_2024 = 0.40; // 40% of emissions covered in 2024
         const EUA_AVG_2025 = 65.00; // 2025 approximate average EUA price in EUR
@@ -123,6 +124,14 @@
             .then(response => response.json())
             .then(data => {
                 data.vessels.forEach(v => windVessels.set(v.imo, {make: v.make, type: v.type, count: v.count}));
+            })
+            .catch(() => {});
+
+        // Load LNG/LPG dual-fuel vessels list
+        fetch('json/lng_vessels.json')
+            .then(response => response.json())
+            .then(data => {
+                data.vessels.forEach(v => lngVessels.set(v.imo, {notes: v.notes}));
             })
             .catch(() => {});
 
@@ -340,12 +349,26 @@
             }
             const fleetDiff = fleetAvg ? ((latest.cf - fleetAvg) / fleetAvg * 100) : null;
 
+            // Estimated methanol energy share: infer an HFO/methanol mass blend from the
+            // carbon factor, then convert to an energy share using each fuel's LCV, since
+            // methanol carries about half HFO's energy per tonne.
+            let meohEnergyShare = null;
+            if (isMeohVessel) {
+                const HFO_CF = 3.114, MEOH_CF = 1.375;
+                const HFO_LCV = 40.5, MEOH_LCV = 19.9; // MJ/kg
+                const massShare = Math.max(0, Math.min(1, (HFO_CF - latest.cf) / (HFO_CF - MEOH_CF)));
+                const energyNumerator = massShare * MEOH_LCV;
+                const energyDenominator = energyNumerator + (1 - massShare) * HFO_LCV;
+                meohEnergyShare = energyDenominator > 0 ? (energyNumerator / energyDenominator) * 100 : 0;
+            }
+
             return `
                 <div class="vessel-specs">
                     <div class="specs-title">C-Factor (${latest.year})</div>
                     <div class="specs-grid">
                         <div class="spec-item"><span class="spec-label">C-Factor</span><span class="spec-value">${latest.cf.toFixed(4)}</span></div>
                         <div class="spec-item"><span class="spec-label">Likely Fuel</span><span class="spec-value" style="color: ${fuelInfo.color}">${fuelInfo.fuel}</span></div>
+                        ${meohEnergyShare !== null ? `<div class="spec-item"><span class="spec-label">Est. Methanol Energy Share</span><span class="spec-value" style="color: var(--accent)">${meohEnergyShare.toFixed(0)}%</span></div>` : ''}
                         ${prevYear ? `<div class="spec-item"><span class="spec-label">vs ${prevYear.year}</span><span class="spec-value ${yoyChange > 0 ? 'cii-over' : 'cii-under'}">${yoyChange > 0 ? '+' : ''}${yoyChange.toFixed(1)}% <span style="color: #888; font-weight: normal">(${prevYear.cf.toFixed(4)})</span></span></div>` : ''}
                         ${fleetAvg ? `<div class="spec-item"><span class="spec-label">vs Fleet Avg</span><span class="spec-value ${fleetDiff > 0 ? 'cii-over' : 'cii-under'}">${fleetDiff > 0 ? '+' : ''}${fleetDiff.toFixed(1)}% <span style="color: #888; font-weight: normal">(${fleetAvg.toFixed(3)})</span></span></div>` : ''}
                     </div>
@@ -353,6 +376,7 @@
                         <strong>What is C-Factor?</strong> The ratio of CO2 emissions to fuel consumed (tonnes CO2 / tonnes fuel).
                         Each fuel has a characteristic value: HFO ~3.114, LNG ~2.750, methanol ~1.375.
                         The C-Factor reveals what fuel a ship primarily burns.
+                        ${meohEnergyShare !== null ? ` This ship is on our known methanol dual-fuel tracking list, so its carbon factor is used to estimate an HFO/methanol blend and converted into a share of total energy, not fuel mass \u2014 methanol carries about half HFO's energy per tonne, so the energy share reads lower than a simple fuel-mass estimate would. This assumes the methanol is burned as reported; it can't tell whether it's grey (fossil) or certified renewable methanol.` : ''}
                     </div>
                 </div>
             `;
@@ -583,6 +607,8 @@
             const isCcs = !!ccsInfo;
             const windInfo = windVessels.get(imo);
             const isWind = !!windInfo;
+            const lngInfo = lngVessels.get(imo);
+            const isLng = !!lngInfo;
 
             // Build sparkline data
             const sparklineHtml = buildSparkline(emissionsHistory);
@@ -662,7 +688,7 @@
                             </div>
                             ${sparklineHtml}
                         </div>
-                        ${ciiRating || isMeoh || isCcs ? `
+                        ${ciiRating || isMeoh || isCcs || isWind || isLng ? `
                         <div class="hero-badges">
                             ${ciiRating ? `
                             <div class="cii-badge">
@@ -675,6 +701,13 @@
                             <div class="meoh-badge">
                                 <div class="meoh-badge-icon">MeOH</div>
                                 <div class="meoh-badge-label">Methanol Capable</div>
+                            </div>
+                            ` : ''}
+                            ${isLng ? `
+                            <div class="lng-badge">
+                                <div class="lng-badge-icon">LNG</div>
+                                <div class="lng-badge-label">LNG/LPG Dual-Fuel</div>
+                                ${lngInfo.notes ? `<div class="lng-badge-note">${escapeHtml(lngInfo.notes)}</div>` : ''}
                             </div>
                             ` : ''}
                             ${isCcs ? `
