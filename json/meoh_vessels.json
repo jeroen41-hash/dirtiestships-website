@@ -37,6 +37,13 @@
     {"imo": "1020629", "name": "Eco Bora", "notes": "Dual-fuel capable"},
     {"imo": "1020631", "name": "Eco Khamsin", "notes": "Methanol dual-fuel"},
     {"imo": "1020643", "name": "Eco Mistral", "notes": "Dual-fuel"},
-    {"imo": "1020655", "name": "Eco Ghibli", "notes": "Latest delivered as of 2025"}
+    {"imo": "1020655", "name": "Eco Ghibli", "notes": "Latest delivered as of 2025"},
+    {"imo": "9909584", "name": "Capilano Sun", "notes": "Waterfront Shipping/MOL methanol dual-fuel tanker, delivered 2021"},
+    {"imo": "9911501", "name": "Seymour Sun", "notes": "Waterfront Shipping/NYK methanol dual-fuel tanker, sister ship"},
+    {"imo": "9911513", "name": "Grouse Sun", "notes": "Waterfront Shipping/NYK methanol dual-fuel tanker, sister ship"},
+    {"imo": "9911525", "name": "Andean Sun", "notes": "Waterfront Shipping methanol dual-fuel tanker, sister ship"},
+    {"imo": "9911537", "name": "Bayou Sun", "notes": "Waterfront Shipping methanol dual-fuel tanker, sister ship"},
+    {"imo": "9911549", "name": "Savonetta Sun", "notes": "Waterfront Shipping methanol dual-fuel tanker, sister ship"},
+    {"imo": "9911551", "name": "Cypress Sun", "notes": "Waterfront Shipping/MOL methanol dual-fuel tanker, sister to Capilano Sun"}
   ]
 }
