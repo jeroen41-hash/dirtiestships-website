@@ -90,6 +90,7 @@
         let meohVessels = new Set();
         let ccsVessels = new Map();
         let windVessels = new Map();
+        let lngVessels = new Map();
         const EUA_AVG_2024 = 65.89; // 2024 average EUA price in EUR
         const ETS_SCOPE_2024 = 0.40; // 40% of emissions covered in 2024
         const EUA_AVG_2025 = 65.00; // 2025 approximate average EUA price in EUR
@@ -116,6 +117,14 @@
             .then(response => response.json())
             .then(data => {
                 data.vessels.forEach(v => windVessels.set(v.imo, {make: v.make, type: v.type, count: v.count}));
+            })
+            .catch(() => {});
+
+        // Load LNG/LPG dual-fuel vessels list
+        fetch('json/lng_vessels.json')
+            .then(response => response.json())
+            .then(data => {
+                data.vessels.forEach(v => lngVessels.set(v.imo, {notes: v.notes}));
             })
             .catch(() => {});
 
@@ -591,6 +600,8 @@
             const isCcs = !!ccsInfo;
             const windInfo = windVessels.get(imo);
             const isWind = !!windInfo;
+            const lngInfo = lngVessels.get(imo);
+            const isLng = !!lngInfo;
 
             // Build sparkline data
             const sparklineHtml = buildSparkline(emissionsHistory);
@@ -670,7 +681,7 @@
                             </div>
                             ${sparklineHtml}
                         </div>
-                        ${ciiRating || isMeoh || isCcs ? `
+                        ${ciiRating || isMeoh || isCcs || isWind || isLng ? `
                         <div class="hero-badges">
                             ${ciiRating ? `
                             <div class="cii-badge">
@@ -683,6 +694,13 @@
                             <div class="meoh-badge">
                                 <div class="meoh-badge-icon">MeOH</div>
                                 <div class="meoh-badge-label">Methanol Capable</div>
+                            </div>
+                            ` : ''}
+                            ${isLng ? `
+                            <div class="lng-badge">
+                                <div class="lng-badge-icon">LNG</div>
+                                <div class="lng-badge-label">LNG/LPG Dual-Fuel</div>
+                                ${lngInfo.notes ? `<div class="lng-badge-note">${escapeHtml(lngInfo.notes)}</div>` : ''}
                             </div>
                             ` : ''}
                             ${isCcs ? `
