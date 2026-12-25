@@ -99,6 +99,7 @@
                 <a href="https://tradingeconomics.com/commodity/carbon" target="_blank" class="stat-box stat-box-link" title="View historic EUA prices">
                     <div class="stat-value" id="eua-price">-</div>
                     <div class="stat-label" id="eua-label">EUA Price</div>
+                    <svg class="hero-sparkline" id="eua-hero-sparkline" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points=""></polyline></svg>
                 </a>
                 <div class="stat-box stat-box-link" id="ets-stat-box" title="View EU ETS cost trend">
                     <div class="stat-value" id="ets-projected">-</div>
@@ -279,6 +280,14 @@
             .catch(() => {
                 document.getElementById('eua-price').textContent = '€' + euaPrice.toFixed(0);
             });
+
+        // Load EUA price history for the sparkline (daily closes, not tied to a report year)
+        fetch('json/eua_price_history.json')
+            .then(response => response.json())
+            .then(history => {
+                renderHeroSparkline('eua-hero-sparkline', history.map(d => d.price));
+            })
+            .catch(() => {});
 
         function updateProjectedEts() {
             // 2026 projected: full (100%) ETS scope at the current EUA price.
