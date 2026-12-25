@@ -317,7 +317,7 @@
 
         // getCFactorFuel() is defined in js/fuel-bands.js, shared with index.html's LNG filter.
 
-        function buildCFactorSection(isMeohVessel) {
+        function buildCFactorSection(isMeohVessel, isLngVessel) {
             // Collect C-Factor data across all years
             const cFactorHistory = years.map(year => {
                 const data = shipData[year];
@@ -330,7 +330,7 @@
             if (cFactorHistory.length === 0) return '';
 
             const latest = cFactorHistory[cFactorHistory.length - 1];
-            const fuelInfo = getCFactorFuel(latest.cf, isMeohVessel);
+            const fuelInfo = getCFactorFuel(latest.cf, isMeohVessel, isLngVessel);
 
             // Previous year comparison
             let prevYear = null;
@@ -377,6 +377,7 @@
                         Each fuel has a characteristic value: HFO ~3.114, LNG ~2.750, methanol ~1.375.
                         The C-Factor reveals what fuel a ship primarily burns.
                         ${meohEnergyShare !== null ? ` This ship is on our known methanol dual-fuel tracking list, so its carbon factor is used to estimate an HFO/methanol blend and converted into a share of total energy, not fuel mass \u2014 methanol carries about half HFO's energy per tonne, so the energy share reads lower than a simple fuel-mass estimate would. This assumes the methanol is burned as reported; it can't tell whether it's grey (fossil) or certified renewable methanol.` : ''}
+                        ${fuelInfo.fuel === 'Low-carbon (unverified)' ? ` This ship isn't on our verified LNG/LPG or methanol dual-fuel tracking lists, so we can't confirm real alt-fuel hardware \u2014 a carbon factor this low is just as consistent with a conventional ship blending certified biofuel, which EU MRV's own accounting rule zero-rates for emissions purposes, producing the same drop with no engine difference at all.` : ''}
                     </div>
                 </div>
             `;
@@ -772,7 +773,7 @@
 
                 ${buildVesselSpecsSection()}
 
-                ${buildCFactorSection(isMeoh)}
+                ${buildCFactorSection(isMeoh, isLng || ship.type === 'LNG carrier')}
 
                 ${vesselSpecs?.cii_rating ? buildCiiSection() : ''}
 

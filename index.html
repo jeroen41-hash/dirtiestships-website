@@ -253,6 +253,7 @@
         let meohVessels = new Set();
         let ccsVessels = new Map();
         let windVessels = new Map();
+        let lngVessels = new Set();
         let euaPrice = 65; // Default fallback price
         let lastTotalEmissions = 0; // currently-selected year's total emissions, for the EU ETS 2026 stat
         const ETS_PHASE_IN = {'2024': 0.40, '2025': 0.70}; // share of allowances surrendered; 100% from 2026
@@ -336,6 +337,14 @@
             .then(response => response.json())
             .then(data => {
                 data.vessels.forEach(v => windVessels.set(v.imo, {make: v.make, type: v.type, count: v.count}));
+            })
+            .catch(() => {});
+
+        // Load verified LNG/LPG dual-fuel vessels list
+        fetch('json/lng_vessels.json')
+            .then(response => response.json())
+            .then(data => {
+                lngVessels = new Set(data.vessels.map(v => v.imo));
             })
             .catch(() => {});
 
@@ -457,7 +466,7 @@
                     ship.imo.includes(searchTerm);
                 const matchesType = !typeFilter || ship.type === typeFilter;
                 const matchesGreenTech = !greenTech ||
-                    (greenTech === 'lng'  && isLngFuelled(ship.c_factor, meohVessels.has(ship.imo))) ||
+                    (greenTech === 'lng'  && isLngFuelled(ship.c_factor, meohVessels.has(ship.imo), lngVessels.has(ship.imo) || ship.type === 'LNG carrier')) ||
                     (greenTech === 'meoh' && meohVessels.has(ship.imo)) ||
                     (greenTech === 'ccs'  && ccsVessels.has(ship.imo)) ||
                     (greenTech === 'wind' && windVessels.has(ship.imo));
