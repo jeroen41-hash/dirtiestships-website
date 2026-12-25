@@ -136,6 +136,14 @@
             <p id="fleet-composition-text">Container ships are, and remain, the single largest source: 32% of reported emissions in 2020, 34% in 2025 &mdash; even as EU MRV's own ship-type categories kept splitting into finer sub-types over these years (merged back together here for a fair comparison). The sharpest swing belongs to passenger ships, whose share more than quintupled, 0.9% to 4.9%, as cruise operations recovered from pandemic-era shutdowns and their reported ship count more than doubled, from 110 to 240. General cargo ships' reported fleet also grew sharply, from 1,226 to 2,990 vessels &mdash; but unlike passenger ships, that isn't fleet growth: the category's ship count held steady at roughly 1,200-1,300 every year from 2020 through 2024, then jumped only once EU MRV's 2025 scope extension brought smaller general cargo vessels into the regulation for the first time.</p>
         </section>
 
+        <section class="trends-section chart-container" id="fuel-mix">
+            <h2>Fuel mix: what's actually being burned</h2>
+            <div class="chart-wrapper">
+                <canvas id="fuel-mix-chart"></canvas>
+            </div>
+            <p id="fuel-mix-text">EU MRV doesn't publish fuel consumption broken down by fuel type &mdash; only a single total per ship. What it does publish is each ship's CO2-per-tonne-of-fuel conversion factor, which the regulation fixes per fuel (conventional fuels like HFO, MDO and MGO all sit within 0.09 of each other around 3.1-3.2, making them indistinguishable from one another this way, but LNG's factor, ~2.75, is cleanly separated). Bucketing every ship by that factor and summing its implied fuel tonnes gives an estimate, not an official breakdown: total reported fuel tonnage rose from 41.6 million tonnes in 2020 to 49.4 million in 2025, up 19%. LNG's share of that total roughly doubled, 7.2% to 10.8%, as the LNG-fuelled fleet grew from 308 to 663 ships. The small "other" category &mdash; methanol, biofuel blends, and similar low-carbon fuels with much lower factors &mdash; peaked at 423,452 tonnes across 42 ships in 2024 before falling to 136,388 tonnes across 21 ships in 2025; at these small ship counts, swings like that likely reflect which vessels used certified low-carbon fuel blends that particular year more than any broader shift away from them.</p>
+        </section>
+
         <section class="trends-section chart-container" id="flag-state-shifts">
             <h2>Flag states: who's gaining share</h2>
             <div class="chart-wrapper">
@@ -146,7 +154,7 @@
 
         <section class="trends-section trends-closing content" id="methodology">
             <h2>Methodology &amp; further reading</h2>
-            <p id="methodology-text">All figures on this page come from the EU's MRV (Monitoring, Reporting and Verification) regulation, which covers large ships calling at EU/EEA ports &mdash; not shipping worldwide. From 2020 through 2023, the published figure is CO2 only; from 2024 onward, EU MRV switched to CO2-equivalent, which also counts methane and nitrous oxide, though that change alone accounts for only a few percent of any year-over-year move. From 2025, EU MRV's scope was extended to additional smaller general cargo ships and offshore vessels that weren't previously required to report &mdash; the main reason the 2025 ship count, and general-cargo and offshore emissions, jump so sharply, rather than a sudden change in fleet behaviour. Every comparison on this page that crosses one of these boundaries says so explicitly, and several are backed by a same-ship, year-over-year comparison rather than the raw yearly totals alone. Explore the full dataset below.</p>
+            <p id="methodology-text">All figures on this page come from the EU's MRV (Monitoring, Reporting and Verification) regulation, which covers large ships calling at EU/EEA ports &mdash; not shipping worldwide. From 2020 through 2023, the published figure is CO2 only; from 2024 onward, EU MRV switched to CO2-equivalent, which also counts methane and nitrous oxide, though that change alone accounts for only a few percent of any year-over-year move. From 2025, EU MRV's scope was extended to additional smaller general cargo ships and offshore vessels that weren't previously required to report &mdash; the main reason the 2025 ship count, and general-cargo and offshore emissions, jump so sharply, rather than a sudden change in fleet behaviour. Every comparison on this page that crosses one of these boundaries says so explicitly, and several are backed by a same-ship, year-over-year comparison rather than the raw yearly totals alone. The fuel-mix figures above are the one exception to "published figure": EU MRV never reports fuel tonnage by fuel type, so those numbers are derived from each ship's reported CO2 and its regulation-fixed CO2-per-tonne-of-fuel factor, and should be read as an estimate. Explore the full dataset below.</p>
             <div class="trends-links">
                 <a href="index.html">Full ship rankings &rarr;</a>
                 <a href="countries.html">All flag states, by year &rarr;</a>
@@ -178,16 +186,39 @@
         Chart.defaults.color = tokenColor('--text-muted');
         Chart.defaults.borderColor = tokenColor('--border');
 
+        // A ship's c_factor (its CO2-per-tonne-of-fuel conversion factor) is fixed per fuel
+        // by the regulation. Conventional fuels (HFO/MDO/MGO/LFO) all sit within 0.09 of each
+        // other, so they can't be told apart this way - but LNG's factor (~2.75) is cleanly
+        // separated from that cluster, and low-carbon fuels (methanol, biofuel blends) sit
+        // well below both.
+        function classifyFuel(cFactor) {
+            if (cFactor < 2.6) return 'other';
+            if (cFactor < 2.95) return 'lng';
+            return 'conventional';
+        }
+
         function loadYearlyTotals() {
             return Promise.all(TRENDS_YEARS.map(year =>
                 fetch(`json/${year}_ships_data.json?v=2`)
                     .then(r => r.json())
-                    .then(data => ({
-                        year,
-                        emissions: year >= '2024' ? data.total_co2eq : data.total_co2,
-                        ships: data.total_ships,
-                        field: year >= '2024' ? 'co2eq' : 'co2'
-                    }))
+                    .then(data => {
+                        const fuelMix = { conventional: 0, lng: 0, other: 0 };
+                        data.ships.forEach(ship => {
+                            if (!ship.c_factor) return;
+                            const tonnes = ship.fuel_tonnes !== undefined
+                                ? ship.fuel_tonnes
+                                : (ship.co2 !== undefined ? ship.co2 / ship.c_factor : undefined);
+                            if (tonnes === undefined) return;
+                            fuelMix[classifyFuel(ship.c_factor)] += tonnes;
+                        });
+                        return {
+                            year,
+                            emissions: year >= '2024' ? data.total_co2eq : data.total_co2,
+                            ships: data.total_ships,
+                            field: year >= '2024' ? 'co2eq' : 'co2',
+                            fuelMix
+                        };
+                    })
             )).then(rows => {
                 const totals = {};
                 rows.forEach(row => { totals[row.year] = row; });
@@ -346,11 +377,51 @@
             });
         }
 
+        function renderFuelMixChart(totals) {
+            const fuel = tokenColor('--fuel');
+            const accent = tokenColor('--accent');
+            const sevE = tokenColor('--sev-e');
+
+            const conventional = TRENDS_YEARS.map(y => totals[y].fuelMix.conventional / 1000000);
+            const lng = TRENDS_YEARS.map(y => totals[y].fuelMix.lng / 1000000);
+            const other = TRENDS_YEARS.map(y => totals[y].fuelMix.other / 1000000);
+
+            const ctx = document.getElementById('fuel-mix-chart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: TRENDS_YEARS,
+                    datasets: [
+                        { label: 'Conventional (HFO/MDO/MGO, estimated)', data: conventional, backgroundColor: fuel },
+                        { label: 'LNG (estimated)', data: lng, backgroundColor: accent },
+                        { label: 'Other low-carbon (estimated)', data: other, backgroundColor: sevE }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: true },
+                        tooltip: {
+                            callbacks: {
+                                label: context => `${context.dataset.label}: ${context.parsed.y.toFixed(2)} million tonnes`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { stacked: true },
+                        y: { stacked: true, title: { display: true, text: 'Million tonnes of fuel (estimated)' } }
+                    }
+                }
+            });
+        }
+
         const trendsTotalsPromise = loadYearlyTotals();
 
         trendsTotalsPromise.then(totals => {
             renderEmissionsGrowthChart(totals);
             renderFleetGrowthChart(totals);
+            renderFuelMixChart(totals);
         });
 
         loadTypeComparison().then(merged => {
