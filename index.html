@@ -96,17 +96,14 @@
                     <div class="stat-label" id="co2-label">Total CO2 (million tonnes)</div>
                     <svg class="hero-sparkline" id="co2-hero-sparkline" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points=""></polyline></svg>
                 </div>
-                <div class="stat-box">
-                    <div class="stat-value" id="total-ets">-</div>
-                    <div class="stat-label">EU ETS 2024 (€ bn)</div>
-                </div>
                 <a href="https://tradingeconomics.com/commodity/carbon" target="_blank" class="stat-box stat-box-link" title="View historic EUA prices">
                     <div class="stat-value" id="eua-price">-</div>
                     <div class="stat-label" id="eua-label">EUA Price</div>
                 </a>
-                <div class="stat-box">
+                <div class="stat-box stat-box-link" id="ets-stat-box" title="View EU ETS cost trend">
                     <div class="stat-value" id="ets-projected">-</div>
                     <div class="stat-label">EU ETS 2026 (€ bn)</div>
+                    <svg class="hero-sparkline" id="ets-hero-sparkline" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points=""></polyline></svg>
                 </div>
             </div>
         </header>
@@ -200,6 +197,17 @@
         </div>
     </div>
 
+    <div class="trend-overlay" id="ets-trend-overlay">
+        <div class="trend-popup">
+            <button class="trend-close" id="ets-trend-close">&times;</button>
+            <h3 class="trend-title">EU ETS Cost Trend (2020-2025)</h3>
+            <div class="trend-chart-wrapper">
+                <canvas id="etsTrendChart"></canvas>
+            </div>
+            <p class="trend-note">Each year's reported emissions at full (100%) ETS scope and the current EUA price - not what was actually charged, since shipping's ETS scope phased in at 40% in 2024 and 70% in 2025, reaching 100% in 2026. Shows how the fleet's emissions alone would move the bill.</p>
+        </div>
+    </div>
+
     <script>
         function tokenColor(name) {
             return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -218,6 +226,7 @@
         let ccsVessels = new Map();
         let windVessels = new Map();
         let euaPrice = 65; // Default fallback price
+        let lastTotalEmissions = 0; // currently-selected year's total emissions, for the EU ETS 2026 stat
         const ETS_PHASE_IN = {'2024': 0.40, '2025': 0.70}; // share of allowances surrendered; 100% from 2026
 
         // Unpadded Base64 encoding (removes trailing =)
@@ -246,19 +255,18 @@
                     const dd = parts[2], mm = parts[1], yy = parts[0].slice(2);
                     document.getElementById('eua-label').textContent = `EUA Price ${dd}-${mm}-${yy}`;
                 }
-                // Recalculate projected ETS if data already loaded
-                if (allShips.length > 0 && currentYear >= '2024') {
-                    updateProjectedEts();
-                }
+                // Recalculate projected ETS now that the real price is in, and
+                // refresh the sparkline, which is also priced off euaPrice.
+                updateProjectedEts();
+                renderHeroSparklines();
             })
             .catch(() => {
                 document.getElementById('eua-price').textContent = '€' + euaPrice.toFixed(0);
             });
 
         function updateProjectedEts() {
-            // 2026 projected: 100% scope * current EUA price (assuming same emissions as 2024)
-            const totalEmissions = allShips.reduce((sum, ship) => sum + (ship.co2eq || 0), 0);
-            const etsProjected = 1.0 * totalEmissions * euaPrice;
+            // 2026 projected: full (100%) ETS scope at the current EUA price.
+            const etsProjected = lastTotalEmissions * euaPrice;
             document.getElementById('ets-projected').textContent = (etsProjected / 1000000000).toFixed(1);
         }
 
@@ -313,19 +321,10 @@
                     const totalEmissions = isNew ? data.total_co2eq : data.total_co2;
                     document.getElementById('total-co2').textContent = (totalEmissions / 1000000).toFixed(2);
 
-                    // ETS calculation: 2024 = 40% scope at historical €65/t; 2025 = 70% scope at current EUA price
-                    if (year === '2024') {
-                        const euEts = 0.4 * totalEmissions * 65;
-                        document.getElementById('total-ets').textContent = (euEts / 1000000000).toFixed(1);
-                        updateProjectedEts();
-                    } else if (year === '2025') {
-                        const euEts = 0.7 * totalEmissions * euaPrice;
-                        document.getElementById('total-ets').textContent = (euEts / 1000000000).toFixed(1);
-                        updateProjectedEts();
-                    } else {
-                        document.getElementById('total-ets').textContent = 'N/A';
-                        document.getElementById('ets-projected').textContent = 'N/A';
-                    }
+                    // EU ETS 2026 projection: full (100%) scope at the current EUA price,
+                    // applied to whichever year's emissions are currently selected.
+                    lastTotalEmissions = totalEmissions;
+                    updateProjectedEts();
 
                     // Populate ship type filter
                     const types = [...new Set(allShips.map(s => s.type))].filter(t => t).sort();
@@ -716,6 +715,7 @@
             const years = ['2020', '2021', '2022', '2023', '2024', '2025'];
             renderHeroSparkline('co2-hero-sparkline', years.map(y => yearlyTotals[y] ? yearlyTotals[y].emissions / 1000000 : null));
             renderHeroSparkline('ships-hero-sparkline', years.map(y => yearlyTotals[y] ? yearlyTotals[y].ships : null));
+            renderHeroSparkline('ets-hero-sparkline', years.map(y => yearlyTotals[y] ? yearlyTotals[y].emissions * euaPrice / 1000000000 : null));
         }
 
         ['2020', '2021', '2022', '2023', '2024', '2025'].forEach(year => {
@@ -885,6 +885,83 @@
         });
 
         document.getElementById('ships-trend-overlay').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) {
+                e.currentTarget.classList.remove('visible');
+            }
+        });
+
+        // EU ETS cost trend popup
+        let etsTrendChart = null;
+
+        function showEtsTrendPopup() {
+            const overlay = document.getElementById('ets-trend-overlay');
+            overlay.classList.add('visible');
+
+            const years = ['2020', '2021', '2022', '2023', '2024', '2025'];
+            const etsCost = years.map(y => yearlyTotals[y] ? yearlyTotals[y].emissions * euaPrice / 1000000000 : null);
+
+            const tokenStyle = getComputedStyle(document.documentElement);
+            const accentColor = tokenStyle.getPropertyValue('--accent').trim();
+            const sevEColor = tokenStyle.getPropertyValue('--sev-e').trim();
+
+            const barColors = etsCost.map((val, i) => {
+                if (i === 0 || val === null) return accentColor;
+                const prev = etsCost[i - 1];
+                if (prev === null) return accentColor;
+                return val > prev ? sevEColor : accentColor;
+            });
+
+            if (etsTrendChart) etsTrendChart.destroy();
+
+            const ctx = document.getElementById('etsTrendChart').getContext('2d');
+            etsTrendChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: years,
+                    datasets: [{
+                        label: 'EU ETS Cost at full scope (€ bn)',
+                        data: etsCost,
+                        backgroundColor: barColors,
+                        borderColor: barColors,
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const y = years[context.dataIndex];
+                                    const info = yearlyTotals[y];
+                                    if (!info) return '';
+                                    return `${info.label}: €${(info.emissions * euaPrice / 1000000000).toFixed(1)} bn at €${euaPrice.toFixed(0)}/t, 100% scope`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            ticks: {
+                                callback: function(value) { return '€' + value.toFixed(0) + ' bn'; }
+                            },
+                            title: { display: true, text: 'EU ETS cost (€ billion)' }
+                        }
+                    }
+                }
+            });
+        }
+
+        document.getElementById('ets-stat-box').addEventListener('click', showEtsTrendPopup);
+
+        document.getElementById('ets-trend-close').addEventListener('click', () => {
+            document.getElementById('ets-trend-overlay').classList.remove('visible');
+        });
+
+        document.getElementById('ets-trend-overlay').addEventListener('click', (e) => {
             if (e.target === e.currentTarget) {
                 e.currentTarget.classList.remove('visible');
             }
