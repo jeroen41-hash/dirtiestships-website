@@ -19,6 +19,7 @@
     {"imo": "9984601", "name": "Brussels Maersk", "notes": "Dual-fuel"},
     {"imo": "9984613", "name": "Barcelona Maersk", "notes": "Dual-fuel (delivered ~2026)"},
     {"imo": "9944546", "name": "Laura Maersk", "notes": "First commercial dual-fuel methanol container ship, 2,100 TEU"},
+    {"imo": "9784271", "name": "Maersk Halifax", "notes": "Converted to methanol dual-fuel alongside Laura Maersk, 2,100 TEU feeder series"},
     {"imo": "9899727", "name": "Stena Pro Patria", "notes": "Methanol dual-fuel tanker"},
     {"imo": "9899739", "name": "Stena Pro Marine", "notes": "Sister tanker"},
     {"imo": "9923748", "name": "Stena Promise", "notes": "IMOIIMeMAX series"},
