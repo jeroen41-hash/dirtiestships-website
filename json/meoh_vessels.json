@@ -44,6 +44,7 @@
     {"imo": "9911525", "name": "Andean Sun", "notes": "Waterfront Shipping methanol dual-fuel tanker, sister ship"},
     {"imo": "9911537", "name": "Bayou Sun", "notes": "Waterfront Shipping methanol dual-fuel tanker, sister ship"},
     {"imo": "9911549", "name": "Savonetta Sun", "notes": "Waterfront Shipping methanol dual-fuel tanker, sister ship"},
-    {"imo": "9911551", "name": "Cypress Sun", "notes": "Waterfront Shipping/MOL methanol dual-fuel tanker, sister to Capilano Sun"}
+    {"imo": "9911551", "name": "Cypress Sun", "notes": "Waterfront Shipping/MOL methanol dual-fuel tanker, sister to Capilano Sun"},
+    {"imo": "1025203", "name": "Ever Eco", "notes": "First of Evergreen's 24-vessel (plus 8 follow-on) methanol dual-fuel series, 16,000 TEU, delivered 2025/2026 - no reporting sisters yet"}
   ]
 }
