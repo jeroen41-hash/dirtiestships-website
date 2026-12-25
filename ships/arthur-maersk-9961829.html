@@ -308,7 +308,7 @@
 
         // getCFactorFuel() is defined in js/fuel-bands.js, shared with index.html's LNG filter.
 
-        function buildCFactorSection() {
+        function buildCFactorSection(isMeohVessel) {
             // Collect C-Factor data across all years
             const cFactorHistory = years.map(year => {
                 const data = shipData[year];
@@ -321,7 +321,7 @@
             if (cFactorHistory.length === 0) return '';
 
             const latest = cFactorHistory[cFactorHistory.length - 1];
-            const fuelInfo = getCFactorFuel(latest.cf);
+            const fuelInfo = getCFactorFuel(latest.cf, isMeohVessel);
 
             // Previous year comparison
             let prevYear = null;
@@ -739,7 +739,7 @@
 
                 ${buildVesselSpecsSection()}
 
-                ${buildCFactorSection()}
+                ${buildCFactorSection(isMeoh)}
 
                 ${vesselSpecs?.cii_rating ? buildCiiSection() : ''}
 

@@ -11,15 +11,25 @@ const CFACTOR_FUEL_BANDS = [
     { max: 3.25, fuel: 'MDO / MGO',                   color: '#e74c3c' },
 ];
 
-function getCFactorFuel(cf) {
+// isMeohVessel: pass true when the ship is a known methanol dual-fuel vessel
+// (checked against json/meoh_vessels.json by the caller). Those ships have no
+// LNG fuel system at all, so a blended c_factor that happens to land in the
+// LNG or LPG/LNG-mix band can only mean it's burning some mix involving its
+// methanol capability, never actual LNG - override to Methanol in that case.
+function getCFactorFuel(cf, isMeohVessel) {
     for (const band of CFACTOR_FUEL_BANDS) {
-        if (cf < band.max) return { fuel: band.fuel, color: band.color };
+        if (cf < band.max) {
+            if (isMeohVessel && (band.fuel === 'LNG' || band.fuel === 'LPG / LNG mix')) {
+                return { fuel: 'Methanol', color: CFACTOR_FUEL_BANDS[0].color };
+            }
+            return { fuel: band.fuel, color: band.color };
+        }
     }
     return { fuel: 'Unknown mix', color: '#e74c3c' };
 }
 
 // Used by the "LNG Fuelled" rankings-table filter - matches the LNG band only,
 // not the adjacent LPG/LNG-mix band.
-function isLngFuelled(cf) {
-    return cf != null && getCFactorFuel(cf).fuel === 'LNG';
+function isLngFuelled(cf, isMeohVessel) {
+    return cf != null && getCFactorFuel(cf, isMeohVessel).fuel === 'LNG';
 }

@@ -403,7 +403,7 @@
                     ship.imo.includes(searchTerm);
                 const matchesType = !typeFilter || ship.type === typeFilter;
                 const matchesGreenTech = !greenTech ||
-                    (greenTech === 'lng'  && isLngFuelled(ship.c_factor)) ||
+                    (greenTech === 'lng'  && isLngFuelled(ship.c_factor, meohVessels.has(ship.imo))) ||
                     (greenTech === 'meoh' && meohVessels.has(ship.imo)) ||
                     (greenTech === 'ccs'  && ccsVessels.has(ship.imo)) ||
                     (greenTech === 'wind' && windVessels.has(ship.imo));
