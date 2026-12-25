@@ -1,0 +1,1710 @@
+{
+  "description": "Vessels documented (via shipbuilder/owner/operator press releases, class society data, or maritime trade press) as capable of operating on LNG or LPG dual-fuel - real engine hardware, not inferred from carbon factor alone.",
+  "vessels": [
+    {
+      "imo": "9968097",
+      "name": "Aquamarine",
+      "notes": "Seaspan/ZIM 7,000 TEU LNG gemstone series, final (15th) ship"
+    },
+    {
+      "imo": "9708784",
+      "name": "Brussels Express",
+      "notes": "Hapag-Lloyd, ex-Sajir, world's first large LNG retrofit conversion"
+    },
+    {
+      "imo": "9951551",
+      "name": "CMA CGM Ambition",
+      "notes": "Samsung HI 6-ship LNG order"
+    },
+    {
+      "imo": "9867841",
+      "name": "CMA CGM Arctic",
+      "notes": "EPS/CMA CGM 15,000 TEU LNG trio"
+    },
+    {
+      "imo": "9867827",
+      "name": "CMA CGM Bali",
+      "notes": "EPS-owned 15,000 TEU LNG containership"
+    },
+    {
+      "imo": "9938169",
+      "name": "CMA CGM Big Sur",
+      "notes": "Jiangnan 15,000 TEU LNG series"
+    },
+    {
+      "imo": "9938133",
+      "name": "CMA CGM Cape Cod",
+      "notes": "Jiangnan LNG series, sister of Big Sur"
+    },
+    {
+      "imo": "9938121",
+      "name": "CMA CGM Cedrus",
+      "notes": "Jiangnan LNG series, sister of Big Sur"
+    },
+    {
+      "imo": "9839131",
+      "name": "CMA CGM Champs Elysees",
+      "notes": "Jacques Saade 23,000 TEU LNG class"
+    },
+    {
+      "imo": "9839208",
+      "name": "CMA CGM Concorde",
+      "notes": "Jacques Saade LNG class, sister"
+    },
+    {
+      "imo": "9951549",
+      "name": "CMA CGM Endurance",
+      "notes": "Samsung HI LNG order, sister of Ambition"
+    },
+    {
+      "imo": "9961295",
+      "name": "CMA CGM Ermitage",
+      "notes": "HD Hyundai Mipo 10-ship LNG feeder series"
+    },
+    {
+      "imo": "9894985",
+      "name": "CMA CGM Everglade",
+      "notes": "Jiangnan LNG series"
+    },
+    {
+      "imo": "9966752",
+      "name": "CMA CGM Fort Bourbon",
+      "notes": "Samsung 7,362 TEU LNG series, sister of Fort James"
+    },
+    {
+      "imo": "9966764",
+      "name": "CMA CGM Fort James",
+      "notes": "Samsung 7,362 TEU Fort LNG series"
+    },
+    {
+      "imo": "9894997",
+      "name": "CMA CGM Galapagos",
+      "notes": "Jiangnan LNG series, 4th of 5"
+    },
+    {
+      "imo": "9938145",
+      "name": "CMA CGM Grace Bay",
+      "notes": "Jiangnan LNG series"
+    },
+    {
+      "imo": "9895006",
+      "name": "CMA CGM Greenland",
+      "notes": "Jiangnan LNG series, 5-ship project"
+    },
+    {
+      "imo": "9897755",
+      "name": "CMA CGM Hope",
+      "notes": "CMA CGM LNG fleet (IMO-cluster evidence)"
+    },
+    {
+      "imo": "9859131",
+      "name": "CMA CGM Iguacu",
+      "notes": "EPS 15,000 TEU LNG series, sister of Tenere/Scandola"
+    },
+    {
+      "imo": "9951525",
+      "name": "CMA CGM Innovation",
+      "notes": "Samsung HI LNG order, sister of Ambition"
+    },
+    {
+      "imo": "9839179",
+      "name": "CMA CGM Jacques Saade",
+      "notes": "Lead ship, 9-ship 23,000 TEU LNG class"
+    },
+    {
+      "imo": "9894973",
+      "name": "CMA CGM Kimberley",
+      "notes": "Jiangnan LNG series"
+    },
+    {
+      "imo": "9839143",
+      "name": "CMA CGM Louvre",
+      "notes": "Jacques Saade LNG class, sister"
+    },
+    {
+      "imo": "9938157",
+      "name": "CMA CGM Maui",
+      "notes": "Jiangnan LNG series, sister of Big Sur"
+    },
+    {
+      "imo": "9961283",
+      "name": "CMA CGM Mermaid",
+      "notes": "HD Hyundai Mipo 10-ship LNG feeder series, lead ship"
+    },
+    {
+      "imo": "9839155",
+      "name": "CMA CGM Montmartre",
+      "notes": "Jacques Saade LNG class, sister"
+    },
+    {
+      "imo": "9839181",
+      "name": "CMA CGM Palais Royal",
+      "notes": "Jacques Saade LNG class, sister"
+    },
+    {
+      "imo": "9839193",
+      "name": "CMA CGM Rivoli",
+      "notes": "Jacques Saade LNG class, sister"
+    },
+    {
+      "imo": "9961300",
+      "name": "CMA CGM Rundale",
+      "notes": "HD Hyundai Mipo LNG feeder series"
+    },
+    {
+      "imo": "9987201",
+      "name": "CMA CGM Saint Germain",
+      "notes": "Hudong-Zhonghua 24,000 TEU LNG batch"
+    },
+    {
+      "imo": "9859129",
+      "name": "CMA CGM Scandola",
+      "notes": "EPS 15,000 TEU LNG series, 2nd ship"
+    },
+    {
+      "imo": "9987196",
+      "name": "CMA CGM Seine",
+      "notes": "Hudong-Zhonghua 24,000 TEU LNG batch, 1st ship"
+    },
+    {
+      "imo": "9839210",
+      "name": "CMA CGM Sorbonne",
+      "notes": "Jacques Saade LNG class, sister"
+    },
+    {
+      "imo": "9867839",
+      "name": "CMA CGM Symi",
+      "notes": "EPS 15,000 TEU LNG, confirmed via Savannah bunkering report"
+    },
+    {
+      "imo": "9859117",
+      "name": "CMA CGM Tenere",
+      "notes": "EPS 15,000 TEU LNG series, lead ship"
+    },
+    {
+      "imo": "9961312",
+      "name": "CMA CGM Tivoli",
+      "notes": "HD Hyundai Mipo LNG feeder series, 4th ship"
+    },
+    {
+      "imo": "9839167",
+      "name": "CMA CGM Trocadero",
+      "notes": "Jacques Saade LNG class, sister"
+    },
+    {
+      "imo": "9897767",
+      "name": "CMA CGM Unity",
+      "notes": "CMA CGM LNG fleet (IMO-cluster evidence)"
+    },
+    {
+      "imo": "9987213",
+      "name": "CMA CGM Vendome",
+      "notes": "Hudong-Zhonghua 24,000 TEU LNG batch"
+    },
+    {
+      "imo": "9818400",
+      "name": "Containerships Arctic",
+      "notes": "Containerships Oy LNG feeder series, 4th ship"
+    },
+    {
+      "imo": "9814014",
+      "name": "Containerships Aurora",
+      "notes": "Containerships Oy LNG feeder series"
+    },
+    {
+      "imo": "9866249",
+      "name": "Containerships Borealis",
+      "notes": "Containerships Oy LNG feeder series"
+    },
+    {
+      "imo": "9813993",
+      "name": "Containerships Nord",
+      "notes": "Containerships Oy LNG feeder series, lead ship"
+    },
+    {
+      "imo": "9814002",
+      "name": "Containerships Polar",
+      "notes": "Containerships Oy LNG feeder series, 2nd ship"
+    },
+    {
+      "imo": "9866251",
+      "name": "Containerships Stellar",
+      "notes": "Containerships Oy LNG feeder series, last ship"
+    },
+    {
+      "imo": "9943889",
+      "name": "Bangkok Express",
+      "notes": "Hapag-Lloyd Hamburg Express 23,660 TEU LNG class"
+    },
+    {
+      "imo": "9943877",
+      "name": "Gdansk Express",
+      "notes": "Hapag-Lloyd LNG class, 8th of 12"
+    },
+    {
+      "imo": "9943906",
+      "name": "Genova Express",
+      "notes": "Hapag-Lloyd Hamburg Express LNG class"
+    },
+    {
+      "imo": "9943865",
+      "name": "Hamburg Express",
+      "notes": "Hapag-Lloyd LNG class, naming ceremony confirmed"
+    },
+    {
+      "imo": "9943891",
+      "name": "Rotterdam Express",
+      "notes": "Hapag-Lloyd Hamburg Express LNG class"
+    },
+    {
+      "imo": "9943918",
+      "name": "Wilhelmshaven Express",
+      "notes": "Hapag-Lloyd LNG class, 12th/final ship"
+    },
+    {
+      "imo": "9976587",
+      "name": "HMM Ocean",
+      "notes": "LNG dual-fuel 7,700 TEU, HJSC-built, chartered Navios"
+    },
+    {
+      "imo": "9976599",
+      "name": "HMM Sky",
+      "notes": "LNG dual-fuel 7,700 TEU, HJSC-built, chartered Navios"
+    },
+    {
+      "imo": "9968059",
+      "name": "Jade I",
+      "notes": "Seaspan/ZIM 7,000 TEU LNG gemstone series"
+    },
+    {
+      "imo": "9968061",
+      "name": "Jasper",
+      "notes": "Seaspan/ZIM LNG series, ZIM Jasper, 12th of 15"
+    },
+    {
+      "imo": "9968085",
+      "name": "Zim Alexandrite",
+      "notes": "Seaspan/ZIM 7,000 TEU LNG gemstone series"
+    },
+    {
+      "imo": "9968073",
+      "name": "Zim Moonstone",
+      "notes": "Seaspan/ZIM LNG gemstone series"
+    },
+    {
+      "imo": "9968009",
+      "name": "Zim Ruby",
+      "notes": "Seaspan/ZIM LNG gemstone series"
+    },
+    {
+      "imo": "9968035",
+      "name": "Zim Spinel",
+      "notes": "Seaspan/ZIM LNG gemstone series"
+    },
+    {
+      "imo": "9968023",
+      "name": "Zim Topaz",
+      "notes": "Seaspan/ZIM LNG gemstone series"
+    },
+    {
+      "imo": "1016692",
+      "name": "MSC Adele",
+      "notes": "Zhoushan Changhong 11,500 TEU LNG series"
+    },
+    {
+      "imo": "9974565",
+      "name": "MSC Benin",
+      "notes": "NTS African 8,100 TEU LNG series"
+    },
+    {
+      "imo": "9974498",
+      "name": "MSC Cameroon",
+      "notes": "NTS African LNG series"
+    },
+    {
+      "imo": "9968281",
+      "name": "MSC Carmela",
+      "notes": "DSIC 16,000 TEU LNG 8-ship series"
+    },
+    {
+      "imo": "9968293",
+      "name": "MSC Dolette",
+      "notes": "DSIC 16,000 TEU LNG series"
+    },
+    {
+      "imo": "1016680",
+      "name": "MSC Edna",
+      "notes": "Zhoushan Changhong LNG series"
+    },
+    {
+      "imo": "9978937",
+      "name": "MSC Flora",
+      "notes": "NTS 11,400 TEU LNG series, first ship"
+    },
+    {
+      "imo": "9974539",
+      "name": "MSC Gabon",
+      "notes": "NTS African LNG series"
+    },
+    {
+      "imo": "9987316",
+      "name": "MSC Germany",
+      "notes": "Yangzijiang 16,000 TEU LNG series"
+    },
+    {
+      "imo": "9974503",
+      "name": "MSC Ghana",
+      "notes": "NTS African LNG series"
+    },
+    {
+      "imo": "9987366",
+      "name": "MSC Grace",
+      "notes": "Yangzijiang 16,000 TEU LNG series"
+    },
+    {
+      "imo": "9978951",
+      "name": "MSC Hortense",
+      "notes": "NTS 11,400 TEU LNG series, sister of Flora"
+    },
+    {
+      "imo": "1016666",
+      "name": "MSC Insa",
+      "notes": "Zhoushan Changhong 11,500 TEU LNG series"
+    },
+    {
+      "imo": "9974474",
+      "name": "MSC Ivory Coast",
+      "notes": "NTS African LNG series, first of series"
+    },
+    {
+      "imo": "9968308",
+      "name": "MSC Josefina",
+      "notes": "DSIC 16,000 TEU LNG series"
+    },
+    {
+      "imo": "1016654",
+      "name": "MSC Leila",
+      "notes": "Zhoushan Changhong LNG series"
+    },
+    {
+      "imo": "9987354",
+      "name": "MSC Linzie",
+      "notes": "Yangzijiang 16,000 TEU LNG series"
+    },
+    {
+      "imo": "9968279",
+      "name": "MSC Mariacristina",
+      "notes": "DSIC 16,000 TEU LNG series, lead ship"
+    },
+    {
+      "imo": "9968310",
+      "name": "MSC Marie Leslie",
+      "notes": "DSIC 16,000 TEU LNG series"
+    },
+    {
+      "imo": "9978949",
+      "name": "MSC Muge",
+      "notes": "NTS 11,400 TEU LNG series, sister of Flora"
+    },
+    {
+      "imo": "9974553",
+      "name": "MSC Namibia",
+      "notes": "NTS African LNG series"
+    },
+    {
+      "imo": "9974541",
+      "name": "MSC Nigeria",
+      "notes": "NTS African LNG series"
+    },
+    {
+      "imo": "9987299",
+      "name": "MSC Olbia",
+      "notes": "Yangzijiang 16,000 TEU LNG series"
+    },
+    {
+      "imo": "9968322",
+      "name": "MSC Salerno",
+      "notes": "DSIC 16,000 TEU LNG series"
+    },
+    {
+      "imo": "9987328",
+      "name": "MSC San Francisco",
+      "notes": "Yangzijiang 16,000 TEU LNG series"
+    },
+    {
+      "imo": "9987342",
+      "name": "MSC Savannah",
+      "notes": "Yangzijiang 16,000 TEU LNG series"
+    },
+    {
+      "imo": "1013169",
+      "name": "MSC Serena",
+      "notes": "Zhoushan Changhong LNG series"
+    },
+    {
+      "imo": "9987275",
+      "name": "MSC Siena",
+      "notes": "Yangzijiang 16,000 TEU LNG series"
+    },
+    {
+      "imo": "9974486",
+      "name": "MSC Togo",
+      "notes": "NTS African LNG series"
+    },
+    {
+      "imo": "9987287",
+      "name": "MSC Verona",
+      "notes": "Yangzijiang 16,000 TEU LNG series, 3rd ship"
+    },
+    {
+      "imo": "9947172",
+      "name": "MSC Viola",
+      "notes": "DSIC 16,000 TEU LNG series, delivered Jan 2025"
+    },
+    {
+      "imo": "9908059",
+      "name": "MSC Virginia",
+      "notes": "Yangzijiang 16,000 TEU LNG series, 2nd ship"
+    },
+    {
+      "imo": "9908047",
+      "name": "MSC Washington",
+      "notes": "Yangzijiang 16,000 TEU LNG series, lead ship"
+    },
+    {
+      "imo": "1018391",
+      "name": "AICC Fenghuang",
+      "notes": "Anhui Port/Hangrui JV (Chery+JAC) LNG dual-fuel PCTC, WinGD engine"
+    },
+    {
+      "imo": "1018377",
+      "name": "AICC Huanghu",
+      "notes": "Anhui Hangrui LNG dual-fuel PCTC, 1st of 3-ship series"
+    },
+    {
+      "imo": "1018389",
+      "name": "AICC Kunpeng",
+      "notes": "Anhui Hangrui LNG dual-fuel PCTC, 2nd of series"
+    },
+    {
+      "imo": "1024405",
+      "name": "Amphitrite Highway",
+      "notes": "K Line Highway LNG series"
+    },
+    {
+      "imo": "1024376",
+      "name": "Angelite Ace",
+      "notes": "MOL LNG Ace series"
+    },
+    {
+      "imo": "9973406",
+      "name": "Anji Commonality",
+      "notes": "SAIC Anji Logistics LNG dual-fuel PCTC, Jiangnan-built"
+    },
+    {
+      "imo": "9973389",
+      "name": "Anji Prestige",
+      "notes": "SAIC Anji 7,800 CEU LNG dual-fuel PCTC"
+    },
+    {
+      "imo": "9973391",
+      "name": "Anji Virtue",
+      "notes": "SAIC Anji 7,800 CEU LNG dual-fuel PCTC, 2nd of batch"
+    },
+    {
+      "imo": "9881304",
+      "name": "Auto Achieve",
+      "notes": "UECC LNG battery-hybrid PCTC, 2nd of 3-ship Jiangnan series"
+    },
+    {
+      "imo": "9881299",
+      "name": "Auto Advance",
+      "notes": "UECC, world's first LNG battery-hybrid PCTC, 2021"
+    },
+    {
+      "imo": "9895812",
+      "name": "Auto Aspire",
+      "notes": "UECC LNG battery-hybrid PCTC, 3rd/final of series"
+    },
+    {
+      "imo": "9736365",
+      "name": "Auto Eco",
+      "notes": "UECC, world's first LNG dual-fuel PCTC, delivered 2016"
+    },
+    {
+      "imo": "9736377",
+      "name": "Auto Energy",
+      "notes": "UECC LNG dual-fuel PCTC, sister of Auto Eco"
+    },
+    {
+      "imo": "9968607",
+      "name": "Blue Aspire",
+      "notes": "UECC multi-fuel LNG newbuild, deployed Europe route 2024"
+    },
+    {
+      "imo": "9999967",
+      "name": "Brands Hatch",
+      "notes": "Zodiac Maritime, confirmed fueled by LNG, racetrack-named series"
+    },
+    {
+      "imo": "9993951",
+      "name": "BYD Jinan",
+      "notes": "BYD fleet, 4th of 9,200 CEU LNG dual-fuel class"
+    },
+    {
+      "imo": "9993963",
+      "name": "BYD Shenzhen",
+      "notes": "BYD-owned LNG dual-fuel car carrier, ~9,200 cars"
+    },
+    {
+      "imo": "9993975",
+      "name": "BYD Xi'an",
+      "notes": "BYD fleet, 5th vessel, LNG dual-fuel, 219.9m"
+    },
+    {
+      "imo": "9999979",
+      "name": "Cadwell",
+      "notes": "Zodiac Maritime, sister to Brands Hatch"
+    },
+    {
+      "imo": "1026324",
+      "name": "Caelum Ace",
+      "notes": "MOL LNG Ace series"
+    },
+    {
+      "imo": "9982990",
+      "name": "Celeste Ace",
+      "notes": "MOL, 6th LNG-fueled car carrier, Shin Kurushima-built"
+    },
+    {
+      "imo": "9973872",
+      "name": "Cerulean Ace",
+      "notes": "MOL, 1st of 11-ship Japan BLUE LNG series"
+    },
+    {
+      "imo": "9999383",
+      "name": "Cielo Ace",
+      "notes": "MOL LNG Ace series"
+    },
+    {
+      "imo": "9976654",
+      "name": "CMA CGM Daytona",
+      "notes": "EPS-owned/CMA CGM chartered LNG PCTC series"
+    },
+    {
+      "imo": "9953717",
+      "name": "CMA CGM Indianapolis",
+      "notes": "EPS/CEVA LNG dual-fuel hybrid PCTC, 1st delivered"
+    },
+    {
+      "imo": "9946075",
+      "name": "CMA CGM Monaco",
+      "notes": "EPS-built LNG dual-fuel RoRo, 2nd of series"
+    },
+    {
+      "imo": "9953808",
+      "name": "CMA CGM Monza",
+      "notes": "EPS LNG dual-fuel hybrid PCTC, battery+MAN engines"
+    },
+    {
+      "imo": "9953793",
+      "name": "CMA CGM Silverstone",
+      "notes": "EPS/CEVA LNG dual-fuel PCTC, 2nd of 4-ship batch"
+    },
+    {
+      "imo": "9960227",
+      "name": "Daisy Leader",
+      "notes": "NYK LNG PCTC, first to receive bio-LNG bunkering 2025"
+    },
+    {
+      "imo": "9941788",
+      "name": "Emden",
+      "notes": "SFL Corp, VW-chartered LNG dual-fuel PCTC, MAN B&W engine"
+    },
+    {
+      "imo": "9933987",
+      "name": "Freesia Leader",
+      "notes": "NYK, 3rd of 4-ship LNG Leader flower series"
+    },
+    {
+      "imo": "9945590",
+      "name": "Future Way",
+      "notes": "Wallenius Lines, multi-fuel LNG/LBG/diesel PCTC, VW charter"
+    },
+    {
+      "imo": "9964170",
+      "name": "Glovis Selene",
+      "notes": "H-Line/Hyundai Glovis LNG dual-fuel PCTC, delivered Sept 2024"
+    },
+    {
+      "imo": "9991769",
+      "name": "Hai He Kou",
+      "notes": "COSCO/Yuanhai LNG dual-fuel Kou series"
+    },
+    {
+      "imo": "9997581",
+      "name": "Han Wu Kou",
+      "notes": "COSCO/Yuanhai LNG dual-fuel Kou series"
+    },
+    {
+      "imo": "9982720",
+      "name": "Hector Highway",
+      "notes": "K Line Highway LNG series"
+    },
+    {
+      "imo": "9982718",
+      "name": "Hera Highway",
+      "notes": "K Line Highway LNG series"
+    },
+    {
+      "imo": "9962677",
+      "name": "Hoegh Aurora",
+      "notes": "Hoegh Autoliners Aurora class, 1st LNG dual-fuel PCTC"
+    },
+    {
+      "imo": "9962691",
+      "name": "Hoegh Australis",
+      "notes": "Hoegh Aurora class, 3rd vessel, delivered Jan 2025"
+    },
+    {
+      "imo": "9971252",
+      "name": "Hoegh Moonlight",
+      "notes": "Hoegh Aurora class, 6th vessel"
+    },
+    {
+      "imo": "9962706",
+      "name": "Hoegh Sunlight",
+      "notes": "Hoegh Aurora class, 4th vessel, sailed to Europe on LNG"
+    },
+    {
+      "imo": "9971264",
+      "name": "Hoegh Sunrise",
+      "notes": "Hoegh Aurora class, 5th vessel"
+    },
+    {
+      "imo": "9985368",
+      "name": "Huang He Kou",
+      "notes": "COSCO/Yuanhai LNG dual-fuel PCTC, GSI-built"
+    },
+    {
+      "imo": "9981582",
+      "name": "Jisu Glory",
+      "notes": "Zodiac Maritime/Jisu Logistics (Geely) LNG dual-fuel, final of 10-ship series"
+    },
+    {
+      "imo": "9946063",
+      "name": "Lake Annecy",
+      "notes": "EPS LNG dual-fuel PCTC, sister of Lake Herman"
+    },
+    {
+      "imo": "9953119",
+      "name": "Lake Herman",
+      "notes": "EPS LNG dual-fuel PCTC, 1st of 6-ship series"
+    },
+    {
+      "imo": "9964297",
+      "name": "Lake Travis",
+      "notes": "EPS LNG dual-fuel PCTC, 5th of 6-ship series"
+    },
+    {
+      "imo": "9964302",
+      "name": "Lake Victoria",
+      "notes": "EPS LNG dual-fuel PCTC, 6th/final of series"
+    },
+    {
+      "imo": "9991159",
+      "name": "Lapis Ace",
+      "notes": "MOL/Shoei Kisen LNG dual-fuel PCTC, Imabari-built"
+    },
+    {
+      "imo": "9991795",
+      "name": "Liu Jiang Kou",
+      "notes": "COSCO/Yuanhai LNG dual-fuel Kou series"
+    },
+    {
+      "imo": "9991771",
+      "name": "Min Jiang Kou",
+      "notes": "COSCO Shipping LNG-powered PCTC"
+    },
+    {
+      "imo": "9974101",
+      "name": "Nereus Highway",
+      "notes": "K Line LNG dual-fuel PCTC, China Merchants Jinling-built"
+    },
+    {
+      "imo": "9987794",
+      "name": "Ocean Breeze",
+      "notes": "Sallaum Lines LNG dual-fuel PCTC, 1st of 6-ship series"
+    },
+    {
+      "imo": "1046049",
+      "name": "Oceanus Highway",
+      "notes": "K Line Highway LNG series, delivered 2025"
+    },
+    {
+      "imo": "9948152",
+      "name": "Odin Highway",
+      "notes": "SFL/K Line charter LNG dual-fuel PCTC"
+    },
+    {
+      "imo": "9974113",
+      "name": "Pontus Highway",
+      "notes": "K Line Highway LNG series"
+    },
+    {
+      "imo": "9973377",
+      "name": "SAIC Anji Sincerity",
+      "notes": "SAIC Anji, world's largest LNG dual-fuel ro-ro at delivery"
+    },
+    {
+      "imo": "9973365",
+      "name": "SAIC Anji Splendor",
+      "notes": "SAIC Anji, 2nd of 7,600 CEU LNG batch"
+    },
+    {
+      "imo": "9841029",
+      "name": "Siem Aristotle",
+      "notes": "Siem Car Carriers LNG dual-fuel, VW charter, MAN B&W engine"
+    },
+    {
+      "imo": "9841017",
+      "name": "Siem Confucius",
+      "notes": "Siem Car Carriers LNG dual-fuel, sister of Aristotle"
+    },
+    {
+      "imo": "9933999",
+      "name": "Sumire Leader",
+      "notes": "NYK, 4th/final of LNG Leader flower series"
+    },
+    {
+      "imo": "1046051",
+      "name": "Tethys Highway",
+      "notes": "K Line LNG dual-fuel PCTC, Shin Kurushima-built"
+    },
+    {
+      "imo": "9948164",
+      "name": "Thor Highway",
+      "notes": "SFL/K Line charter LNG dual-fuel PCTC"
+    },
+    {
+      "imo": "9991783",
+      "name": "Ting Jiang Kou",
+      "notes": "COSCO/Yuanhai LNG dual-fuel Kou series"
+    },
+    {
+      "imo": "9979084",
+      "name": "Tourmaline Ace",
+      "notes": "MOL LNG dual-fuel PCTC, NK-classed"
+    },
+    {
+      "imo": "9945617",
+      "name": "Way Forward",
+      "notes": "Wallenius Lines, multi-fuel LNG/LBG PCTC, sister of Future Way"
+    },
+    {
+      "imo": "9925370",
+      "name": "Wild Rose Leader",
+      "notes": "NYK, 2nd of LNG Leader flower series, WinGD engine"
+    },
+    {
+      "imo": "9941790",
+      "name": "Wolfsburg",
+      "notes": "SFL Corp, VW-chartered LNG dual-fuel PCTC, sister of Emden"
+    },
+    {
+      "imo": "9985394",
+      "name": "Xiang Jiang Kou",
+      "notes": "COSCO/Yuanhai LNG dual-fuel Kou series"
+    },
+    {
+      "imo": "9999589",
+      "name": "Yuan Hai Kou",
+      "notes": "COSCO Yuanhai fleet, LNG/solar hybrid PCTC"
+    },
+    {
+      "imo": "9999591",
+      "name": "Yuan Jiang Kou",
+      "notes": "COSCO/Yuanhai LNG dual-fuel Kou series"
+    },
+    {
+      "imo": "9891749",
+      "name": "A Galeotta",
+      "notes": "Corsica Linea LNG dual-fuel, in service 2023"
+    },
+    {
+      "imo": "9441130",
+      "name": "Abel Matutes",
+      "notes": "Balearia LNG retrofit (MaK 9M46DF)"
+    },
+    {
+      "imo": "9878319",
+      "name": "Aurora Botnia",
+      "notes": "Wasaline, Wartsila 31DF LNG/bioLNG"
+    },
+    {
+      "imo": "9441142",
+      "name": "Bahama Mama",
+      "notes": "Balearia LNG retrofit (Gibdock, 2020)"
+    },
+    {
+      "imo": "9586617",
+      "name": "Bergensfjord",
+      "notes": "Fjord Line, LNG since 2014, now dual-fuel"
+    },
+    {
+      "imo": "9343091",
+      "name": "Bergensfjord",
+      "notes": "Fjord1, orig. 5-ship LNG ferry series"
+    },
+    {
+      "imo": "9599896",
+      "name": "Boknafjord",
+      "notes": "Fjord1 LNG car ferry"
+    },
+    {
+      "imo": "9863637",
+      "name": "Eleanor Roosevelt",
+      "notes": "Balearia LNG dual-fuel fast ferry"
+    },
+    {
+      "imo": "9822061",
+      "name": "Flatoy",
+      "notes": "Torghatten Nord, Vard LNG+battery hybrid"
+    },
+    {
+      "imo": "9825829",
+      "name": "Faeroy",
+      "notes": "Torghatten Nord, Tersan LNG-electric hybrid"
+    },
+    {
+      "imo": "9980057",
+      "name": "GNV Virgo",
+      "notes": "GNV/MSC first LNG ferry, 2025"
+    },
+    {
+      "imo": "9783071",
+      "name": "Gotland",
+      "notes": "Destination Gotland, Wartsila 50DF LNG/MDO"
+    },
+    {
+      "imo": "9946324",
+      "name": "Guillaume De Normandie",
+      "notes": "Brittany Ferries LNG/electric hybrid"
+    },
+    {
+      "imo": "9498743",
+      "name": "Hedy Lamarr",
+      "notes": "Balearia LNG retrofit (ex-Visemar One)"
+    },
+    {
+      "imo": "9825805",
+      "name": "Huftaroy",
+      "notes": "Torghatten Nord, Tersan LNG-only"
+    },
+    {
+      "imo": "9498755",
+      "name": "Hypatia De Alejandrina",
+      "notes": "Balearia, first Med LNG ferry (2019)"
+    },
+    {
+      "imo": "9607370",
+      "name": "Landegode",
+      "notes": "Torghatten Nord LNG car ferry (2012)"
+    },
+    {
+      "imo": "9822073",
+      "name": "Lysoy",
+      "notes": "Torghatten Nord, Vard series sister of Flatoy"
+    },
+    {
+      "imo": "9969730",
+      "name": "Margarita Salas",
+      "notes": "Balearia LNG dual-fuel fast ferry"
+    },
+    {
+      "imo": "9390367",
+      "name": "Martin I Soler",
+      "notes": "Balearia LNG retrofit (West Sea)"
+    },
+    {
+      "imo": "9344760",
+      "name": "Mastrafjord",
+      "notes": "Fjord1, orig. 5-ship LNG ferry series"
+    },
+    {
+      "imo": "9773064",
+      "name": "Megastar",
+      "notes": "Tallink, Wartsila 50DF LNG dual-fuel"
+    },
+    {
+      "imo": "9892690",
+      "name": "Mystar",
+      "notes": "Tallink, MAN 51/60DF LNG dual-fuel"
+    },
+    {
+      "imo": "9865685",
+      "name": "Nils Holgersson",
+      "notes": "TT-Line LNG dual-fuel newbuild"
+    },
+    {
+      "imo": "9880946",
+      "name": "Peter Pan",
+      "notes": "TT-Line LNG dual-fuel, sister of Nils Holgersson"
+    },
+    {
+      "imo": "9344772",
+      "name": "Raunefjord",
+      "notes": "Fjord1, orig. 5-ship LNG ferry series"
+    },
+    {
+      "imo": "9832119",
+      "name": "Rusadir",
+      "notes": "Balearia, ex-Honfleur, LNG dual-fuel"
+    },
+    {
+      "imo": "9946336",
+      "name": "Saint-Malo",
+      "notes": "Brittany Ferries LNG/electric hybrid"
+    },
+    {
+      "imo": "9867592",
+      "name": "Salamanca",
+      "notes": "Brittany Ferries LNG-powered"
+    },
+    {
+      "imo": "9825817",
+      "name": "Samnoy",
+      "notes": "Torghatten Nord, Tersan LNG-only"
+    },
+    {
+      "imo": "9886847",
+      "name": "Santona",
+      "notes": "Brittany Ferries LNG-powered"
+    },
+    {
+      "imo": "9586605",
+      "name": "Stavangerfjord",
+      "notes": "Fjord Line, first LNG-only cruise ferry (2013)"
+    },
+    {
+      "imo": "9344746",
+      "name": "Stavangerfjord",
+      "notes": "Fjord1, orig. 5-ship LNG ferry series"
+    },
+    {
+      "imo": "9827877",
+      "name": "Viking Glory",
+      "notes": "Viking Line LNG dual-fuel"
+    },
+    {
+      "imo": "9606900",
+      "name": "Viking Grace",
+      "notes": "Viking Line LNG dual-fuel (2013)"
+    },
+    {
+      "imo": "9763655",
+      "name": "Visby",
+      "notes": "Destination Gotland, dual-fuel gas/diesel"
+    },
+    {
+      "imo": "9607382",
+      "name": "Vaeroy",
+      "notes": "Torghatten Nord, sister of Landegode"
+    },
+    {
+      "imo": "9884681",
+      "name": "Baltic Enabler",
+      "notes": "Wallenius SOL multi-fuel LNG ConRo"
+    },
+    {
+      "imo": "9968619",
+      "name": "Blue Heritage",
+      "notes": "UECC dual-fuel PCTC, LNG/LBM (2025)"
+    },
+    {
+      "imo": "9884679",
+      "name": "Botnia Enabler",
+      "notes": "Wallenius SOL, sister of Baltic Enabler"
+    },
+    {
+      "imo": "9999565",
+      "name": "BYD Hefei",
+      "notes": "BYD LNG dual-fuel PCTC (2025)"
+    },
+    {
+      "imo": "9999577",
+      "name": "BYD Zhengzhou",
+      "notes": "BYD LNG dual-fuel PCTC, sister"
+    },
+    {
+      "imo": "9889708",
+      "name": "Faustine",
+      "notes": "CLdN LNG/LBG dual-fuel ro-ro (2021)"
+    },
+    {
+      "imo": "9925368",
+      "name": "Jasmine Leader",
+      "notes": "NYK LNG dual-fuel PCTC + battery hybrid"
+    },
+    {
+      "imo": "9981570",
+      "name": "Jisu Fortune",
+      "notes": "Geely/Zodiac LNG dual-fuel PCTC"
+    },
+    {
+      "imo": "9642564",
+      "name": "Samskip Kvitbjorn",
+      "notes": "Samskip LNG-only ro-ro (2015)"
+    },
+    {
+      "imo": "9642576",
+      "name": "Samskip Kvitnos",
+      "notes": "Samskip LNG-only ro-ro, sister"
+    },
+    {
+      "imo": "9744960",
+      "name": "Ineos Independence",
+      "notes": "Dragon-class ethane VLEC, Wartsila 50DF dual-fuel, burns ethane cargo"
+    },
+    {
+      "imo": "9685437",
+      "name": "Ineos Ingenuity",
+      "notes": "Dragon-class, same dual-fuel ethane series"
+    },
+    {
+      "imo": "9744958",
+      "name": "Ineos Innovation",
+      "notes": "Dragon-class, same dual-fuel ethane series"
+    },
+    {
+      "imo": "9685425",
+      "name": "Ineos Insight",
+      "notes": "Dragon-class, same dual-fuel ethane series"
+    },
+    {
+      "imo": "9685451",
+      "name": "Ineos Inspiration",
+      "notes": "Dragon-class, same dual-fuel ethane series"
+    },
+    {
+      "imo": "9685449",
+      "name": "Ineos Intrepid",
+      "notes": "Dragon-class, same dual-fuel ethane series"
+    },
+    {
+      "imo": "9771523",
+      "name": "Ineos Intuition",
+      "notes": "Dragon-class, same dual-fuel ethane series"
+    },
+    {
+      "imo": "9771511",
+      "name": "Ineos Invention",
+      "notes": "Dragon-class, same dual-fuel ethane series"
+    },
+    {
+      "imo": "9726322",
+      "name": "Navigator Aurora",
+      "notes": "Navigator Gas, converted 2018 to world-first HFO/ethane dual-fuel engine"
+    },
+    {
+      "imo": "9987615",
+      "name": "Brilliant Future",
+      "notes": "36,000cbm LEG carrier, ethane dual-fuel, chartered to Braskem"
+    },
+    {
+      "imo": "9989649",
+      "name": "Hellas Bliss",
+      "notes": "Latsco Shipping VLGC, dual-fuel LPG, runs on LPG cargo"
+    },
+    {
+      "imo": "9947483",
+      "name": "Phoenix Harmonia",
+      "notes": "MOL/Mitsui OSK LPG/ammonia VLGC, MAN B&W dual-fuel LGIP engine"
+    },
+    {
+      "imo": "9941233",
+      "name": "Logan Explorer",
+      "notes": "Eastern Pacific Shipping's first dual-fuel LPG VLGC, chartered Trafigura"
+    },
+    {
+      "imo": "9987550",
+      "name": "Ithaca Gas",
+      "notes": "Evalend/TMS Cardiff Gas dual-fuel LPG VLGC series (Hyundai)"
+    },
+    {
+      "imo": "9933535",
+      "name": "Advantage Verdict",
+      "notes": "Advantage Tankers VLCC, LNG, Shell charter, DSME-built"
+    },
+    {
+      "imo": "9933547",
+      "name": "Advantage Victory",
+      "notes": "Advantage Tankers VLCC, LNG, Shell charter, DSME-built"
+    },
+    {
+      "imo": "9933559",
+      "name": "Advantage Vision",
+      "notes": "LNG, sister hull in same 4-ship Advantage/Shell DSME batch"
+    },
+    {
+      "imo": "9933561",
+      "name": "Advantage Vital",
+      "notes": "LNG, sister hull in same 4-ship Advantage/Shell DSME batch"
+    },
+    {
+      "imo": "9892975",
+      "name": "Atlantic Emerald",
+      "notes": "LNG, EPS Aframax, sister ship to Atlantic Jade"
+    },
+    {
+      "imo": "9892987",
+      "name": "Atlantic Jade",
+      "notes": "EPS LNG Aframax, confirmed by EPS's own release"
+    },
+    {
+      "imo": "9837169",
+      "name": "Aurora Spirit",
+      "notes": "Altera e-shuttle, world's first LNG dual-fuel e-shuttle tanker"
+    },
+    {
+      "imo": "9953482",
+      "name": "Chios DF",
+      "notes": "TEN Ltd LNG dual-fuel LR2, Daehan-built"
+    },
+    {
+      "imo": "9941714",
+      "name": "DF Montmartre",
+      "notes": "TEN Ltd LNG dual-fuel LR2"
+    },
+    {
+      "imo": "9941702",
+      "name": "DF Mystras",
+      "notes": "TEN Ltd LNG dual-fuel LR2"
+    },
+    {
+      "imo": "9833113",
+      "name": "Eagle Balder",
+      "notes": "AET LNG dual-fuel shuttle tanker, Equinor charter"
+    },
+    {
+      "imo": "9795074",
+      "name": "Eagle Bintulu",
+      "notes": "AET LNG dual-fuel Aframax, Shell charter"
+    },
+    {
+      "imo": "9833101",
+      "name": "Eagle Blane",
+      "notes": "AET LNG dual-fuel shuttle tanker, Equinor charter"
+    },
+    {
+      "imo": "9795062",
+      "name": "Eagle Brasilia",
+      "notes": "AET LNG dual-fuel Aframax, Shell charter"
+    },
+    {
+      "imo": "9910246",
+      "name": "Eagle Vallery",
+      "notes": "AET LNG dual-fuel VLCC, TotalEnergies charter"
+    },
+    {
+      "imo": "9933602",
+      "name": "Eagle Vellore",
+      "notes": "AET LNG dual-fuel VLCC, Shell charter"
+    },
+    {
+      "imo": "9933614",
+      "name": "Eagle Ventura",
+      "notes": "AET LNG dual-fuel VLCC, Shell charter"
+    },
+    {
+      "imo": "9939802",
+      "name": "Eberhart Essberger",
+      "notes": "E&S Tankers (Essberger/Stolt JV) LNG chemical tanker"
+    },
+    {
+      "imo": "9905916",
+      "name": "Frida Knutsen",
+      "notes": "KNOT LNG dual-fuel shuttle tanker, Eni charter"
+    },
+    {
+      "imo": "9983097",
+      "name": "Fure Valo",
+      "notes": "Furetank Vinga series, LNG/LBG dual-fuel"
+    },
+    {
+      "imo": "9983102",
+      "name": "Fure Ven",
+      "notes": "Furetank Vinga series, LNG/LBG dual-fuel"
+    },
+    {
+      "imo": "9980332",
+      "name": "Fure Vesborg",
+      "notes": "Furetank Vinga series, LNG/LBG dual-fuel"
+    },
+    {
+      "imo": "9983968",
+      "name": "Fure Victoria",
+      "notes": "Furetank Vinga series, LNG/LBG dual-fuel"
+    },
+    {
+      "imo": "9980318",
+      "name": "Fure Viken",
+      "notes": "Furetank Vinga series, LNG/LBG dual-fuel"
+    },
+    {
+      "imo": "9980320",
+      "name": "Fure Viskar",
+      "notes": "Furetank Vinga series, LNG/LBG dual-fuel"
+    },
+    {
+      "imo": "9983956",
+      "name": "Fure Vyl",
+      "notes": "Furetank Vinga series, LNG/LBG dual-fuel"
+    },
+    {
+      "imo": "9900796",
+      "name": "Greenway",
+      "notes": "EPS, world's first LNG dual-fuel Suezmax"
+    },
+    {
+      "imo": "9941685",
+      "name": "Hafnia Languedoc",
+      "notes": "Hafnia LNG dual-fuel LR2, TotalEnergies charter"
+    },
+    {
+      "imo": "9941697",
+      "name": "Hafnia Loire",
+      "notes": "Hafnia LNG dual-fuel LR2, TotalEnergies charter"
+    },
+    {
+      "imo": "9939814",
+      "name": "Heinrich Essberger",
+      "notes": "E&S Tankers (Essberger/Stolt JV) LNG chemical tanker"
+    },
+    {
+      "imo": "9953494",
+      "name": "Ithaki DF",
+      "notes": "TEN Ltd LNG dual-fuel LR2, Daehan-built"
+    },
+    {
+      "imo": "9939797",
+      "name": "John T. Essberger",
+      "notes": "E&S Tankers (Essberger/Stolt JV) LNG chemical tanker"
+    },
+    {
+      "imo": "9939785",
+      "name": "Liselotte Essberger",
+      "notes": "E&S Tankers (Essberger/Stolt JV) LNG chemical tanker"
+    },
+    {
+      "imo": "9930791",
+      "name": "Maran Danae",
+      "notes": "Maran Tankers LNG dual-fuel VLCC, Samsung-built"
+    },
+    {
+      "imo": "9930806",
+      "name": "Maran Dione",
+      "notes": "Maran Tankers LNG dual-fuel VLCC, Samsung-built"
+    },
+    {
+      "imo": "9930789",
+      "name": "Maria A. Angelicoussis",
+      "notes": "Maran Tankers LNG dual-fuel VLCC, Samsung-built"
+    },
+    {
+      "imo": "9953468",
+      "name": "Njord DF",
+      "notes": "TEN Ltd LNG dual-fuel LR2, Daehan-built"
+    },
+    {
+      "imo": "9893022",
+      "name": "Pacific Emerald",
+      "notes": "Synergy-managed LNG dual-fuel Aframax"
+    },
+    {
+      "imo": "9893058",
+      "name": "Pacific Sapphire",
+      "notes": "LNG, sister ship to Pacific Emerald"
+    },
+    {
+      "imo": "9923437",
+      "name": "Proteus Bohemia",
+      "notes": "Shell LNG dual-fuel Aframax/LR2 series, GSI-built"
+    },
+    {
+      "imo": "9923451",
+      "name": "Proteus Elsie",
+      "notes": "Shell LNG dual-fuel Aframax/LR2 series, GSI-built"
+    },
+    {
+      "imo": "9923401",
+      "name": "Proteus Harvonne",
+      "notes": "Shell LNG dual-fuel Aframax/LR2 series, GSI-built"
+    },
+    {
+      "imo": "9923463",
+      "name": "Proteus Ingrid",
+      "notes": "LNG, sister ship in Proteus/Shell series"
+    },
+    {
+      "imo": "9914670",
+      "name": "Proteus Iwona",
+      "notes": "LNG, sister ship in Proteus/Shell series"
+    },
+    {
+      "imo": "9923425",
+      "name": "Proteus Philippa",
+      "notes": "LNG, sister ship in Proteus/Shell series"
+    },
+    {
+      "imo": "9914682",
+      "name": "Proteus Rebecca",
+      "notes": "LNG, sister ship in Proteus/Shell series"
+    },
+    {
+      "imo": "9837171",
+      "name": "Rainbow Spirit",
+      "notes": "Altera e-shuttle, LNG dual-fuel, Equinor charter"
+    },
+    {
+      "imo": "9953470",
+      "name": "Ran DF",
+      "notes": "TEN Ltd LNG dual-fuel LR2, Daehan-built"
+    },
+    {
+      "imo": "9933573",
+      "name": "Seaways Endeavor",
+      "notes": "International Seaways LNG dual-fuel VLCC, Shell charter"
+    },
+    {
+      "imo": "9933585",
+      "name": "Seaways Enterprise",
+      "notes": "International Seaways LNG dual-fuel VLCC, Shell charter"
+    },
+    {
+      "imo": "9905928",
+      "name": "Sindre Knutsen",
+      "notes": "KNOT LNG dual-fuel shuttle tanker, Eni charter"
+    },
+    {
+      "imo": "9900801",
+      "name": "Starway",
+      "notes": "EPS LNG dual-fuel Suezmax, sister to Greenway"
+    },
+    {
+      "imo": "9971214",
+      "name": "Thun Vettern",
+      "notes": "Erik Thun/Gothia Alliance LNG/LBG dual-fuel tanker"
+    },
+    {
+      "imo": "9975301",
+      "name": "Fairchem Pathfinder",
+      "notes": "FCC/MOL Chemical Tankers LNG dual-fuel, Fukuoka-built"
+    },
+    {
+      "imo": "9984273",
+      "name": "Fairchem Pinnacle",
+      "notes": "FCC/MOL Chemical Tankers LNG dual-fuel, Fukuoka-built"
+    },
+    {
+      "imo": "9984261",
+      "name": "Fairchem Prestige",
+      "notes": "FCC/MOL Chemical Tankers LNG dual-fuel, Fukuoka-built"
+    },
+    {
+      "imo": "9829784",
+      "name": "Mostraum",
+      "notes": "Utkilen chemical tanker, retrofitted to LNG dual-fuel"
+    },
+    {
+      "imo": "9876830",
+      "name": "Pacifico",
+      "notes": "Donsotank LNG/LBG dual-fuel chemical tanker"
+    },
+    {
+      "imo": "9876828",
+      "name": "Prospero",
+      "notes": "Donsotank LNG/LBG dual-fuel chemical tanker"
+    },
+    {
+      "imo": "9739812",
+      "name": "Ramanda",
+      "notes": "Alvtank/Gothia Alliance LNG dual-fuel chemical tanker"
+    },
+    {
+      "imo": "9818280",
+      "name": "Ramelia",
+      "notes": "Alvtank/Gothia Alliance LNG dual-fuel chemical tanker"
+    },
+    {
+      "imo": "9909651",
+      "name": "Tern Fors",
+      "notes": "Terntank LNG/LBG hybrid dual-fuel tanker"
+    },
+    {
+      "imo": "9909649",
+      "name": "Tern Island",
+      "notes": "Terntank LNG/LBG hybrid, sister to Tern Fors"
+    },
+    {
+      "imo": "9747986",
+      "name": "Tern Ocean",
+      "notes": "Terntank LNG dual-fuel tanker (2016-17 batch)"
+    },
+    {
+      "imo": "9747974",
+      "name": "Tern Sea",
+      "notes": "Terntank LNG dual-fuel tanker (2016-17 batch)"
+    },
+    {
+      "imo": "9722405",
+      "name": "Ternfjord",
+      "notes": "Terntank LNG dual-fuel tanker (2016-17 batch)"
+    },
+    {
+      "imo": "9739824",
+      "name": "Thun Venern",
+      "notes": "Erik Thun/Gothia Alliance LNG dual-fuel tanker"
+    },
+    {
+      "imo": "9781877",
+      "name": "AIDAcosma",
+      "notes": "AIDA Cruises Excellence-class, LNG dual-fuel, Carnival LNG newbuild program"
+    },
+    {
+      "imo": "9781865",
+      "name": "AIDAnova",
+      "notes": "AIDA Cruises Excellence-class, LNG dual-fuel, Carnival LNG newbuild program"
+    },
+    {
+      "imo": "9849693",
+      "name": "Arvia",
+      "notes": "P&O Cruises UK, LNG dual-fuel, Carnival program"
+    },
+    {
+      "imo": "9781889",
+      "name": "Costa Smeralda",
+      "notes": "Costa Cruises, LNG dual-fuel, Carnival program"
+    },
+    {
+      "imo": "9781891",
+      "name": "Costa Toscana",
+      "notes": "Costa Cruises, LNG dual-fuel, Carnival program"
+    },
+    {
+      "imo": "9946922",
+      "name": "Havila Pollux",
+      "notes": "Havila Voyages hybrid, Bergen LNG engines + Corvus battery pack"
+    },
+    {
+      "imo": "9826548",
+      "name": "Iona",
+      "notes": "P&O Cruises UK, LNG dual-fuel, Carnival program"
+    },
+    {
+      "imo": "9837444",
+      "name": "Mardi Gras",
+      "notes": "Carnival Cruise Line Excellence-class, first Carnival-brand LNG ship"
+    },
+    {
+      "imo": "9862657",
+      "name": "Mein Schiff Relax",
+      "notes": "TUI Cruises InTUItion-class, first TUI LNG ship, Fincantieri dual-fuel"
+    },
+    {
+      "imo": "9901544",
+      "name": "MSC Euribia",
+      "notes": "MSC World-class, Wartsila 46DF LNG dual-fuel engines"
+    },
+    {
+      "imo": "9837420",
+      "name": "MSC World Europa",
+      "notes": "MSC World-class, Wartsila 46DF LNG dual-fuel + SOFC fuel cell demo"
+    },
+    {
+      "imo": "9886225",
+      "name": "Silver Ray",
+      "notes": "Silversea Nova-class, Meyer Werft, LNG dual-fuel + fuel cell/battery"
+    },
+    {
+      "imo": "9863120",
+      "name": "Star Princess",
+      "notes": "Princess Sphere-class, Fincantieri, LNG dual-fuel"
+    },
+    {
+      "imo": "9863118",
+      "name": "Sun Princess",
+      "notes": "Princess Sphere-class, Fincantieri, LNG dual-fuel, Princess's first LNG ship"
+    },
+    {
+      "imo": "9865570",
+      "name": "Havila Capella",
+      "notes": "Havila Voyages hybrid, LNG + Corvus battery, Bergen-Kirkenes route"
+    },
+    {
+      "imo": "9865582",
+      "name": "Havila Castor",
+      "notes": "Havila Voyages hybrid, LNG + Corvus battery"
+    },
+    {
+      "imo": "9946910",
+      "name": "Havila Polaris",
+      "notes": "Havila Voyages hybrid, LNG + Corvus battery"
+    },
+    {
+      "imo": "9846249",
+      "name": "Le Commandant Charcot",
+      "notes": "Ponant/Vard, world's first hybrid LNG/electric polar expedition ship"
+    },
+    {
+      "imo": "9940344",
+      "name": "Mount Cook",
+      "notes": "EPS/Himalaya Shipping LNG dual-fuel Newcastlemax bulker"
+    },
+    {
+      "imo": "9892896",
+      "name": "Bore Wave",
+      "notes": "Bore Ltd LNG dual-fuel RoLo, chartered to UPM"
+    },
+    {
+      "imo": "9892884",
+      "name": "Bore Way",
+      "notes": "Bore Ltd LNG dual-fuel RoLo, chartered to UPM"
+    },
+    {
+      "imo": "9892901",
+      "name": "Bore Wind",
+      "notes": "Bore Ltd LNG dual-fuel RoLo, chartered to UPM"
+    },
+    {
+      "imo": "9797632",
+      "name": "Haaga",
+      "notes": "ESL Shipping, world's first LNG handysize bulker"
+    },
+    {
+      "imo": "9797620",
+      "name": "Viikki",
+      "notes": "ESL Shipping, world's first LNG handysize bulker"
+    },
+    {
+      "imo": "9660449",
+      "name": "Eidsvaag Pioner",
+      "notes": "Eidsvaag AS, Rolls-Royce LNG fish feed carrier"
+    },
+    {
+      "imo": "9596791",
+      "name": "Hoydal",
+      "notes": "NSK Shipping, world's first LNG-powered cargo ship"
+    },
+    {
+      "imo": "9803534",
+      "name": "Nyksund",
+      "notes": "NSK Shipping/BioMar, LNG feedboat, sister to Hoydal"
+    },
+    {
+      "imo": "9904340",
+      "name": "Lady Menna",
+      "notes": "Wijnne Barends LNG dual-fuel MPP, chartered to UPM"
+    },
+    {
+      "imo": "9904352",
+      "name": "Lady Monique",
+      "notes": "Wijnne Barends LNG dual-fuel MPP, chartered to UPM"
+    },
+    {
+      "imo": "9957397",
+      "name": "Lovisa",
+      "notes": "Langh Ship LNG dual-fuel carrier, Outokumpu steel trade"
+    },
+    {
+      "imo": "9957402",
+      "name": "Olivia",
+      "notes": "Langh Ship LNG dual-fuel carrier, Outokumpu steel trade"
+    },
+    {
+      "imo": "9957414",
+      "name": "Sofia",
+      "notes": "Langh Ship LNG dual-fuel carrier, Outokumpu steel trade"
+    },
+    {
+      "imo": "9258442",
+      "name": "Viking Energy",
+      "notes": "Eidesvik, world's first LNG-fuelled PSV (2003)"
+    },
+    {
+      "imo": "9409675",
+      "name": "Viking Lady",
+      "notes": "Eidesvik LNG-fuelled PSV"
+    },
+    {
+      "imo": "9596296",
+      "name": "Viking Prince",
+      "notes": "Eidesvik LNG-fuelled PSV, battery hybrid retrofit"
+    },
+    {
+      "imo": "9611840",
+      "name": "Viking Princess",
+      "notes": "Eidesvik LNG-fuelled PSV"
+    },
+    {
+      "imo": "9372901",
+      "name": "Viking Queen",
+      "notes": "Eidesvik LNG-fuelled PSV"
+    },
+    {
+      "imo": "9703679",
+      "name": "Siem Pride",
+      "notes": "Siem Offshore dual-fuel PSV, MDO/LNG + battery hybrid"
+    },
+    {
+      "imo": "9602526",
+      "name": "Island Contender",
+      "notes": "Island Offshore LNG battery-hybrid PSV"
+    },
+    {
+      "imo": "9603829",
+      "name": "Olympic Energy",
+      "notes": "Olympic Shipping LNG PSV, plug-in hybrid since 2016"
+    },
+    {
+      "imo": "9778143",
+      "name": "Scheldt River",
+      "notes": "DEME/Royal IHC world's first dual-fuel hopper dredger"
+    },
+    {
+      "imo": "9727259",
+      "name": "Aurora Cooper",
+      "notes": "Aurora Offshore LNG dual-fuel battery-hybrid PSV, ammonia-ready"
+    },
+    {
+      "imo": "9855874",
+      "name": "Bjorg Pauline",
+      "notes": "Nordlaks world's first LNG/battery hybrid wellboat"
+    },
+    {
+      "imo": "9888429",
+      "name": "Harald Martin",
+      "notes": "Nordlaks LNG/battery hybrid wellboat, sister to Bjorg Pauline"
+    },
+    {
+      "imo": "9602514",
+      "name": "Island Crusader",
+      "notes": "Island Offshore LNG PSV, sister to Island Contender"
+    },
+    {
+      "imo": "9882645",
+      "name": "Oddrun With",
+      "notes": "Egil Ulvan Rederi LNG-hybrid reefer/cargo vessel"
+    },
+    {
+      "imo": "9923188",
+      "name": "Ronja Heroy",
+      "notes": "Solvtrans wellboat, dual-fuel MGO/LNG/biogas gensets"
+    },
+    {
+      "imo": "9923190",
+      "name": "Ronja Boroy",
+      "notes": "Same wellboat series/builder as Ronja Heroy (moderate confidence)"
+    }
+  ]
+}
