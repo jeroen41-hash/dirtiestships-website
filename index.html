@@ -54,22 +54,6 @@
             stroke-width: 2;
             vector-effect: non-scaling-stroke;
         }
-        .cii-mini-bar {
-            display: flex;
-            width: 100%;
-            height: 10px;
-            margin-top: 10px;
-            border-radius: 5px;
-            overflow: hidden;
-        }
-        .cii-mini-bar span {
-            height: 100%;
-        }
-        .cii-mini-bar .cii-seg-a { background: var(--sev-a); }
-        .cii-mini-bar .cii-seg-b { background: var(--sev-b); }
-        .cii-mini-bar .cii-seg-c { background: var(--sev-c); }
-        .cii-mini-bar .cii-seg-d { background: var(--sev-d); }
-        .cii-mini-bar .cii-seg-e { background: var(--sev-e); }
     </style>
 </head>
 <body>
@@ -126,11 +110,6 @@
                     <div class="stat-value" id="avg-cfactor">-</div>
                     <div class="stat-label">Avg C-Factor</div>
                     <svg class="hero-sparkline" id="cfactor-hero-sparkline" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points=""></polyline></svg>
-                </div>
-                <div class="stat-box stat-box-link" id="cii-stat-box" title="View CII rating distribution">
-                    <div class="stat-value" id="cii-de-pct">-</div>
-                    <div class="stat-label">Poor CII Rating (D/E)</div>
-                    <div class="cii-mini-bar" id="cii-mini-bar"></div>
                 </div>
             </div>
         </header>
@@ -257,17 +236,6 @@
         </div>
     </div>
 
-    <div class="trend-overlay" id="cii-trend-overlay">
-        <div class="trend-popup">
-            <button class="trend-close" id="cii-trend-close">&times;</button>
-            <h3 class="trend-title">CII Rating Distribution (2024)</h3>
-            <div class="trend-chart-wrapper">
-                <canvas id="ciiTrendChart"></canvas>
-            </div>
-            <p class="trend-note">CII calculated using IMO methodology with 2024 MRV data. A and B ratings are above the required carbon intensity; D and E fall below it, and under IMO rules a ship rated D for three consecutive years or E even once must submit a corrective action plan. See <a href="cii.html">CII Ratings Explained</a> for methodology and per-ship data.</p>
-        </div>
-    </div>
-
     <script>
         function tokenColor(name) {
             return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -368,27 +336,6 @@
             .then(response => response.json())
             .then(data => {
                 data.vessels.forEach(v => windVessels.set(v.imo, {make: v.make, type: v.type, count: v.count}));
-            })
-            .catch(() => {});
-
-        // Load CII rating distribution (2024 MRV data, as used by cii.html)
-        let ciiCounts = null;
-        fetch('json/cii_data.json')
-            .then(response => response.json())
-            .then(data => {
-                ciiCounts = { A: 0, B: 0, C: 0, D: 0, E: 0 };
-                data.ships.forEach(s => {
-                    if (ciiCounts[s.cii_rating] !== undefined) ciiCounts[s.cii_rating]++;
-                });
-                const total = Object.values(ciiCounts).reduce((sum, c) => sum + c, 0);
-                const dePct = total > 0 ? (ciiCounts.D + ciiCounts.E) / total * 100 : 0;
-                document.getElementById('cii-de-pct').textContent = dePct.toFixed(1) + '%';
-
-                const bar = document.getElementById('cii-mini-bar');
-                bar.innerHTML = ['A', 'B', 'C', 'D', 'E'].map(letter => {
-                    const pct = total > 0 ? (ciiCounts[letter] / total * 100) : 0;
-                    return `<span class="cii-seg-${letter.toLowerCase()}" style="width: ${pct}%"></span>`;
-                }).join('');
             })
             .catch(() => {});
 
@@ -1229,67 +1176,6 @@
         });
 
         document.getElementById('eua-trend-overlay').addEventListener('click', (e) => {
-            if (e.target === e.currentTarget) {
-                e.currentTarget.classList.remove('visible');
-            }
-        });
-
-        // CII rating distribution popup
-        let ciiTrendChart = null;
-
-        function showCiiTrendPopup() {
-            if (!ciiCounts) return;
-            const overlay = document.getElementById('cii-trend-overlay');
-            overlay.classList.add('visible');
-
-            const letters = ['A', 'B', 'C', 'D', 'E'];
-            const counts = letters.map(l => ciiCounts[l]);
-            const total = counts.reduce((sum, c) => sum + c, 0);
-            const colors = ['--sev-a', '--sev-b', '--sev-c', '--sev-d', '--sev-e'].map(tokenColor);
-
-            if (ciiTrendChart) ciiTrendChart.destroy();
-
-            const ctx = document.getElementById('ciiTrendChart').getContext('2d');
-            ciiTrendChart = new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels: letters,
-                    datasets: [{
-                        label: 'Ships',
-                        data: counts,
-                        backgroundColor: colors,
-                        borderColor: colors,
-                        borderWidth: 1
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            callbacks: {
-                                label: context => {
-                                    const c = context.parsed.y;
-                                    return `${c.toLocaleString()} ships (${(c / total * 100).toFixed(1)}%)`;
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        y: { title: { display: true, text: 'Ships' }, ticks: { precision: 0 } }
-                    }
-                }
-            });
-        }
-
-        document.getElementById('cii-stat-box').addEventListener('click', showCiiTrendPopup);
-
-        document.getElementById('cii-trend-close').addEventListener('click', () => {
-            document.getElementById('cii-trend-overlay').classList.remove('visible');
-        });
-
-        document.getElementById('cii-trend-overlay').addEventListener('click', (e) => {
             if (e.target === e.currentTarget) {
                 e.currentTarget.classList.remove('visible');
             }
