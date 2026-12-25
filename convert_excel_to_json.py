@@ -41,6 +41,13 @@ if len(sys.argv) > 2:
 else:
     EXCEL_FILE = latest_version_file(YEAR)
 
+# 2024 onward: EMSA splits each reporting period into "Full ERs" and
+# "Partial ERs" sheets, with an expanded column set (CO2eq, company, ETS
+# scope, fuel_tonnes). 2020-2023: a single sheet named just the year,
+# a narrower column set, and no company or CO2eq data at all - the
+# regulation's schema before the 2024 expansion.
+LEGACY_YEAR = YEAR < 2024
+
 SHEET_FULL   = f'{YEAR} Full ERs'
 SHEET_PARTIAL = f'{YEAR} Partial ERs'
 HEADER_ROWS  = 3  # skip first 3 rows (headers)
@@ -69,6 +76,19 @@ FPT_COLS = {
     'dwt': COL_FPT_DWT,
     'pax': COL_FPT_PAX,
     'freight': COL_FPT_FREIGHT,
+}
+
+# Legacy (pre-2024) single-sheet column indices - same IMO/name/type/
+# efficiency/registry positions as the modern schema, but fuel/CO2/FPT
+# columns sit earlier since the expanded ETS/CO2eq columns don't exist yet.
+LEGACY_COL_FUEL = 22
+LEGACY_COL_CO2  = 24
+LEGACY_FPT_COLS = {
+    'mass': 34,
+    'volume': 35,
+    'dwt': 36,
+    'pax': 37,
+    'freight': 38,
 }
 
 # Company grouping by company IMO numbers (subsidiaries share parent IMO)
@@ -180,29 +200,81 @@ def load_sheet(ws, registry_map, seen_imos=None):
     return ships, skipped
 
 
+def load_legacy_sheet(ws, registry_map):
+    """Parse a pre-2024 single-sheet workbook: no Full/Partial split, no
+    company or CO2eq columns, only `co2` (not `co2eq`)."""
+    ships = []
+    skipped = 0
+    seen_imos = set()
+    for row in ws.iter_rows(min_row=HEADER_ROWS + 1, values_only=True):
+        imo = parse_str(row[COL_IMO])
+        if not imo or imo == 'N/A' or imo in seen_imos:
+            skipped += 1
+            continue
+
+        co2 = parse_float(row[LEGACY_COL_CO2])
+        if co2 is None or co2 <= 0:
+            skipped += 1
+            continue
+
+        fpt = {}
+        for key, col in LEGACY_FPT_COLS.items():
+            val = parse_float(row[col])
+            if val is not None:
+                fpt[key] = round(val, 2)
+
+        registry = parse_str(row[COL_REGISTRY])
+        country = registry_map.get(registry, registry)
+
+        fuel = parse_float(row[LEGACY_COL_FUEL])
+        c_factor = round(co2 / fuel, 4) if (fuel and fuel > 0) else None
+
+        ship = {
+            'imo': imo,
+            'name': parse_str(row[COL_NAME]),
+            'type': parse_str(row[COL_TYPE]),
+            'registry': registry,
+            'country': country,
+            'co2': round(co2, 2),
+            'fuel_per_transport': fpt,
+        }
+        if c_factor is not None:
+            ship['c_factor'] = c_factor
+        ships.append(ship)
+        seen_imos.add(imo)
+    return ships, skipped
+
+
 def main():
     print(f"Loading {EXCEL_FILE}...")
     wb = openpyxl.load_workbook(EXCEL_FILE, read_only=True, data_only=True)
 
     registry_map = load_registry_mapping()
 
-    # Load Full ERs first
-    full_ships, full_skipped = load_sheet(wb[SHEET_FULL], registry_map)
-    seen_imos = {s['imo'] for s in full_ships}
-    print(f"  Full ERs:    {len(full_ships)} ships ({full_skipped} skipped)")
+    co2_field = 'co2' if LEGACY_YEAR else 'co2eq'
 
-    # Load Partial ERs, skipping IMOs already in Full ERs
-    partial_ships, partial_skipped = load_sheet(wb[SHEET_PARTIAL], registry_map, seen_imos)
-    print(f"  Partial ERs: {len(partial_ships)} ships ({partial_skipped} skipped)")
+    if LEGACY_YEAR:
+        # Pre-2024: one sheet, named just the year, no Full/Partial split.
+        ships, skipped = load_legacy_sheet(wb[str(YEAR)], registry_map)
+        print(f"  {YEAR}: {len(ships)} ships ({skipped} skipped)")
+    else:
+        # Load Full ERs first
+        full_ships, full_skipped = load_sheet(wb[SHEET_FULL], registry_map)
+        seen_imos = {s['imo'] for s in full_ships}
+        print(f"  Full ERs:    {len(full_ships)} ships ({full_skipped} skipped)")
 
-    ships = full_ships + partial_ships
-    skipped = full_skipped + partial_skipped
+        # Load Partial ERs, skipping IMOs already in Full ERs
+        partial_ships, partial_skipped = load_sheet(wb[SHEET_PARTIAL], registry_map, seen_imos)
+        print(f"  Partial ERs: {len(partial_ships)} ships ({partial_skipped} skipped)")
+
+        ships = full_ships + partial_ships
+        skipped = full_skipped + partial_skipped
 
     wb.close()
     print(f"Total: {len(ships)} ships ({skipped} skipped)")
 
-    # Sort by co2eq descending, assign ranks
-    ships.sort(key=lambda s: s['co2eq'], reverse=True)
+    # Sort by co2(eq) descending, assign ranks
+    ships.sort(key=lambda s: s[co2_field], reverse=True)
     for i, ship in enumerate(ships):
         ship['rank'] = i + 1
 
@@ -212,50 +284,57 @@ def main():
         s = {k: v for k, v in ship.items() if k != 'company_imo'}
         ships_output.append(s)
 
-    total_co2eq = round(sum(s['co2eq'] for s in ships), 2)
+    total_co2 = round(sum(s[co2_field] for s in ships), 2)
 
     # 1. Write main ships data
     ships_data = {
         'total_ships': len(ships_output),
-        'total_co2eq': total_co2eq,
+        f'total_{co2_field}': total_co2,
         'ships': ships_output,
     }
     with open(f'json/{YEAR}_ships_data.json', 'w') as f:
         json.dump(ships_data, f, separators=(',', ':'))
-    print(f"Wrote json/{YEAR}_ships_data.json: {len(ships)} ships, {total_co2eq:,.2f} total CO2eq")
+    print(f"Wrote json/{YEAR}_ships_data.json: {len(ships)} ships, {total_co2:,.2f} total {co2_field.upper()}")
 
     # 2. Ships by type
-    type_agg = defaultdict(lambda: {'co2eq': 0.0, 'count': 0})
+    type_agg = defaultdict(lambda: {co2_field: 0.0, 'count': 0})
     for ship in ships:
         t = ship['type']
-        type_agg[t]['co2eq'] += ship['co2eq']
+        type_agg[t][co2_field] += ship[co2_field]
         type_agg[t]['count'] += 1
 
     ships_by_type = sorted(
-        [{'type': t, 'co2eq': round(d['co2eq'], 2), 'count': d['count']}
+        [{'type': t, co2_field: round(d[co2_field], 2), 'count': d['count']}
          for t, d in type_agg.items()],
-        key=lambda x: x['co2eq'], reverse=True
+        key=lambda x: x[co2_field], reverse=True
     )
     with open(f'json/{YEAR}_ships_by_type.json', 'w') as f:
         json.dump(ships_by_type, f, separators=(',', ':'))
     print(f"Wrote json/{YEAR}_ships_by_type.json: {len(ships_by_type)} types")
 
     # 3. Countries top 20
-    country_agg = defaultdict(lambda: {'co2eq': 0.0, 'count': 0})
+    country_agg = defaultdict(lambda: {co2_field: 0.0, 'count': 0})
     for ship in ships:
         c = ship['country']
         if c:
-            country_agg[c]['co2eq'] += ship['co2eq']
+            country_agg[c][co2_field] += ship[co2_field]
             country_agg[c]['count'] += 1
 
     countries_all = sorted(
-        [{'country': c, 'co2eq': round(d['co2eq'], 2), 'count': d['count']}
+        [{'country': c, co2_field: round(d[co2_field], 2), 'count': d['count']}
          for c, d in country_agg.items()],
-        key=lambda x: x['co2eq'], reverse=True
+        key=lambda x: x[co2_field], reverse=True
     )
     with open(f'json/{YEAR}_countries_top20.json', 'w') as f:
         json.dump(countries_all[:20], f, separators=(',', ':'))
     print(f"Wrote json/{YEAR}_countries_top20.json")
+
+    if LEGACY_YEAR:
+        # No company/company_imo column pre-2024 - nothing to aggregate.
+        print("\nTop 3 ships:")
+        for s in ships[:3]:
+            print(f"  #{s['rank']} {s['name']} ({s['imo']}): {s[co2_field]:,.2f} {co2_field.upper()}")
+        return
 
     # 4. Companies top 15 (grouped by company IMO, then by exact name)
     company_imo_lookup = build_company_imo_lookup()
