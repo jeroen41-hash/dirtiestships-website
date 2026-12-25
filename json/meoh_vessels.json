@@ -46,6 +46,9 @@
     {"imo": "9911537", "name": "Bayou Sun", "notes": "Waterfront Shipping methanol dual-fuel tanker, sister ship"},
     {"imo": "9911549", "name": "Savonetta Sun", "notes": "Waterfront Shipping methanol dual-fuel tanker, sister ship"},
     {"imo": "9911551", "name": "Cypress Sun", "notes": "Waterfront Shipping/MOL methanol dual-fuel tanker, sister to Capilano Sun"},
-    {"imo": "1025203", "name": "Ever Eco", "notes": "First of Evergreen's 24-vessel (plus 8 follow-on) methanol dual-fuel series, 16,000 TEU, delivered 2025/2026 - no reporting sisters yet"}
+    {"imo": "1025203", "name": "Ever Eco", "notes": "First of Evergreen's 24-vessel (plus 8 follow-on) methanol dual-fuel series, 16,000 TEU, delivered 2025/2026 - no reporting sisters yet"},
+    {"imo": "9850214", "name": "Creole Sun", "notes": "IINO Kaiun Kaisha methanol tanker (2019), long-term charter to Waterfront Shipping, MAN ME-LGIM dual-fuel engine"},
+    {"imo": "9725316", "name": "Mari Jone", "notes": "Marinvest/Westfal-Larsen methanol tanker (2016), one of the earliest commercial methanol dual-fuel ships, MAN B&W ME-LGI engine"},
+    {"imo": "1040277", "name": "CM Hong Kong", "notes": "China Merchants Energy Shipping - world's first methanol dual-fuel PCTC (car carrier), 9,300 CEU, delivered 2025"}
   ]
 }
