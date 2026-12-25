@@ -1,8 +1,11 @@
 {
   "description": "Vessels capable of operating on methanol (MeOH) dual-fuel",
   "vessels": [
-    {"imo": "9948774", "name": "Antonia Maersk", "notes": "A-Class dual-fuel vessel"},
-    {"imo": "9948786", "name": "Alette Maersk", "notes": "Methanol-capable"},
+    {"imo": "9948748", "name": "Ane Maersk", "notes": "First of the series, Maersk's first large methanol-powered ship"},
+    {"imo": "9948750", "name": "Astrid Maersk", "notes": "Second of the series"},
+    {"imo": "9948762", "name": "Antonia Maersk", "notes": "Third of the series, dual-fuel"},
+    {"imo": "9948774", "name": "Alette Maersk", "notes": "Fourth of the series, methanol-capable"},
+    {"imo": "9948786", "name": "Alexandra Maersk", "notes": "Fifth of the series"},
     {"imo": "9948798", "name": "Angelica Maersk", "notes": "Methanol-ready"},
     {"imo": "9948815", "name": "Adrian Maersk", "notes": "Methanol-capable"},
     {"imo": "9961805", "name": "Albert Maersk", "notes": "Dual-fuel enabled"},
