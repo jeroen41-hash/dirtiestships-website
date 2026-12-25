@@ -1458,9 +1458,26 @@ tr.emission-minimal {
     margin-bottom: 30px;
 }
 
-.live-location iframe {
+.live-location-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--panel);
+    border: 1px solid var(--border);
     border-radius: 8px;
-    display: block;
+    padding: 16px 20px;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.live-location-link:hover {
+    border-color: var(--accent);
+}
+
+.live-location-link-arrow {
+    font-size: 1.1rem;
 }
 
 /* ============================================

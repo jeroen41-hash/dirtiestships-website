@@ -280,15 +280,10 @@
             return `
                 <div class="live-location">
                     <div class="chart-title">Live Ship Location</div>
-                    <iframe
-                        src="https://www.marinetraffic.com/en/ais/embed/mmsi:${vesselSpecs.mmsi}/zoom:8/maptype:0/shownames:true/showmenu:false"
-                        width="100%"
-                        height="400"
-                        frameborder="0"
-                        loading="lazy"
-                        referrerpolicy="no-referrer"
-                        allowfullscreen
-                    ></iframe>
+                    <a class="live-location-link" href="https://www.marinetraffic.com/en/ais/details/ships/mmsi:${vesselSpecs.mmsi}" target="_blank" rel="noopener">
+                        <span class="live-location-link-text">Track this ship live on MarineTraffic</span>
+                        <span class="live-location-link-arrow">&rarr;</span>
+                    </a>
                 </div>
             `;
         }
