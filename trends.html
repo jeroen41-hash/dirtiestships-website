@@ -85,6 +85,24 @@
         .trends-links a {
             color: var(--accent);
         }
+
+        .altfuel-stats {
+            justify-content: flex-start;
+            margin-top: 20px;
+        }
+
+        .hero-sparkline {
+            display: block;
+            width: 100%;
+            height: 24px;
+            margin-top: 8px;
+        }
+        .hero-sparkline polyline {
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 2;
+            vector-effect: non-scaling-stroke;
+        }
     </style>
 </head>
 <body>
@@ -144,6 +162,23 @@
             <p id="fuel-mix-text">EU MRV doesn't publish fuel consumption broken down by fuel type &mdash; only a single total per ship. What it does publish is each ship's CO2-per-tonne-of-fuel conversion factor, which the regulation fixes per fuel (conventional fuels like HFO, MDO and MGO all sit within 0.09 of each other around 3.1-3.2, making them indistinguishable from one another this way, but LNG's factor, ~2.75, is cleanly separated). Bucketing every ship by that factor and summing its implied fuel tonnes gives an estimate, not an official breakdown: total reported fuel tonnage rose from 41.6 million tonnes in 2020 to 49.4 million in 2025, up 19%. LNG's share of that total roughly doubled, 7.2% to 10.8%, as the LNG-fuelled fleet grew from 308 to 667 ships. The small "other" category &mdash; methanol, biofuel blends, and similar low-carbon fuels with much lower factors &mdash; peaked at 423,452 tonnes across 42 ships in 2024 before falling to 136,388 tonnes across 21 ships in 2025; at these small ship counts, swings like that likely reflect which vessels used certified low-carbon fuel blends that particular year more than any broader shift away from them.</p>
         </section>
 
+        <section class="trends-section chart-container" id="altfuel-fleet">
+            <h2>Known alt-fuel fleet</h2>
+            <p>The fuel-mix estimate above infers LNG and low-carbon fuel use purely from each ship's carbon factor - it can't tell a real fuel-switcher from a conventional ship blending certified biofuel. This site also keeps an independently verified list of ships with documented LNG/LPG or methanol dual-fuel engine hardware, sourced from shipbuilder, owner and class-society records rather than inferred from the data. Here's how many of those confirmed ships were actually reporting emissions each year.</p>
+            <div class="stats altfuel-stats">
+                <div class="stat-box stat-box-link" id="lng-stat-box" title="View verified LNG/LPG fleet trend">
+                    <div class="stat-value" id="lng-count">-</div>
+                    <div class="stat-label">Verified LNG/LPG Vessels</div>
+                    <svg class="hero-sparkline" id="lng-hero-sparkline" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points=""></polyline></svg>
+                </div>
+                <div class="stat-box stat-box-link" id="meoh-stat-box" title="View verified methanol fleet trend">
+                    <div class="stat-value" id="meoh-count">-</div>
+                    <div class="stat-label">Verified Methanol Vessels</div>
+                    <svg class="hero-sparkline" id="meoh-hero-sparkline" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points=""></polyline></svg>
+                </div>
+            </div>
+        </section>
+
         <section class="trends-section chart-container" id="flag-state-shifts">
             <h2>Flag states: who's gaining share</h2>
             <div class="chart-wrapper">
@@ -176,6 +211,28 @@
         </footer>
     </div>
 
+    <div class="trend-overlay" id="lng-trend-overlay">
+        <div class="trend-popup">
+            <button class="trend-close" id="lng-trend-close">&times;</button>
+            <h3 class="trend-title">Verified LNG/LPG Vessels (2020-2025)</h3>
+            <div class="trend-chart-wrapper">
+                <canvas id="lngTrendChart"></canvas>
+            </div>
+            <p class="trend-note">Ships on our independently verified LNG/LPG dual-fuel tracking list that reported emissions under EU MRV that year - documented engine hardware, not carbon-factor inference. Most of this fleet is recent newbuilds, so low early-year counts mostly reflect ships not yet existing or not yet reporting, not vessels leaving the list.</p>
+        </div>
+    </div>
+
+    <div class="trend-overlay" id="meoh-trend-overlay">
+        <div class="trend-popup">
+            <button class="trend-close" id="meoh-trend-close">&times;</button>
+            <h3 class="trend-title">Verified Methanol Vessels (2020-2025)</h3>
+            <div class="trend-chart-wrapper">
+                <canvas id="meohTrendChart"></canvas>
+            </div>
+            <p class="trend-note">Ships on our independently verified methanol dual-fuel tracking list that reported emissions under EU MRV that year - documented engine hardware, not carbon-factor inference. This can't distinguish grey (fossil) methanol from certified renewable methanol.</p>
+        </div>
+    </div>
+
     <script>
         const TRENDS_YEARS = ['2020', '2021', '2022', '2023', '2024', '2025'];
 
@@ -197,13 +254,16 @@
             return 'conventional';
         }
 
-        function loadYearlyTotals() {
+        function loadYearlyTotals(lngVesselImos, meohVesselImos) {
             return Promise.all(TRENDS_YEARS.map(year =>
                 fetch(`json/${year}_ships_data.json?v=2`)
                     .then(r => r.json())
                     .then(data => {
                         const fuelMix = { conventional: 0, lng: 0, other: 0 };
+                        let lngCount = 0, meohCount = 0;
                         data.ships.forEach(ship => {
+                            if (lngVesselImos.has(ship.imo)) lngCount++;
+                            if (meohVesselImos.has(ship.imo)) meohCount++;
                             if (!ship.c_factor) return;
                             const tonnes = ship.fuel_tonnes !== undefined
                                 ? ship.fuel_tonnes
@@ -216,7 +276,9 @@
                             emissions: year >= '2024' ? data.total_co2eq : data.total_co2,
                             ships: data.total_ships,
                             field: year >= '2024' ? 'co2eq' : 'co2',
-                            fuelMix
+                            fuelMix,
+                            lngCount,
+                            meohCount
                         };
                     })
             )).then(rows => {
@@ -224,6 +286,28 @@
                 rows.forEach(row => { totals[row.year] = row; });
                 return totals;
             });
+        }
+
+        function loadVesselImoSet(path) {
+            return fetch(path)
+                .then(r => r.json())
+                .then(data => new Set(data.vessels.map(v => v.imo)))
+                .catch(() => new Set());
+        }
+
+        function renderHeroSparkline(svgId, values) {
+            const points = values.map((v, i) => ({ i, v })).filter(p => p.v !== null && p.v !== undefined);
+            if (points.length < 2) return;
+            const min = Math.min(...points.map(p => p.v));
+            const max = Math.max(...points.map(p => p.v));
+            const range = max - min || 1;
+            const coords = points.map(p => {
+                const x = (p.i / (values.length - 1)) * 100;
+                const y = 28 - ((p.v - min) / range) * 26;
+                return `${x.toFixed(1)},${y.toFixed(1)}`;
+            }).join(' ');
+            const svg = document.getElementById(svgId);
+            if (svg) svg.querySelector('polyline').setAttribute('points', coords);
         }
 
         function renderEmissionsGrowthChart(totals) {
@@ -416,12 +500,89 @@
             });
         }
 
-        const trendsTotalsPromise = loadYearlyTotals();
+        const trendsTotalsPromise = Promise.all([
+            loadVesselImoSet('json/lng_vessels.json'),
+            loadVesselImoSet('json/meoh_vessels.json')
+        ]).then(([lngVesselImos, meohVesselImos]) => loadYearlyTotals(lngVesselImos, meohVesselImos));
 
         trendsTotalsPromise.then(totals => {
             renderEmissionsGrowthChart(totals);
             renderFleetGrowthChart(totals);
             renderFuelMixChart(totals);
+            renderAltfuelTiles(totals);
+        });
+
+        function renderAltfuelTiles(totals) {
+            const latestYear = TRENDS_YEARS[TRENDS_YEARS.length - 1];
+            document.getElementById('lng-count').textContent = totals[latestYear].lngCount.toLocaleString();
+            document.getElementById('meoh-count').textContent = totals[latestYear].meohCount.toLocaleString();
+            renderHeroSparkline('lng-hero-sparkline', TRENDS_YEARS.map(y => totals[y].lngCount));
+            renderHeroSparkline('meoh-hero-sparkline', TRENDS_YEARS.map(y => totals[y].meohCount));
+        }
+
+        function showCountTrendPopup(overlayId, canvasId, totals, field, chartRef, label) {
+            const overlay = document.getElementById(overlayId);
+            overlay.classList.add('visible');
+
+            const accent = tokenColor('--accent');
+            const counts = TRENDS_YEARS.map(y => totals[y][field]);
+
+            if (chartRef.chart) chartRef.chart.destroy();
+
+            const ctx = document.getElementById(canvasId).getContext('2d');
+            chartRef.chart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: TRENDS_YEARS,
+                    datasets: [{
+                        label,
+                        data: counts,
+                        backgroundColor: accent,
+                        borderColor: accent,
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: context => `${context.parsed.y.toLocaleString()} ships`
+                            }
+                        }
+                    },
+                    scales: {
+                        y: { title: { display: true, text: 'Ships reporting' }, ticks: { precision: 0 } }
+                    }
+                }
+            });
+        }
+
+        const lngTrendChartRef = {};
+        const meohTrendChartRef = {};
+
+        document.getElementById('lng-stat-box').addEventListener('click', () => {
+            trendsTotalsPromise.then(totals =>
+                showCountTrendPopup('lng-trend-overlay', 'lngTrendChart', totals, 'lngCount', lngTrendChartRef, 'Verified LNG/LPG vessels reporting')
+            );
+        });
+        document.getElementById('meoh-stat-box').addEventListener('click', () => {
+            trendsTotalsPromise.then(totals =>
+                showCountTrendPopup('meoh-trend-overlay', 'meohTrendChart', totals, 'meohCount', meohTrendChartRef, 'Verified methanol vessels reporting')
+            );
+        });
+
+        ['lng-trend-close', 'meoh-trend-close'].forEach(id => {
+            document.getElementById(id).addEventListener('click', () => {
+                document.getElementById(id.replace('-close', '-overlay')).classList.remove('visible');
+            });
+        });
+        ['lng-trend-overlay', 'meoh-trend-overlay'].forEach(id => {
+            document.getElementById(id).addEventListener('click', (e) => {
+                if (e.target === e.currentTarget) e.currentTarget.classList.remove('visible');
+            });
         });
 
         loadTypeComparison().then(merged => {
