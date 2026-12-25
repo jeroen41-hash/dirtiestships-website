@@ -1,13 +1,6 @@
 {
   "posts": [
     {
-      "slug": "fueleu-maritime-2025-estimated-compliance-ranking",
-      "title": "FuelEU Maritime's First Compliance Year: An Estimated Ranking, and a Surprise About Methanol",
-      "date": "2026-12-25",
-      "excerpt": "FuelEU Maritime's GHG-intensity limit took effect in 2025. We built an estimate from public MRV data using the regulation's own default emission factors \u2014 and found that under those defaults, methanol dual-fuel ships rank among the worst performers in the fleet, not the best.",
-      "author": "DirtiestShips"
-    },
-    {
       "slug": "2025-mrv-scope-extension-explained",
       "title": "Why 5,415 Ships Showed Up in the 2025 MRV Data (And Why It's Not Dirtier Ships)",
       "date": "2026-12-24",
@@ -25,7 +18,7 @@
       "slug": "methanol-fuel-2025-mrv-reality-check",
       "title": "How Much of the Fleet Actually Runs on Methanol? The 2025 MRV Data Has an Answer",
       "date": "2026-12-23",
-      "excerpt": "Methanol gets talked about as shipping's breakout alternative fuel. The EU's 2025 MRV data tells a smaller, messier story: 21 ships showing real methanol use, 13 sister newbuilds reporting almost none at all, and at least one vessel's methanol share going backwards.",
+      "excerpt": "Methanol gets talked about as shipping's breakout alternative fuel. The EU's 2025 MRV data tells a smaller, messier story: 24 ships showing real methanol use, 13 sister newbuilds reporting almost none at all, and at least one vessel's methanol share going backwards.",
       "author": "DirtiestShips"
     },
     {
