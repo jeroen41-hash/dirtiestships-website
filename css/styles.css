@@ -302,6 +302,10 @@ nav a.nav-sister:hover {
     text-align: center;
 }
 
+.trend-note a {
+    color: var(--accent);
+}
+
 /* ============================================
    CONTROLS (SEARCH & FILTERS)
    ============================================ */

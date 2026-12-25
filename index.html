@@ -96,11 +96,11 @@
                     <div class="stat-label" id="co2-label">Total CO2 (million tonnes)</div>
                     <svg class="hero-sparkline" id="co2-hero-sparkline" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points=""></polyline></svg>
                 </div>
-                <a href="https://tradingeconomics.com/commodity/carbon" target="_blank" class="stat-box stat-box-link" title="View historic EUA prices">
+                <div class="stat-box stat-box-link" id="eua-stat-box" title="View EUA price trend">
                     <div class="stat-value" id="eua-price">-</div>
                     <div class="stat-label" id="eua-label">EUA Price</div>
                     <svg class="hero-sparkline" id="eua-hero-sparkline" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points=""></polyline></svg>
-                </a>
+                </div>
                 <div class="stat-box stat-box-link" id="ets-stat-box" title="View EU ETS cost trend">
                     <div class="stat-value" id="ets-projected">-</div>
                     <div class="stat-label">EU ETS 2026 (€ bn)</div>
@@ -225,6 +225,17 @@
         </div>
     </div>
 
+    <div class="trend-overlay" id="eua-trend-overlay">
+        <div class="trend-popup">
+            <button class="trend-close" id="eua-trend-close">&times;</button>
+            <h3 class="trend-title">EUA Price Trend (Monthly Average)</h3>
+            <div class="trend-chart-wrapper">
+                <canvas id="euaTrendChart"></canvas>
+            </div>
+            <p class="trend-note">Monthly average of the daily EU carbon allowance (EUA) spot price, in EUR per tonne of CO2. For the live daily price and full history, see <a href="https://tradingeconomics.com/commodity/carbon" target="_blank" rel="noopener">Trading Economics</a>.</p>
+        </div>
+    </div>
+
     <script>
         function tokenColor(name) {
             return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -281,11 +292,22 @@
                 document.getElementById('eua-price').textContent = '€' + euaPrice.toFixed(0);
             });
 
-        // Load EUA price history for the sparkline (daily closes, not tied to a report year)
+        // Load EUA price history for the sparkline and trend popup.
+        // Aggregated to monthly averages (daily closes are too noisy for a sparkline).
+        let euaMonthly = [];
         fetch('json/eua_price_history.json')
             .then(response => response.json())
             .then(history => {
-                renderHeroSparkline('eua-hero-sparkline', history.map(d => d.price));
+                const byMonth = {};
+                history.forEach(d => {
+                    const month = d.date.slice(0, 7);
+                    (byMonth[month] = byMonth[month] || []).push(d.price);
+                });
+                euaMonthly = Object.keys(byMonth).sort().map(month => ({
+                    month,
+                    avgPrice: byMonth[month].reduce((sum, p) => sum + p, 0) / byMonth[month].length
+                }));
+                renderHeroSparkline('eua-hero-sparkline', euaMonthly.map(m => m.avgPrice));
             })
             .catch(() => {});
 
@@ -1078,6 +1100,82 @@
         });
 
         document.getElementById('cfactor-trend-overlay').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) {
+                e.currentTarget.classList.remove('visible');
+            }
+        });
+
+        // EUA price trend popup
+        let euaTrendChart = null;
+        const MONTH_NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+        function showEuaTrendPopup() {
+            const overlay = document.getElementById('eua-trend-overlay');
+            overlay.classList.add('visible');
+
+            const labels = euaMonthly.map(m => {
+                const [y, mo] = m.month.split('-');
+                return `${MONTH_NAMES[parseInt(mo, 10) - 1]} ${y.slice(2)}`;
+            });
+            const prices = euaMonthly.map(m => m.avgPrice);
+
+            const tokenStyle = getComputedStyle(document.documentElement);
+            const accentColor = tokenStyle.getPropertyValue('--accent').trim();
+            const sevEColor = tokenStyle.getPropertyValue('--sev-e').trim();
+
+            const barColors = prices.map((val, i) => {
+                if (i === 0) return accentColor;
+                return val > prices[i - 1] ? sevEColor : accentColor;
+            });
+
+            if (euaTrendChart) euaTrendChart.destroy();
+
+            const ctx = document.getElementById('euaTrendChart').getContext('2d');
+            euaTrendChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'EUA price, monthly average (€/t CO2)',
+                        data: prices,
+                        backgroundColor: barColors,
+                        borderColor: barColors,
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${labels[context.dataIndex]}: €${prices[context.dataIndex].toFixed(2)}/t`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            ticks: {
+                                callback: function(value) { return '€' + value.toFixed(0); }
+                            },
+                            title: { display: true, text: 'EUA price (€/t CO2)' }
+                        }
+                    }
+                }
+            });
+        }
+
+        document.getElementById('eua-stat-box').addEventListener('click', showEuaTrendPopup);
+
+        document.getElementById('eua-trend-close').addEventListener('click', () => {
+            document.getElementById('eua-trend-overlay').classList.remove('visible');
+        });
+
+        document.getElementById('eua-trend-overlay').addEventListener('click', (e) => {
             if (e.target === e.currentTarget) {
                 e.currentTarget.classList.remove('visible');
             }
