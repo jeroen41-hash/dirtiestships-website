@@ -40,6 +40,7 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dirtiestships.com/"},{"@type":"ListItem","position":2,"name":"Ships","item":"https://dirtiestships.com/"},{"@type":"ListItem","position":3,"name":"COPACABANA"}]}</script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="js/fuel-bands.js"></script>
+    <script src="js/ship-silhouettes.js"></script>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -104,7 +105,7 @@
         const ETS_SCOPE_2025 = 0.70; // 70% of emissions covered in 2025
 
         // Load MeOH-capable vessels list
-        fetch('json/meoh_vessels.json')
+        const meohListLoaded = fetch('json/meoh_vessels.json')
             .then(response => response.json())
             .then(data => {
                 meohVessels = new Set(data.vessels.map(v => v.imo));
@@ -112,7 +113,7 @@
             .catch(() => {});
 
         // Load CCS-equipped vessels list
-        fetch('json/ccs_vessels.json')
+        const ccsListLoaded = fetch('json/ccs_vessels.json')
             .then(response => response.json())
             .then(data => {
                 data.vessels.forEach(v => ccsVessels.set(v.imo, {make: v.make, type: v.type}));
@@ -120,7 +121,7 @@
             .catch(() => {});
 
         // Load wind-assisted vessels list
-        fetch('json/wind_vessels.json')
+        const windListLoaded = fetch('json/wind_vessels.json')
             .then(response => response.json())
             .then(data => {
                 data.vessels.forEach(v => windVessels.set(v.imo, {make: v.make, type: v.type, count: v.count}));
@@ -128,7 +129,7 @@
             .catch(() => {});
 
         // Load LNG/LPG dual-fuel vessels list
-        fetch('json/lng_vessels.json')
+        const lngListLoaded = fetch('json/lng_vessels.json')
             .then(response => response.json())
             .then(data => {
                 data.vessels.forEach(v => lngVessels.set(v.imo, {notes: v.notes}));
@@ -203,7 +204,8 @@
             }
 
             // Load vessel specs alongside yearly data
-            loadVesselSpecs(imo).then(specs => {
+            // Badges and the fuel label depend on the tech lists, so rendering waits for them too
+            Promise.all([loadVesselSpecs(imo), meohListLoaded, ccsListLoaded, windListLoaded, lngListLoaded]).then(([specs]) => {
                 vesselSpecs = specs;
                 vesselSpecsLoaded = true;
                 if (loadedYears === years.length) {
@@ -245,13 +247,6 @@
                     <p style="margin-top: 20px;"><a href="index.html" style="color: var(--accent);">Back to Ship Rankings</a></p>
                 </div>
             `;
-        }
-
-        function getShipTypeIcon(shipType) {
-            // Generic ship SVG icon
-            return `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path d="M20 21c-1.39 0-2.78-.47-4-1.32-2.44 1.71-5.56 1.71-8 0C6.78 20.53 5.39 21 4 21H2v2h2c1.38 0 2.74-.35 4-.99 2.52 1.29 5.48 1.29 8 0 1.26.65 2.62.99 4 .99h2v-2h-2zM3.95 19H4c1.6 0 3.02-.88 4-2 .98 1.12 2.4 2 4 2s3.02-.88 4-2c.98 1.12 2.4 2 4 2h.05l1.89-6.68c.08-.26.06-.54-.06-.78s-.34-.42-.6-.5L20 10.62V6c0-1.1-.9-2-2-2h-3V1H9v3H6c-1.1 0-2 .9-2 2v4.62l-1.29.42c-.26.08-.48.26-.6.5s-.15.52-.06.78L3.95 19zM6 6h12v3.97L12 8 6 9.97V6z"/>
-            </svg>`;
         }
 
         function buildSparkline(emissionsHistory) {
@@ -636,7 +631,7 @@
                     <div class="ship-hero-bg" style="background-image: url('images/ship-smoke-left.jpg');"></div>
                     <div class="ship-hero-content">
                         <div class="ship-type-icon">
-                            ${getShipTypeIcon(ship.type)}
+                            ${getShipSilhouette(ship.type)}
                         </div>
                         <div class="ship-hero-info">
                             <h1 class="ship-hero-name">${escapeHtml(ship.name)}</h1>

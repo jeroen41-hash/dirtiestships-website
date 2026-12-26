@@ -865,7 +865,7 @@ tr.emission-minimal {
 }
 
 .ship-type-icon {
-    width: 120px;
+    width: 200px;
     height: 120px;
     background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 20%, transparent), color-mix(in srgb, var(--accent) 5%, transparent));
     border-radius: 16px;
@@ -876,8 +876,8 @@ tr.emission-minimal {
 }
 
 .ship-type-icon svg {
-    width: 70px;
-    height: 70px;
+    width: 170px;
+    height: 68px;
     fill: var(--accent);
     opacity: 0.8;
 }
