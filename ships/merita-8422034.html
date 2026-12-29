@@ -13,15 +13,15 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="View CO2 emissions data for MERITA (IMO: 8422034). General cargo ship registered in Portugal.">
+    <meta name="description" content="MERITA reported 4,072 tonnes CO2-eq under EU MRV in 2025, rank #9,008 of 15,778 ships. General cargo ship, flag: Portugal, IMO 8422034.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://dirtiestships.com/ships/merita-8422034.html">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dirtiestships.com/ships/merita-8422034.html">
-    <meta property="og:title" content="MERITA - CO2 Emissions">
-    <meta property="og:description" content="View CO2 emissions data for MERITA (IMO: 8422034). General cargo ship registered in Portugal.">
+    <meta property="og:title" content="MERITA (IMO 8422034) – General cargo ship CO2 Emissions">
+    <meta property="og:description" content="MERITA reported 4,072 tonnes CO2-eq under EU MRV in 2025, rank #9,008 of 15,778 ships. General cargo ship, flag: Portugal, IMO 8422034.">
     <meta property="og:site_name" content="Dirtiest Ships">
     <meta property="og:image" content="https://dirtiestships.com/images/og-image.png">
     <meta property="og:image:width" content="1200">
@@ -30,13 +30,13 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://dirtiestships.com/ships/merita-8422034.html">
-    <meta name="twitter:title" content="MERITA - CO2 Emissions">
-    <meta name="twitter:description" content="View CO2 emissions data for MERITA (IMO: 8422034). General cargo ship registered in Portugal.">
+    <meta name="twitter:title" content="MERITA (IMO 8422034) – General cargo ship CO2 Emissions">
+    <meta name="twitter:description" content="MERITA reported 4,072 tonnes CO2-eq under EU MRV in 2025, rank #9,008 of 15,778 ships. General cargo ship, flag: Portugal, IMO 8422034.">
     <meta name="twitter:image" content="https://dirtiestships.com/images/og-image.png">
 
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9641573711172527"
      crossorigin="anonymous"></script>
-    <title>MERITA - CO2 Emissions - Dirtiest Ships</title>
+    <title>MERITA (IMO 8422034) – General cargo ship CO2 Emissions</title>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dirtiestships.com/"},{"@type":"ListItem","position":2,"name":"Ships","item":"https://dirtiestships.com/"},{"@type":"ListItem","position":3,"name":"MERITA"}]}</script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="js/fuel-bands.js"></script>
@@ -64,8 +64,39 @@
         </header>
 
         <div id="content">
-            <div class="loading">Loading ship data...</div>
+            <div class="ship-hero"><div class="ship-hero-content">
+                <div class="ship-type-icon"></div>
+                <div class="ship-hero-info">
+                    <h1 class="ship-hero-name">MERITA</h1>
+                    <div class="ship-hero-meta">
+                        <span><span class="label">IMO:</span> <span class="value">8422034</span></span>
+                        <span><span class="label">Type:</span> <span class="value">General cargo ship</span></span>
+                        <span><span class="label">Flag:</span> <span class="value">Portugal</span></span>
+                    </div>
+                    <div class="quick-stats">
+                        <div class="quick-stat"><div class="quick-stat-value">#9008</div><div class="quick-stat-label">2025 Rank</div></div>
+                        <div class="quick-stat"><div class="quick-stat-value">4,072</div><div class="quick-stat-label">Tonnes CO2-eq</div></div>
+                        <div class="quick-stat quick-stat-wide"><div class="quick-stat-value quick-stat-company"><a href="companies/amisco-ltd.html">Amisco Ltd</a></div><div class="quick-stat-label">Company</div></div>
+                    </div>
+                </div>
+            </div></div>
+            <div class="chart-container">
+                <div class="chart-title">Annual Emissions History</div>
+                <table class="emissions-table">
+                    <thead><tr><th>Year</th><th>Emissions (tonnes)</th><th>Metric</th><th>Rank</th><th>Change</th></tr></thead>
+                    <tbody>
+<tr><td>2025</td><td class="co2-value">4,072.26</td><td>CO2-eq</td><td>#9008</td><td class="">-</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
+
+        <section class="chart-container about-ship">
+            <h2 class="chart-title">About MERITA</h2>
+            <p>MERITA reported 4,072 tonnes CO2-eq under EU MRV in 2025, rank #9,008 of 15,778 ships.</p>
+            <p>Other ships of <a href="companies/amisco-ltd.html">Amisco Ltd</a>:</p>
+            <ul class="related-ships"><li><a href="ships/pirita-9108063.html">PIRITA</a></li><li><a href="ships/danita-9341108.html">DANITA</a></li><li><a href="ships/lucita-9338113.html">LUCITA</a></li><li><a href="ships/evita-9381433.html">EVITA</a></li><li><a href="ships/adriata-9005376.html">ADRIATA</a></li><li><a href="ships/beata-9053828.html">BEATA</a></li><li><a href="ships/navita-8324737.html">NAVITA</a></li></ul>
+        </section>
 
         <footer>
             <div class="footer-links">
@@ -567,14 +598,16 @@
             }
 
             // Get most recent data for ship details
-            const latestYear = shipData['2025'] ? '2025' : (shipData['2024'] ? '2024' : (shipData['2023'] ? '2023' : '2022'));
+            const latestYear = years.filter(year => shipData[year]).sort().pop();
             const ship = shipData[latestYear];
             const imo = getIMOFromURL();
 
-            // Update page title and meta
-            document.title = `${ship.name} - CO2 Emissions - Dirtiest Ships`;
-            document.querySelector('meta[name="description"]').content =
-                `View CO2 emissions data for ${ship.name} (IMO: ${imo}). ${ship.type} registered in ${ship.country || ship.registry}.`;
+            // Static pages in ships/ already carry their own title and description
+            if (new URLSearchParams(window.location.search).has('id')) {
+                document.title = `${ship.name} - CO2 Emissions - Dirtiest Ships`;
+                document.querySelector('meta[name="description"]').content =
+                    `View CO2 emissions data for ${ship.name} (IMO: ${imo}). ${ship.type} registered in ${ship.country || ship.registry}.`;
+            }
 
             // Build emissions history
             const emissionsHistory = years.map(year => {

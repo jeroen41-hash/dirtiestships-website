@@ -560,14 +560,16 @@
             }
 
             // Get most recent data for ship details
-            const latestYear = shipData['2025'] ? '2025' : (shipData['2024'] ? '2024' : (shipData['2023'] ? '2023' : '2022'));
+            const latestYear = years.filter(year => shipData[year]).sort().pop();
             const ship = shipData[latestYear];
             const imo = getIMOFromURL();
 
-            // Update page title and meta
-            document.title = `${ship.name} - CO2 Emissions - Dirtiest Ships`;
-            document.querySelector('meta[name="description"]').content =
-                `View CO2 emissions data for ${ship.name} (IMO: ${imo}). ${ship.type} registered in ${ship.country || ship.registry}.`;
+            // Static pages in ships/ already carry their own title and description
+            if (new URLSearchParams(window.location.search).has('id')) {
+                document.title = `${ship.name} - CO2 Emissions - Dirtiest Ships`;
+                document.querySelector('meta[name="description"]').content =
+                    `View CO2 emissions data for ${ship.name} (IMO: ${imo}). ${ship.type} registered in ${ship.country || ship.registry}.`;
+            }
 
             // Build emissions history
             const emissionsHistory = years.map(year => {

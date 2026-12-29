@@ -12,15 +12,15 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="CO2 emissions for PG Shipmanagement Pte Ltd: 4 ships totaling 0.03 million tonnes CO2-eq, based on EU MRV data.">
+    <meta name="description" content="PG Shipmanagement Pte Ltd: 4 ships reported 34,843 tonnes CO2-eq under EU MRV in 2025. Highest: NAVIGATOR EQUATOR (11,238 t). See emissions per ship.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://dirtiestships.com/companies/pg-shipmanagement-pte-ltd.html">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dirtiestships.com/companies/pg-shipmanagement-pte-ltd.html">
-    <meta property="og:title" content="PG Shipmanagement Pte Ltd - CO2 Emissions">
-    <meta property="og:description" content="CO2 emissions for PG Shipmanagement Pte Ltd: 4 ships totaling 0.03 million tonnes CO2-eq, based on EU MRV data.">
+    <meta property="og:title" content="PG Shipmanagement Pte Ltd – CO2 Emissions of 4 ships">
+    <meta property="og:description" content="PG Shipmanagement Pte Ltd: 4 ships reported 34,843 tonnes CO2-eq under EU MRV in 2025. Highest: NAVIGATOR EQUATOR (11,238 t). See emissions per ship.">
     <meta property="og:site_name" content="Dirtiest Ships">
     <meta property="og:image" content="https://dirtiestships.com/images/og-image.png">
     <meta property="og:image:width" content="1200">
@@ -29,13 +29,13 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://dirtiestships.com/companies/pg-shipmanagement-pte-ltd.html">
-    <meta name="twitter:title" content="PG Shipmanagement Pte Ltd - CO2 Emissions">
-    <meta name="twitter:description" content="CO2 emissions for PG Shipmanagement Pte Ltd: 4 ships totaling 0.03 million tonnes CO2-eq, based on EU MRV data.">
+    <meta name="twitter:title" content="PG Shipmanagement Pte Ltd – CO2 Emissions of 4 ships">
+    <meta name="twitter:description" content="PG Shipmanagement Pte Ltd: 4 ships reported 34,843 tonnes CO2-eq under EU MRV in 2025. Highest: NAVIGATOR EQUATOR (11,238 t). See emissions per ship.">
     <meta name="twitter:image" content="https://dirtiestships.com/images/og-image.png">
 
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9641573711172527"
      crossorigin="anonymous"></script>
-    <title>PG Shipmanagement Pte Ltd - CO2 Emissions | Dirtiest Ships</title>
+    <title>PG Shipmanagement Pte Ltd – CO2 Emissions of 4 ships</title>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dirtiestships.com/"},{"@type":"ListItem","position":2,"name":"Companies","item":"https://dirtiestships.com/companies.html"},{"@type":"ListItem","position":3,"name":"PG Shipmanagement Pte Ltd"}]}</script>
     <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -60,7 +60,25 @@
         </header>
 
         <div id="content">
-            <div class="loading">Loading company data...</div>
+            <div class="ship-hero"><div class="ship-hero-content"><div class="ship-hero-info">
+                <h1 class="ship-hero-name">PG Shipmanagement Pte Ltd</h1>
+                <div class="quick-stats">
+                    <div class="quick-stat"><div class="quick-stat-value">0.03M</div><div class="quick-stat-label">Tonnes CO2-eq</div></div>
+                    <div class="quick-stat"><div class="quick-stat-value">4</div><div class="quick-stat-label">Ships</div></div>
+                </div>
+            </div></div></div>
+            <div class="chart-container">
+                <div class="chart-title">Ships (4) — Sorted by CO2-eq</div>
+                <div class="table-container"><table>
+                    <thead><tr><th>#</th><th>Ship Name</th><th>Type</th><th>CO2-eq (tonnes)</th><th>C-Factor</th></tr></thead>
+                    <tbody>
+<tr><td class="rank">1</td><td><a class="fleet-link" href="ships/navigator-equator-9714654.html">NAVIGATOR EQUATOR</a></td><td>Gas carrier</td><td class="co2-value">11,237.57</td><td class="co2-value">3.1244</td></tr>
+<tr><td class="rank">2</td><td><a class="fleet-link" href="ships/navigator-castor-9714642.html">NAVIGATOR CASTOR</a></td><td>Gas carrier</td><td class="co2-value">10,478.35</td><td class="co2-value">3.1380</td></tr>
+<tr><td class="rank">3</td><td><a class="fleet-link" href="ships/navigator-luna-9712553.html">NAVIGATOR LUNA</a></td><td>Gas carrier</td><td class="co2-value">10,342.63</td><td class="co2-value">3.1298</td></tr>
+<tr><td class="rank">4</td><td><a class="fleet-link" href="ships/navigator-vega-9714630.html">NAVIGATOR VEGA</a></td><td>Gas carrier</td><td class="co2-value">2,784.43</td><td class="co2-value">3.1328</td></tr>
+                    </tbody>
+                </table></div>
+            </div>
         </div>
 
         <footer>
@@ -126,9 +144,12 @@
                 return;
             }
 
-            document.title = `${companyName} - CO2 Emissions - Dirtiest Ships`;
-            document.querySelector('meta[name="description"]').content =
-                `View CO2 emissions data for ${companyName}. See all ships and total emissions from EU MRV data.`;
+            // Static pages in companies/ already carry their own title and description
+            if (new URLSearchParams(window.location.search).has('name')) {
+                document.title = `${companyName} - CO2 Emissions - Dirtiest Ships`;
+                document.querySelector('meta[name="description"]').content =
+                    `View CO2 emissions data for ${companyName}. See all ships and total emissions from EU MRV data.`;
+            }
 
             fetch('json/2025_ships_data.json')
                 .then(response => response.json())

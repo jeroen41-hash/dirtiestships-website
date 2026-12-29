@@ -11,6 +11,11 @@ JS), except:
     metadata instead of ship.html's generic placeholder.
   - getIMOFromURL() falls back to the ship's real IMO when no ?id= query
     param is present, so the existing fetch/render logic works unchanged.
+  - The "Loading..." placeholder is replaced by the real ship details and yearly
+    emissions, so the page has content before (or without) JS. ship.html's own
+    render replaces it once the data has loaded.
+  - A short summary with links to the company and to other ships of the same
+    company follows #content and stays on the page.
 
 Covers every IMO that has ever appeared in any yearly ships file (2020-2025),
 not just json/ship/*.json (vessel-spec scraping didn't cover every IMO, but
@@ -28,6 +33,9 @@ import json
 import os
 import re
 import html
+from collections import defaultdict
+
+from generate_company_pages import build_slugs, company_names
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 YEARS = ["2025", "2024", "2023", "2022", "2021", "2020"]
@@ -54,6 +62,96 @@ def ld_json(obj) -> str:
     literal '</script' sequence inside a ship/company name breaking out of
     the script element."""
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+# Readable singular nouns for titles, where the MRV type name isn't one already.
+TYPE_LABELS = {
+    "Passenger ship (Cruise Passenger ship)": "Cruise ship",
+    "Other ship types (Offshore)": "Offshore vessel",
+    "Other ship types": "Ship",
+}
+RELATED_SHIPS = 8
+
+
+def tonnes(ship: dict, year: str) -> float:
+    return ship["co2eq"] if year >= "2024" else ship["co2"]
+
+
+def metric(year: str) -> str:
+    return "CO2-eq" if year >= "2024" else "CO2"
+
+
+def summary(ship: dict, year: str, fleet_size: int) -> str:
+    return (
+        f"{ship['name']} reported {tonnes(ship, year):,.0f} tonnes {metric(year)} under EU MRV in {year}, "
+        f"rank #{ship['rank']:,} of {fleet_size:,} ships."
+    )
+
+
+def static_content(ship: dict, year: str, history: list[tuple[str, dict]], company_html: str) -> str:
+    """Pre-rendered #content, mirroring the markup ship.html's JS produces."""
+    e = html.escape
+    flag = ship.get("country") or ship.get("registry") or ""
+    rows = ""
+    prev = None
+    for y, s in history:
+        value = tonnes(s, y)
+        change, css = "-", ""
+        if prev:
+            pct = (value - prev) / prev * 100
+            change, css = f"{pct:+.1f}%", "change-positive" if pct > 0 else "change-negative"
+        rows += (
+            f'<tr><td>{y}</td><td class="co2-value">{value:,.2f}</td><td>{metric(y)}</td>'
+            f'<td>#{s["rank"]}</td><td class="{css}">{change}</td></tr>\n'
+        )
+        prev = value
+    company = (
+        f'<div class="quick-stat quick-stat-wide"><div class="quick-stat-value quick-stat-company">{company_html}</div>'
+        '<div class="quick-stat-label">Company</div></div>'
+        if company_html else ""
+    )
+    return f"""        <div id="content">
+            <div class="ship-hero"><div class="ship-hero-content">
+                <div class="ship-type-icon"></div>
+                <div class="ship-hero-info">
+                    <h1 class="ship-hero-name">{e(ship["name"])}</h1>
+                    <div class="ship-hero-meta">
+                        <span><span class="label">IMO:</span> <span class="value">{ship["imo"]}</span></span>
+                        <span><span class="label">Type:</span> <span class="value">{e(ship["type"])}</span></span>
+                        <span><span class="label">Flag:</span> <span class="value">{e(flag)}</span></span>
+                    </div>
+                    <div class="quick-stats">
+                        <div class="quick-stat"><div class="quick-stat-value">#{ship["rank"]}</div><div class="quick-stat-label">{year} Rank</div></div>
+                        <div class="quick-stat"><div class="quick-stat-value">{tonnes(ship, year):,.0f}</div><div class="quick-stat-label">Tonnes {metric(year)}</div></div>
+                        {company}
+                    </div>
+                </div>
+            </div></div>
+            <div class="chart-container">
+                <div class="chart-title">Annual Emissions History</div>
+                <table class="emissions-table">
+                    <thead><tr><th>Year</th><th>Emissions (tonnes)</th><th>Metric</th><th>Rank</th><th>Change</th></tr></thead>
+                    <tbody>
+{rows}                    </tbody>
+                </table>
+            </div>
+        </div>
+"""
+
+
+def about_section(ship: dict, text: str, company_html: str, related: list[dict], slugs: dict[str, str]) -> str:
+    """Summary and same-company links; sits outside #content so JS leaves it alone."""
+    e = html.escape
+    links = ""
+    if related:
+        items = "".join(f'<li><a href="ships/{slugs[s["imo"]]}.html">{e(s["name"])}</a></li>' for s in related)
+        links = f"\n            <p>Other ships of {company_html}:</p>\n            <ul class=\"related-ships\">{items}</ul>"
+    return f"""
+        <section class="chart-container about-ship">
+            <h2 class="chart-title">About {e(ship["name"])}</h2>
+            <p>{e(text)}</p>{links}
+        </section>
+"""
 
 
 def main() -> None:
@@ -93,6 +191,14 @@ def main() -> None:
 
     with open(SLUG_MAP_FILE, "w", encoding="utf-8") as f:
         json.dump(slugs, f, ensure_ascii=False, separators=(",", ":"))
+
+    # Company links and same-company neighbours, from the 2025 fleet that
+    # generate_company_pages.py builds its pages from.
+    fleet_2025 = list(by_year["2025"].values())
+    company_slugs = build_slugs(company_names(fleet_2025))
+    by_company = defaultdict(list)
+    for s in sorted(fleet_2025, key=lambda s: s["rank"]):
+        by_company[(s.get("company") or "").strip()].append(s)
 
     with open(TEMPLATE_FILE, encoding="utf-8") as f:
         template = f.read()
@@ -139,21 +245,42 @@ def main() -> None:
     )
     assert old_js in template, "ship.html getIMOFromURL() changed - update the generator's old_js string"
 
+    old_content = (
+        '        <div id="content">\n'
+        '            <div class="loading">Loading ship data...</div>\n'
+        "        </div>\n"
+    )
+    assert old_content in template, "ship.html #content placeholder changed - update the generator's old_content string"
+
     os.makedirs(OUT_DIR, exist_ok=True)
 
     for imo, slug in slugs.items():
         ship = latest[imo]
         name = ship.get("name") or "Unknown Ship"
         ship_type = ship.get("type") or "Ship"
+        type_label = TYPE_LABELS.get(ship_type, ship_type)
         flag = ship.get("country") or ship.get("registry") or "unknown flag"
+        history = [(y, by_year[y][imo]) for y in reversed(YEARS) if imo in by_year[y]]
+        year = history[-1][0]
 
-        description = html.escape(
-            f"View CO2 emissions data for {name} (IMO: {imo}). {ship_type} registered in {flag}.",
-            quote=True,
-        )
+        company = (ship.get("company") or "").strip()
+        company_html = html.escape(company)
+        if company in company_slugs:
+            company_html = f'<a href="companies/{company_slugs[company]}.html">{company_html}</a>'
+
+        # The ships ranked just after this one (wrapping round), so links spread
+        # evenly over a fleet instead of all pointing at its biggest emitters.
+        # Only for ships in the 2025 data; older records may name a past company.
+        fleet = by_company[company] if year == "2025" and company else []
+        related = []
+        if fleet:
+            pos = next(i for i, s in enumerate(fleet) if s["imo"] == imo)
+            related = (fleet[pos + 1:] + fleet[:pos])[:RELATED_SHIPS]
+
+        text = summary(ship, year, len(by_year[year]))
+        description = html.escape(f"{text} {type_label}, flag: {flag}, IMO {imo}.", quote=True)
         canonical = f"{SITE}/ships/{slug}.html"
-        title = html.escape(f"{name} - CO2 Emissions - Dirtiest Ships", quote=True)
-        og_title = html.escape(f"{name} - CO2 Emissions", quote=True)
+        title = og_title = html.escape(f"{name} (IMO {imo}) – {type_label} CO2 Emissions", quote=True)
         breadcrumb = ld_json({
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
@@ -201,6 +328,12 @@ def main() -> None:
         )
 
         page = template.replace(old_head, new_head, 1).replace(old_js, new_js, 1)
+        page = page.replace(
+            old_content,
+            static_content(ship, year, history, company_html)
+            + about_section(ship, text, company_html, related, slugs),
+            1,
+        )
 
         out_path = os.path.join(OUT_DIR, f"{slug}.html")
         with open(out_path, "w", encoding="utf-8") as f:

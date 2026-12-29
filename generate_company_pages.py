@@ -10,6 +10,11 @@ nav, footer, and rendering JS), except:
     unique metadata instead of company.html's generic placeholder.
   - getCompanyFromURL() falls back to the company's real name when no ?name=
     query param is present, so the existing fetch/render logic works unchanged.
+  - The "Loading..." placeholder is replaced by the real totals and ship table,
+    so the page has content before (or without) JS. company.html's own render
+    replaces it once the data has loaded.
+
+Run generate_ship_pages.py first: the ship links come from json/ship_slugs.json.
 
 Also writes json/company_slugs.json, a {company name: slug} map consumed by
 companies.html and charts.html to link directly to the static pages.
@@ -28,6 +33,7 @@ SHIPS_FILE = os.path.join(BASE, "json", "2025_ships_data.json")
 TEMPLATE_FILE = os.path.join(BASE, "company.html")
 OUT_DIR = os.path.join(BASE, "companies")
 SLUG_MAP_FILE = os.path.join(BASE, "json", "company_slugs.json")
+SHIP_SLUG_FILE = os.path.join(BASE, "json", "ship_slugs.json")
 SITE = "https://dirtiestships.com"
 
 # companies.html/charts.html display these conglomerates under a parent label
@@ -100,33 +106,58 @@ def ld_json(obj) -> str:
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
+def company_names(ships: list[dict]) -> list[str]:
+    """Every company that gets a page: raw 2025 names plus the group labels."""
+    raw = dict.fromkeys((s.get("company") or "").strip() for s in ships)
+    raw.pop("", None)
+    return list(raw) + list(COMPANY_GROUPS)
+
+
+def static_content(name: str, fleet: list[dict], ship_slugs: dict[str, str]) -> str:
+    """Pre-rendered #content, mirroring the markup company.html's JS produces."""
+    e = html.escape
+    total = sum(s.get("co2eq") or 0 for s in fleet)
+    rows = "".join(
+        f'<tr><td class="rank">{i}</td>'
+        f'<td><a class="fleet-link" href="ships/{ship_slugs[s["imo"]]}.html">{e(s["name"])}</a></td>'
+        f'<td>{e(s.get("type") or "")}</td>'
+        f'<td class="co2-value">{s.get("co2eq") or 0:,.2f}</td>'
+        f'<td class="co2-value">{format(s["c_factor"], ".4f") if s.get("c_factor") else "-"}</td></tr>\n'
+        for i, s in enumerate(fleet, 1)
+    )
+    return f"""        <div id="content">
+            <div class="ship-hero"><div class="ship-hero-content"><div class="ship-hero-info">
+                <h1 class="ship-hero-name">{e(name)}</h1>
+                <div class="quick-stats">
+                    <div class="quick-stat"><div class="quick-stat-value">{total / 1_000_000:.2f}M</div><div class="quick-stat-label">Tonnes CO2-eq</div></div>
+                    <div class="quick-stat"><div class="quick-stat-value">{len(fleet)}</div><div class="quick-stat-label">Ships</div></div>
+                </div>
+            </div></div></div>
+            <div class="chart-container">
+                <div class="chart-title">Ships ({len(fleet)}) — Sorted by CO2-eq</div>
+                <div class="table-container"><table>
+                    <thead><tr><th>#</th><th>Ship Name</th><th>Type</th><th>CO2-eq (tonnes)</th><th>C-Factor</th></tr></thead>
+                    <tbody>
+{rows}                    </tbody>
+                </table></div>
+            </div>
+        </div>
+"""
+
+
 def main() -> None:
     with open(SHIPS_FILE, encoding="utf-8") as f:
         data = json.load(f)
     ships = data.get("ships", data)
 
-    agg: dict[str, dict] = defaultdict(lambda: {"count": 0, "co2eq": 0.0})
+    by_company: dict[str, list[dict]] = defaultdict(list)
     for s in ships:
-        name = (s.get("company") or "").strip()
-        if not name:
-            continue
-        a = agg[name]
-        a["count"] += 1
-        a["co2eq"] += s.get("co2eq") or 0.0
+        by_company[(s.get("company") or "").strip()].append(s)
 
-    # Aggregate each known group from its member raw names, same arithmetic as
-    # convert_excel_to_json.py's company-IMO grouping, just keyed by name here.
-    group_agg: dict[str, dict] = {}
-    for group, members in COMPANY_GROUPS.items():
-        g = {"count": 0, "co2eq": 0.0}
-        for member in members:
-            if member in agg:
-                g["count"] += agg[member]["count"]
-                g["co2eq"] += agg[member]["co2eq"]
-        group_agg[group] = g
+    slugs = build_slugs(company_names(ships))
 
-    names = list(agg.keys()) + list(COMPANY_GROUPS.keys())
-    slugs = build_slugs(names)
+    with open(SHIP_SLUG_FILE, encoding="utf-8") as f:
+        ship_slugs = json.load(f)
 
     with open(SLUG_MAP_FILE, "w", encoding="utf-8") as f:
         json.dump(slugs, f, ensure_ascii=False, separators=(",", ":"))
@@ -181,21 +212,31 @@ def main() -> None:
     old_load_fn = "        function loadCompanyData() {\n"
     assert old_load_fn in template, "company.html loadCompanyData() changed - update the generator's old_load_fn string"
 
+    old_content = (
+        '        <div id="content">\n'
+        '            <div class="loading">Loading company data...</div>\n'
+        "        </div>\n"
+    )
+    assert old_content in template, "company.html #content placeholder changed - update the generator's old_content string"
+
     os.makedirs(OUT_DIR, exist_ok=True)
 
     for name, slug in slugs.items():
         is_group = name in COMPANY_GROUPS
-        a = group_agg[name] if is_group else agg[name]
-        co2_m = a["co2eq"] / 1_000_000
-        count = a["count"]
-        description = html.escape(
-            f"CO2 emissions for {name}: {count} ship{'s' if count != 1 else ''} totaling "
-            f"{co2_m:.2f} million tonnes CO2-eq, based on EU MRV data.",
-            quote=True,
+        members = COMPANY_GROUPS[name] if is_group else [name]
+        fleet = sorted(
+            (s for m in members for s in by_company.get(m, [])),
+            key=lambda s: -(s.get("co2eq") or 0),
         )
+        count = len(fleet)
+        ships_label = f"{count} ship{'s' if count != 1 else ''}"
+        total = sum(s.get("co2eq") or 0 for s in fleet)
+        text = f"{name}: {ships_label} reported {total:,.0f} tonnes CO2-eq under EU MRV in 2025."
+        if count > 1:
+            text += f" Highest: {fleet[0]['name']} ({fleet[0]['co2eq']:,.0f} t). See emissions per ship."
+        description = html.escape(text, quote=True)
         canonical = f"{SITE}/companies/{slug}.html"
-        title = html.escape(f"{name} - CO2 Emissions | Dirtiest Ships", quote=True)
-        og_title = html.escape(f"{name} - CO2 Emissions", quote=True)
+        title = og_title = html.escape(f"{name} – CO2 Emissions of {ships_label}", quote=True)
         breadcrumb = ld_json({
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
@@ -242,6 +283,7 @@ def main() -> None:
         )
 
         page = template.replace(old_head, new_head, 1).replace(old_js, new_js, 1)
+        page = page.replace(old_content, static_content(name, fleet, ship_slugs), 1)
 
         if is_group:
             members_js = json.dumps(COMPANY_GROUPS[name])

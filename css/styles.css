@@ -1944,6 +1944,37 @@ tr.country-row .co2-value {
 }
 
 /* ============================================
+   ABOUT SECTION (static ship pages)
+   ============================================ */
+.about-ship p {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.about-ship a {
+    color: var(--accent);
+}
+
+.quick-stat-company a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px dotted currentColor;
+}
+
+.fleet-link {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.related-ships {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    list-style: none;
+    padding: 0;
+}
+
+/* ============================================
    LOADING & NOT FOUND
    ============================================ */
 .loading {

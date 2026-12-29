@@ -12,15 +12,15 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="CO2 emissions for ARISTON NAVIGATION CORPORATION: 6 ships totaling 0.03 million tonnes CO2-eq, based on EU MRV data.">
+    <meta name="description" content="ARISTON NAVIGATION CORPORATION: 6 ships reported 30,282 tonnes CO2-eq under EU MRV in 2025. Highest: ALKIMOS HERACLES (10,079 t). See emissions per ship.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://dirtiestships.com/companies/ariston-navigation-corporation.html">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dirtiestships.com/companies/ariston-navigation-corporation.html">
-    <meta property="og:title" content="ARISTON NAVIGATION CORPORATION - CO2 Emissions">
-    <meta property="og:description" content="CO2 emissions for ARISTON NAVIGATION CORPORATION: 6 ships totaling 0.03 million tonnes CO2-eq, based on EU MRV data.">
+    <meta property="og:title" content="ARISTON NAVIGATION CORPORATION – CO2 Emissions of 6 ships">
+    <meta property="og:description" content="ARISTON NAVIGATION CORPORATION: 6 ships reported 30,282 tonnes CO2-eq under EU MRV in 2025. Highest: ALKIMOS HERACLES (10,079 t). See emissions per ship.">
     <meta property="og:site_name" content="Dirtiest Ships">
     <meta property="og:image" content="https://dirtiestships.com/images/og-image.png">
     <meta property="og:image:width" content="1200">
@@ -29,13 +29,13 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://dirtiestships.com/companies/ariston-navigation-corporation.html">
-    <meta name="twitter:title" content="ARISTON NAVIGATION CORPORATION - CO2 Emissions">
-    <meta name="twitter:description" content="CO2 emissions for ARISTON NAVIGATION CORPORATION: 6 ships totaling 0.03 million tonnes CO2-eq, based on EU MRV data.">
+    <meta name="twitter:title" content="ARISTON NAVIGATION CORPORATION – CO2 Emissions of 6 ships">
+    <meta name="twitter:description" content="ARISTON NAVIGATION CORPORATION: 6 ships reported 30,282 tonnes CO2-eq under EU MRV in 2025. Highest: ALKIMOS HERACLES (10,079 t). See emissions per ship.">
     <meta name="twitter:image" content="https://dirtiestships.com/images/og-image.png">
 
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9641573711172527"
      crossorigin="anonymous"></script>
-    <title>ARISTON NAVIGATION CORPORATION - CO2 Emissions | Dirtiest Ships</title>
+    <title>ARISTON NAVIGATION CORPORATION – CO2 Emissions of 6 ships</title>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dirtiestships.com/"},{"@type":"ListItem","position":2,"name":"Companies","item":"https://dirtiestships.com/companies.html"},{"@type":"ListItem","position":3,"name":"ARISTON NAVIGATION CORPORATION"}]}</script>
     <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -60,7 +60,27 @@
         </header>
 
         <div id="content">
-            <div class="loading">Loading company data...</div>
+            <div class="ship-hero"><div class="ship-hero-content"><div class="ship-hero-info">
+                <h1 class="ship-hero-name">ARISTON NAVIGATION CORPORATION</h1>
+                <div class="quick-stats">
+                    <div class="quick-stat"><div class="quick-stat-value">0.03M</div><div class="quick-stat-label">Tonnes CO2-eq</div></div>
+                    <div class="quick-stat"><div class="quick-stat-value">6</div><div class="quick-stat-label">Ships</div></div>
+                </div>
+            </div></div></div>
+            <div class="chart-container">
+                <div class="chart-title">Ships (6) — Sorted by CO2-eq</div>
+                <div class="table-container"><table>
+                    <thead><tr><th>#</th><th>Ship Name</th><th>Type</th><th>CO2-eq (tonnes)</th><th>C-Factor</th></tr></thead>
+                    <tbody>
+<tr><td class="rank">1</td><td><a class="fleet-link" href="ships/alkimos-heracles-9668881.html">ALKIMOS HERACLES</a></td><td>Bulk carrier</td><td class="co2-value">10,078.99</td><td class="co2-value">3.1318</td></tr>
+<tr><td class="rank">2</td><td><a class="fleet-link" href="ships/abtenauer-9655212.html">ABTENAUER</a></td><td>Bulk carrier</td><td class="co2-value">5,929.45</td><td class="co2-value">3.1462</td></tr>
+<tr><td class="rank">3</td><td><a class="fleet-link" href="ships/asturcon-9646730.html">ASTURCON</a></td><td>Bulk carrier</td><td class="co2-value">5,138.87</td><td class="co2-value">3.1485</td></tr>
+<tr><td class="rank">4</td><td><a class="fleet-link" href="ships/azteca-9646742.html">AZTECA</a></td><td>Bulk carrier</td><td class="co2-value">4,398.08</td><td class="co2-value">3.1379</td></tr>
+<tr><td class="rank">5</td><td><a class="fleet-link" href="ships/ardennes-9646699.html">ARDENNES</a></td><td>Bulk carrier</td><td class="co2-value">2,387.54</td><td class="co2-value">3.1338</td></tr>
+<tr><td class="rank">6</td><td><a class="fleet-link" href="ships/abyssinian-9646728.html">ABYSSINIAN</a></td><td>Bulk carrier</td><td class="co2-value">2,348.70</td><td class="co2-value">3.1327</td></tr>
+                    </tbody>
+                </table></div>
+            </div>
         </div>
 
         <footer>
@@ -126,9 +146,12 @@
                 return;
             }
 
-            document.title = `${companyName} - CO2 Emissions - Dirtiest Ships`;
-            document.querySelector('meta[name="description"]').content =
-                `View CO2 emissions data for ${companyName}. See all ships and total emissions from EU MRV data.`;
+            // Static pages in companies/ already carry their own title and description
+            if (new URLSearchParams(window.location.search).has('name')) {
+                document.title = `${companyName} - CO2 Emissions - Dirtiest Ships`;
+                document.querySelector('meta[name="description"]').content =
+                    `View CO2 emissions data for ${companyName}. See all ships and total emissions from EU MRV data.`;
+            }
 
             fetch('json/2025_ships_data.json')
                 .then(response => response.json())

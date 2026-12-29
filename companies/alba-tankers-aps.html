@@ -12,15 +12,15 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="CO2 emissions for Alba Tankers ApS: 6 ships totaling 0.05 million tonnes CO2-eq, based on EU MRV data.">
+    <meta name="description" content="Alba Tankers ApS: 6 ships reported 47,077 tonnes CO2-eq under EU MRV in 2025. Highest: BISCAY (9,120 t). See emissions per ship.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://dirtiestships.com/companies/alba-tankers-aps.html">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dirtiestships.com/companies/alba-tankers-aps.html">
-    <meta property="og:title" content="Alba Tankers ApS - CO2 Emissions">
-    <meta property="og:description" content="CO2 emissions for Alba Tankers ApS: 6 ships totaling 0.05 million tonnes CO2-eq, based on EU MRV data.">
+    <meta property="og:title" content="Alba Tankers ApS – CO2 Emissions of 6 ships">
+    <meta property="og:description" content="Alba Tankers ApS: 6 ships reported 47,077 tonnes CO2-eq under EU MRV in 2025. Highest: BISCAY (9,120 t). See emissions per ship.">
     <meta property="og:site_name" content="Dirtiest Ships">
     <meta property="og:image" content="https://dirtiestships.com/images/og-image.png">
     <meta property="og:image:width" content="1200">
@@ -29,13 +29,13 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://dirtiestships.com/companies/alba-tankers-aps.html">
-    <meta name="twitter:title" content="Alba Tankers ApS - CO2 Emissions">
-    <meta name="twitter:description" content="CO2 emissions for Alba Tankers ApS: 6 ships totaling 0.05 million tonnes CO2-eq, based on EU MRV data.">
+    <meta name="twitter:title" content="Alba Tankers ApS – CO2 Emissions of 6 ships">
+    <meta name="twitter:description" content="Alba Tankers ApS: 6 ships reported 47,077 tonnes CO2-eq under EU MRV in 2025. Highest: BISCAY (9,120 t). See emissions per ship.">
     <meta name="twitter:image" content="https://dirtiestships.com/images/og-image.png">
 
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9641573711172527"
      crossorigin="anonymous"></script>
-    <title>Alba Tankers ApS - CO2 Emissions | Dirtiest Ships</title>
+    <title>Alba Tankers ApS – CO2 Emissions of 6 ships</title>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dirtiestships.com/"},{"@type":"ListItem","position":2,"name":"Companies","item":"https://dirtiestships.com/companies.html"},{"@type":"ListItem","position":3,"name":"Alba Tankers ApS"}]}</script>
     <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -60,7 +60,27 @@
         </header>
 
         <div id="content">
-            <div class="loading">Loading company data...</div>
+            <div class="ship-hero"><div class="ship-hero-content"><div class="ship-hero-info">
+                <h1 class="ship-hero-name">Alba Tankers ApS</h1>
+                <div class="quick-stats">
+                    <div class="quick-stat"><div class="quick-stat-value">0.05M</div><div class="quick-stat-label">Tonnes CO2-eq</div></div>
+                    <div class="quick-stat"><div class="quick-stat-value">6</div><div class="quick-stat-label">Ships</div></div>
+                </div>
+            </div></div></div>
+            <div class="chart-container">
+                <div class="chart-title">Ships (6) — Sorted by CO2-eq</div>
+                <div class="table-container"><table>
+                    <thead><tr><th>#</th><th>Ship Name</th><th>Type</th><th>CO2-eq (tonnes)</th><th>C-Factor</th></tr></thead>
+                    <tbody>
+<tr><td class="rank">1</td><td><a class="fleet-link" href="ships/biscay-9474450.html">BISCAY</a></td><td>Chemical tanker</td><td class="co2-value">9,119.74</td><td class="co2-value">3.2019</td></tr>
+<tr><td class="rank">2</td><td><a class="fleet-link" href="ships/kattegat-9432866.html">KATTEGAT</a></td><td>Chemical tanker</td><td class="co2-value">8,372.68</td><td class="co2-value">3.2034</td></tr>
+<tr><td class="rank">3</td><td><a class="fleet-link" href="ships/nordic-9438444.html">NORDIC</a></td><td>Chemical tanker</td><td class="co2-value">8,119.68</td><td class="co2-value">3.2060</td></tr>
+<tr><td class="rank">4</td><td><a class="fleet-link" href="ships/scandic-9386249.html">SCANDIC</a></td><td>Chemical tanker</td><td class="co2-value">7,727.73</td><td class="co2-value">3.2040</td></tr>
+<tr><td class="rank">5</td><td><a class="fleet-link" href="ships/baltic-9451226.html">BALTIC</a></td><td>Chemical tanker</td><td class="co2-value">7,643.16</td><td class="co2-value">3.2056</td></tr>
+<tr><td class="rank">6</td><td><a class="fleet-link" href="ships/pacific-9308900.html">PACIFIC</a></td><td>Chemical tanker</td><td class="co2-value">6,094.14</td><td class="co2-value">3.2060</td></tr>
+                    </tbody>
+                </table></div>
+            </div>
         </div>
 
         <footer>
@@ -126,9 +146,12 @@
                 return;
             }
 
-            document.title = `${companyName} - CO2 Emissions - Dirtiest Ships`;
-            document.querySelector('meta[name="description"]').content =
-                `View CO2 emissions data for ${companyName}. See all ships and total emissions from EU MRV data.`;
+            // Static pages in companies/ already carry their own title and description
+            if (new URLSearchParams(window.location.search).has('name')) {
+                document.title = `${companyName} - CO2 Emissions - Dirtiest Ships`;
+                document.querySelector('meta[name="description"]').content =
+                    `View CO2 emissions data for ${companyName}. See all ships and total emissions from EU MRV data.`;
+            }
 
             fetch('json/2025_ships_data.json')
                 .then(response => response.json())

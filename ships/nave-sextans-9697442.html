@@ -13,15 +13,15 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="View CO2 emissions data for NAVE SEXTANS (IMO: 9697442). Oil tanker registered in Panama.">
+    <meta name="description" content="NAVE SEXTANS reported 3,184 tonnes CO2 under EU MRV in 2020, rank #9,115 of 11,740 ships. Oil tanker, flag: Panama, IMO 9697442.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://dirtiestships.com/ships/nave-sextans-9697442.html">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dirtiestships.com/ships/nave-sextans-9697442.html">
-    <meta property="og:title" content="NAVE SEXTANS - CO2 Emissions">
-    <meta property="og:description" content="View CO2 emissions data for NAVE SEXTANS (IMO: 9697442). Oil tanker registered in Panama.">
+    <meta property="og:title" content="NAVE SEXTANS (IMO 9697442) – Oil tanker CO2 Emissions">
+    <meta property="og:description" content="NAVE SEXTANS reported 3,184 tonnes CO2 under EU MRV in 2020, rank #9,115 of 11,740 ships. Oil tanker, flag: Panama, IMO 9697442.">
     <meta property="og:site_name" content="Dirtiest Ships">
     <meta property="og:image" content="https://dirtiestships.com/images/og-image.png">
     <meta property="og:image:width" content="1200">
@@ -30,13 +30,13 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://dirtiestships.com/ships/nave-sextans-9697442.html">
-    <meta name="twitter:title" content="NAVE SEXTANS - CO2 Emissions">
-    <meta name="twitter:description" content="View CO2 emissions data for NAVE SEXTANS (IMO: 9697442). Oil tanker registered in Panama.">
+    <meta name="twitter:title" content="NAVE SEXTANS (IMO 9697442) – Oil tanker CO2 Emissions">
+    <meta name="twitter:description" content="NAVE SEXTANS reported 3,184 tonnes CO2 under EU MRV in 2020, rank #9,115 of 11,740 ships. Oil tanker, flag: Panama, IMO 9697442.">
     <meta name="twitter:image" content="https://dirtiestships.com/images/og-image.png">
 
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9641573711172527"
      crossorigin="anonymous"></script>
-    <title>NAVE SEXTANS - CO2 Emissions - Dirtiest Ships</title>
+    <title>NAVE SEXTANS (IMO 9697442) – Oil tanker CO2 Emissions</title>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dirtiestships.com/"},{"@type":"ListItem","position":2,"name":"Ships","item":"https://dirtiestships.com/"},{"@type":"ListItem","position":3,"name":"NAVE SEXTANS"}]}</script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="js/fuel-bands.js"></script>
@@ -64,8 +64,37 @@
         </header>
 
         <div id="content">
-            <div class="loading">Loading ship data...</div>
+            <div class="ship-hero"><div class="ship-hero-content">
+                <div class="ship-type-icon"></div>
+                <div class="ship-hero-info">
+                    <h1 class="ship-hero-name">NAVE SEXTANS</h1>
+                    <div class="ship-hero-meta">
+                        <span><span class="label">IMO:</span> <span class="value">9697442</span></span>
+                        <span><span class="label">Type:</span> <span class="value">Oil tanker</span></span>
+                        <span><span class="label">Flag:</span> <span class="value">Panama</span></span>
+                    </div>
+                    <div class="quick-stats">
+                        <div class="quick-stat"><div class="quick-stat-value">#9115</div><div class="quick-stat-label">2020 Rank</div></div>
+                        <div class="quick-stat"><div class="quick-stat-value">3,184</div><div class="quick-stat-label">Tonnes CO2</div></div>
+                        
+                    </div>
+                </div>
+            </div></div>
+            <div class="chart-container">
+                <div class="chart-title">Annual Emissions History</div>
+                <table class="emissions-table">
+                    <thead><tr><th>Year</th><th>Emissions (tonnes)</th><th>Metric</th><th>Rank</th><th>Change</th></tr></thead>
+                    <tbody>
+<tr><td>2020</td><td class="co2-value">3,184.16</td><td>CO2</td><td>#9115</td><td class="">-</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
+
+        <section class="chart-container about-ship">
+            <h2 class="chart-title">About NAVE SEXTANS</h2>
+            <p>NAVE SEXTANS reported 3,184 tonnes CO2 under EU MRV in 2020, rank #9,115 of 11,740 ships.</p>
+        </section>
 
         <footer>
             <div class="footer-links">
@@ -567,14 +596,16 @@
             }
 
             // Get most recent data for ship details
-            const latestYear = shipData['2025'] ? '2025' : (shipData['2024'] ? '2024' : (shipData['2023'] ? '2023' : '2022'));
+            const latestYear = years.filter(year => shipData[year]).sort().pop();
             const ship = shipData[latestYear];
             const imo = getIMOFromURL();
 
-            // Update page title and meta
-            document.title = `${ship.name} - CO2 Emissions - Dirtiest Ships`;
-            document.querySelector('meta[name="description"]').content =
-                `View CO2 emissions data for ${ship.name} (IMO: ${imo}). ${ship.type} registered in ${ship.country || ship.registry}.`;
+            // Static pages in ships/ already carry their own title and description
+            if (new URLSearchParams(window.location.search).has('id')) {
+                document.title = `${ship.name} - CO2 Emissions - Dirtiest Ships`;
+                document.querySelector('meta[name="description"]').content =
+                    `View CO2 emissions data for ${ship.name} (IMO: ${imo}). ${ship.type} registered in ${ship.country || ship.registry}.`;
+            }
 
             // Build emissions history
             const emissionsHistory = years.map(year => {

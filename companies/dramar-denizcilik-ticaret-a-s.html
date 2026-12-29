@@ -12,15 +12,15 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="CO2 emissions for Dramar Denizcilik Ticaret A.S: 4 ships totaling 0.01 million tonnes CO2-eq, based on EU MRV data.">
+    <meta name="description" content="Dramar Denizcilik Ticaret A.S: 4 ships reported 13,700 tonnes CO2-eq under EU MRV in 2025. Highest: DS SOFIE BULKER (5,225 t). See emissions per ship.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://dirtiestships.com/companies/dramar-denizcilik-ticaret-a-s.html">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dirtiestships.com/companies/dramar-denizcilik-ticaret-a-s.html">
-    <meta property="og:title" content="Dramar Denizcilik Ticaret A.S - CO2 Emissions">
-    <meta property="og:description" content="CO2 emissions for Dramar Denizcilik Ticaret A.S: 4 ships totaling 0.01 million tonnes CO2-eq, based on EU MRV data.">
+    <meta property="og:title" content="Dramar Denizcilik Ticaret A.S – CO2 Emissions of 4 ships">
+    <meta property="og:description" content="Dramar Denizcilik Ticaret A.S: 4 ships reported 13,700 tonnes CO2-eq under EU MRV in 2025. Highest: DS SOFIE BULKER (5,225 t). See emissions per ship.">
     <meta property="og:site_name" content="Dirtiest Ships">
     <meta property="og:image" content="https://dirtiestships.com/images/og-image.png">
     <meta property="og:image:width" content="1200">
@@ -29,13 +29,13 @@
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://dirtiestships.com/companies/dramar-denizcilik-ticaret-a-s.html">
-    <meta name="twitter:title" content="Dramar Denizcilik Ticaret A.S - CO2 Emissions">
-    <meta name="twitter:description" content="CO2 emissions for Dramar Denizcilik Ticaret A.S: 4 ships totaling 0.01 million tonnes CO2-eq, based on EU MRV data.">
+    <meta name="twitter:title" content="Dramar Denizcilik Ticaret A.S – CO2 Emissions of 4 ships">
+    <meta name="twitter:description" content="Dramar Denizcilik Ticaret A.S: 4 ships reported 13,700 tonnes CO2-eq under EU MRV in 2025. Highest: DS SOFIE BULKER (5,225 t). See emissions per ship.">
     <meta name="twitter:image" content="https://dirtiestships.com/images/og-image.png">
 
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9641573711172527"
      crossorigin="anonymous"></script>
-    <title>Dramar Denizcilik Ticaret A.S - CO2 Emissions | Dirtiest Ships</title>
+    <title>Dramar Denizcilik Ticaret A.S – CO2 Emissions of 4 ships</title>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dirtiestships.com/"},{"@type":"ListItem","position":2,"name":"Companies","item":"https://dirtiestships.com/companies.html"},{"@type":"ListItem","position":3,"name":"Dramar Denizcilik Ticaret A.S"}]}</script>
     <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -60,7 +60,25 @@
         </header>
 
         <div id="content">
-            <div class="loading">Loading company data...</div>
+            <div class="ship-hero"><div class="ship-hero-content"><div class="ship-hero-info">
+                <h1 class="ship-hero-name">Dramar Denizcilik Ticaret A.S</h1>
+                <div class="quick-stats">
+                    <div class="quick-stat"><div class="quick-stat-value">0.01M</div><div class="quick-stat-label">Tonnes CO2-eq</div></div>
+                    <div class="quick-stat"><div class="quick-stat-value">4</div><div class="quick-stat-label">Ships</div></div>
+                </div>
+            </div></div></div>
+            <div class="chart-container">
+                <div class="chart-title">Ships (4) — Sorted by CO2-eq</div>
+                <div class="table-container"><table>
+                    <thead><tr><th>#</th><th>Ship Name</th><th>Type</th><th>CO2-eq (tonnes)</th><th>C-Factor</th></tr></thead>
+                    <tbody>
+<tr><td class="rank">1</td><td><a class="fleet-link" href="ships/ds-sofie-bulker-9310604.html">DS SOFIE BULKER</a></td><td>Bulk carrier</td><td class="co2-value">5,224.94</td><td class="co2-value">3.1576</td></tr>
+<tr><td class="rank">2</td><td><a class="fleet-link" href="ships/ds-madrid-9647887.html">DS MADRID</a></td><td>Bulk carrier</td><td class="co2-value">3,859.37</td><td class="co2-value">3.1745</td></tr>
+<tr><td class="rank">3</td><td><a class="fleet-link" href="ships/ds-manatee-9255189.html">DS MANATEE</a></td><td>Bulk carrier</td><td class="co2-value">2,420.71</td><td class="co2-value">3.1568</td></tr>
+<tr><td class="rank">4</td><td><a class="fleet-link" href="ships/ds-mykonos-9647875.html">DS MYKONOS</a></td><td>Bulk carrier</td><td class="co2-value">2,195.34</td><td class="co2-value">3.1499</td></tr>
+                    </tbody>
+                </table></div>
+            </div>
         </div>
 
         <footer>
@@ -126,9 +144,12 @@
                 return;
             }
 
-            document.title = `${companyName} - CO2 Emissions - Dirtiest Ships`;
-            document.querySelector('meta[name="description"]').content =
-                `View CO2 emissions data for ${companyName}. See all ships and total emissions from EU MRV data.`;
+            // Static pages in companies/ already carry their own title and description
+            if (new URLSearchParams(window.location.search).has('name')) {
+                document.title = `${companyName} - CO2 Emissions - Dirtiest Ships`;
+                document.querySelector('meta[name="description"]').content =
+                    `View CO2 emissions data for ${companyName}. See all ships and total emissions from EU MRV data.`;
+            }
 
             fetch('json/2025_ships_data.json')
                 .then(response => response.json())

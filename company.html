@@ -119,9 +119,12 @@
                 return;
             }
 
-            document.title = `${companyName} - CO2 Emissions - Dirtiest Ships`;
-            document.querySelector('meta[name="description"]').content =
-                `View CO2 emissions data for ${companyName}. See all ships and total emissions from EU MRV data.`;
+            // Static pages in companies/ already carry their own title and description
+            if (new URLSearchParams(window.location.search).has('name')) {
+                document.title = `${companyName} - CO2 Emissions - Dirtiest Ships`;
+                document.querySelector('meta[name="description"]').content =
+                    `View CO2 emissions data for ${companyName}. See all ships and total emissions from EU MRV data.`;
+            }
 
             fetch('json/2025_ships_data.json')
                 .then(response => response.json())
